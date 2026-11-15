@@ -3,6 +3,7 @@ import { getDatabase, saveDatabase } from "../shared/storage.js";
 import { openOverlay, closeOverlay, bindOverlayClosers } from "../shared/modal.js";
 import { saveEquipmentImage, getEquipmentImage, imageUrl } from "../shared/equipment-image-storage.js";
 import { formatMoney, badge } from "../shared/app.js";
+import { showCustomConfirm } from "../shared/dialogs.js";
 
 const session = initProvider();
 bindOverlayClosers();
@@ -160,7 +161,7 @@ function renderSlots() {
   elements.slotSummary.innerHTML = ['AVAILABLE','HELD','BOOKED','BLOCKED'].map(status => `<div class="slot-summary-card"><strong>${wizard.slots.filter(s => s.status === status).length}</strong><span>${status}</span></div>`).join('');
   elements.slotRows.innerHTML = shown.length ? shown.map(s => `<tr><td><strong>${escapeHtml(s.date)}</strong><br><small>${escapeHtml(s.start)}–${escapeHtml(s.end)}</small></td><td>${escapeHtml(wizard.services[s.serviceIndex]?.name || '-')}</td><td>${badge(s.status)}</td><td>${escapeHtml(s.bookingId || 'Not assigned')}</td><td>${['AVAILABLE','BLOCKED'].includes(s.status) ? `<button class="btn btn-small" type="button" data-status="${escapeHtml(s.tempId)}">${s.status === 'AVAILABLE' ? 'Block' : 'Reopen'}</button> <button class="btn btn-small btn-danger" type="button" data-remove="${escapeHtml(s.tempId)}">Remove</button>` : s.status === 'HELD' ? '<a class="btn btn-small" href="booking-requests.html">Review Request</a>' : '<a class="btn btn-small" href="testing-management.html">View Booking</a>'}</td></tr>`).join('') : '<tr><td colspan="5"><div class="empty">No slots match the selected filters.</div></td></tr>';
   elements.slotRows.querySelectorAll('[data-status]').forEach(b => b.addEventListener('click', () => { const slot = wizard.slots.find(x => x.tempId === b.dataset.status); if (slot && ['AVAILABLE','BLOCKED'].includes(slot.status)) { slot.status = slot.status === 'AVAILABLE' ? 'BLOCKED' : 'AVAILABLE'; renderSlots(); } }));
-  elements.slotRows.querySelectorAll('[data-remove]').forEach(b => b.addEventListener('click', () => { const slot = wizard.slots.find(x => x.tempId === b.dataset.remove); if (slot && ['AVAILABLE','BLOCKED'].includes(slot.status) && confirm('Remove this slot?')) { wizard.slots = wizard.slots.filter(x => x.tempId !== b.dataset.remove); renderSlots(); toast.info('Slot removed. Save or publish to keep your changes.'); } }));
+  elements.slotRows.querySelectorAll('[data-remove]').forEach(b => b.addEventListener('click', async () => { const slot = wizard.slots.find(x => x.tempId === b.dataset.remove); if (!slot || !['AVAILABLE','BLOCKED'].includes(slot.status)) return; const confirmed = await showCustomConfirm({ title: 'Remove Slot?', message: 'Remove this available slot?', confirmText: 'Remove Slot', cancelText: 'Keep Slot', danger: true }); if (!confirmed) return; wizard.slots = wizard.slots.filter(x => x.tempId !== b.dataset.remove); renderSlots(); toast.info('Slot removed. Save or publish to keep your changes.'); }));
 }
 
 function validStep() {

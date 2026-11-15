@@ -1,27 +1,8 @@
 import { seedDatabase } from "../data/mock-data.js";
 import { getDatabase, saveDatabase } from "../shared/storage.js";
 import { saveRegistrationDocument, getRegistrationDocument } from "../shared/document-storage.js";
+import { showCustomConfirm } from "../shared/dialogs.js";
 seedDatabase();
-
-function ensureAppDialog() {
-  let overlay=document.getElementById('appMessageOverlay');
-  if(overlay)return overlay;
-  overlay=document.createElement('div');
-  overlay.className='app-message-overlay hidden';
-  overlay.id='appMessageOverlay';
-  overlay.innerHTML=`<section class="app-message-dialog" role="dialog" aria-modal="true" aria-labelledby="appMessageTitle"><div class="app-message-icon" id="appMessageIcon">!</div><h2 id="appMessageTitle">Message</h2><p id="appMessageText"></p><div class="app-message-actions"><button class="btn" id="appMessageCancel" type="button">Cancel</button><button class="btn btn-primary" id="appMessageConfirm" type="button">OK</button></div></section>`;
-  document.body.append(overlay);
-  return overlay;
-}
-function showAppMessage({title='Message',message,type='error',confirmText='OK',cancelText='',onConfirm=null}={}) {
-  const overlay=ensureAppDialog(),icon=overlay.querySelector('#appMessageIcon'),titleNode=overlay.querySelector('#appMessageTitle'),text=overlay.querySelector('#appMessageText'),confirmButton=overlay.querySelector('#appMessageConfirm'),cancelButton=overlay.querySelector('#appMessageCancel');
-  icon.textContent=type==='success'?'✓':type==='confirm'?'?':'!';
-  icon.className=`app-message-icon ${type}`;
-  titleNode.textContent=title;text.textContent=message;confirmButton.textContent=confirmText;cancelButton.textContent=cancelText||'Cancel';cancelButton.classList.toggle('hidden',!cancelText);
-  const close=()=>{overlay.classList.add('hidden');confirmButton.onclick=null;cancelButton.onclick=null};
-  confirmButton.onclick=()=>{close();if(onConfirm)onConfirm()};cancelButton.onclick=close;
-  overlay.classList.remove('hidden');confirmButton.focus();
-}
 
 const form=document.getElementById('registrationForm'),sections=[...form.querySelectorAll('[data-step]')],steps=[...document.querySelectorAll('.registration-step')],documentUploadBox=document.getElementById('documentUploadBox'),documentFile=document.getElementById('documentFile'),documentInfo=document.getElementById('documentInfo'),documentRow=document.getElementById('documentRow'),documentName=document.getElementById('documentName');
 const questions=["What was the laboratory's original registered name?","In which city was the laboratory first established?"];
@@ -363,8 +344,9 @@ removeDocument.onclick=()=>{
  updateDocumentDisplay('Choose a PDF, JPG, JPEG or PNG document up to 5 MB.');
 };
 const eye='<svg viewBox="0 0 24 24"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"></path><circle cx="12" cy="12" r="2.75"></circle></svg>';function eyeSetup(input,b){b.innerHTML=eye;b.onclick=()=>{input.type=input.type==='password'?'text':'password';input.focus()}}eyeSetup(registrationPassword,toggleRegistrationPassword);eyeSetup(registrationConfirmPassword,toggleRegistrationConfirmPassword);
-confirmRegistration.addEventListener('change',()=>registrationMessage.innerHTML=confirmRegistration.checked?'':'<div class="notice error">Confirm that the entered information is correct.</div>');closeRegistration.onclick=()=>showAppMessage({title:'Close Registration?',message:'All unsaved registration information will be discarded.',type:'confirm',confirmText:'Discard and Close',cancelText:'Continue Editing',onConfirm:()=>{location.href='../../index.html'}});
-resetForm.addEventListener('click',event=>{event.preventDefault();showAppMessage({title:'Reset Registration?',message:'All unsaved values in this registration form will be cleared.',type:'confirm',confirmText:'Reset Form',cancelText:'Keep Editing',onConfirm:()=>{form.reset();inlineOtherFields.forEach(showSelectEntry);selectedDocument=null;documentFile.value='';updateDocumentDisplay();step=highest=1;form.querySelectorAll('.field-error').forEach(x=>x.textContent='');form.querySelectorAll('.is-valid,.is-invalid').forEach(x=>x.classList.remove('is-valid','is-invalid'));refreshLocationOptions();configureMobile();show()}})});
+confirmRegistration.addEventListener('change',()=>registrationMessage.innerHTML=confirmRegistration.checked?'':'<div class="notice error">Confirm that the entered information is correct.</div>');
+closeRegistration.addEventListener('click',async()=>{const confirmed=await showCustomConfirm({title:'Close Registration?',message:'All unsaved registration information will be discarded.',confirmText:'Discard and Close',cancelText:'Continue Editing',danger:true});if(confirmed)location.href='../../index.html'});
+resetForm.addEventListener('click',async event=>{event.preventDefault();const confirmed=await showCustomConfirm({title:'Reset Registration?',message:'All unsaved values in this registration form will be cleared.',confirmText:'Reset Form',cancelText:'Keep Editing',danger:true});if(!confirmed)return;form.reset();inlineOtherFields.forEach(showSelectEntry);selectedDocument=null;documentFile.value='';updateDocumentDisplay();step=highest=1;form.querySelectorAll('.field-error').forEach(x=>x.textContent='');form.querySelectorAll('.is-valid,.is-invalid').forEach(x=>x.classList.remove('is-valid','is-invalid'));refreshLocationOptions();configureMobile();show()});
 form.addEventListener('submit',async e=>{
  e.preventDefault();if(!validStep(3))return;
  const d=new FormData(form),db=getDatabase(),mail=clean(d.get('email')).toLowerCase();

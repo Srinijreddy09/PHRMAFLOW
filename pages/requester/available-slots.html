@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script src="../../js/requester/service-details-state.js"></script>
+    <script src="../../js/requester/sidebar-state.js"></script>
+    <title>Available Slots | PharmaFlow</title>
+    <link rel="stylesheet" href="../../css/shared/tokens.css">
+    <link rel="stylesheet" href="../../css/shared/base.css">
+    <link rel="stylesheet" href="../../css/shared/buttons.css">
+    <link rel="stylesheet" href="../../css/shared/forms.css">
+    <link rel="stylesheet" href="../../css/shared/layout.css">
+    <link rel="stylesheet" href="../../css/shared/tables.css">
+    <link rel="stylesheet" href="../../css/shared/responsive.css">
+    <link rel="stylesheet" href="../../css/requester/requester-common.css">
+    <link rel="stylesheet" href="../../css/requester/available-slots.css">
+</head>
+
+<body class="requester-page requester-available-slots-page">
+    <div class="app-shell">
+        <aside class="sidebar requester-sidebar">
+            <div class="brand"><span class="brand-mark">PF</span>PharmaFlow</div>
+            <nav class="nav" aria-label="Requester navigation">
+                <a href="dashboard.html">Dashboard<span class="nav-count" data-count-for="Dashboard"></span></a>
+                <a class="active" aria-current="page" href="explore-equipment-services.html">Explore<span class="nav-count"
+                        data-count-for="Explore"></span></a>
+                <a href="my-testing-requests.html">My Testing Requests</a>
+                <a href="laboratory-profile.html">Laboratory Profile<span class="nav-count"
+                        data-count-for="Laboratory Profile"></span></a>
+            </nav>
+            <div class="account">
+                <button class="account-trigger" type="button" aria-expanded="false">
+                    <span class="account-avatar">R</span>
+                    <span class="account-label"><strong data-laboratory-name>Requester Laboratory</strong><small>Requester</small></span>
+                    <span class="account-more">•••</span>
+                </button>
+                <div class="account-menu">
+                    <div class="account-summary"><strong data-laboratory-name>Requester Laboratory</strong><small
+                            data-user-email></small></div>
+                    <a href="profile-settings.html">Profile &amp; Settings</a>
+                    <button data-logout type="button">Logout</button>
+                </div>
+            </div>
+        </aside>
+        <main class="main">
+            <header class="topbar slots-topbar">
+                <h1>Available Slots</h1>
+                <a class="details-close" id="closeSlots" href="explore-equipment-services.html"
+                    aria-label="Close available slots" title="Close available slots">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="m6 6 12 12M18 6 6 18"></path>
+                    </svg>
+                </a>
+            </header>
+            <section class="page-content">
+                <div class="container slots-container">
+                    <div class="slots-state" id="loadingState" role="status">Loading provider-published slots…</div>
+                    <div class="slots-state hidden" id="notFoundState" role="status">
+                        <h2>Service not found</h2>
+                        <p>This service is unavailable or the link is invalid.</p>
+                        <a class="btn btn-primary" href="explore-equipment-services.html">Back to Explore</a>
+                    </div>
+                    <div class="slots-content hidden" id="slotsContent">
+                        <section class="slot-picker-card">
+                            <div class="slot-picker-heading">
+                                <div>
+                                    <h2>Choose an available slot</h2>
+                                    <p>Select one provider-published date and time from the table.</p>
+                                </div>
+                                <span class="slot-total" id="slotCount"></span>
+                            </div>
+                            <div class="table-wrap slot-table-wrap">
+                                <table class="data-table slot-table">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col" class="slot-select-column">Select</th>
+                                            <th scope="col">Date</th>
+                                            <th scope="col">Start time</th>
+                                            <th scope="col">End time</th>
+                                            <th scope="col">Availability</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="slotList"></tbody>
+                                </table>
+                            </div>
+                            <div class="slot-table-footer">
+                                <p id="slotPageSummary" aria-live="polite"></p>
+                                <span class="slot-selected-summary hidden" id="selectedSlotSummary" aria-live="polite"></span>
+                            </div>
+                            <div class="slot-picker-actions">
+                                <a class="btn" id="backToDetails" href="explore-equipment-services.html">Back to Equipment Details</a>
+                                <button class="btn btn-primary" id="requestBooking" type="button" disabled>Request Booking</button>
+                            </div>
+                            <nav class="slot-pagination" id="slotPagination" aria-label="Available slot pages"></nav>
+                        </section>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script type="module" src="../../js/requester/available-slots.js"></script>
+</body>
+
+</html>

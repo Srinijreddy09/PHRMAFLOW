@@ -4,6 +4,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
+    <script src="../../js/requester/sidebar-state.js"></script>
     <title>Laboratory Profile | PharmaFlow</title>
     <link rel="stylesheet" href="../../css/shared/tokens.css">
     <link rel="stylesheet" href="../../css/shared/base.css">
@@ -17,19 +18,17 @@
     <link rel="stylesheet" href="../../css/requester/laboratory-profile.css">
 </head>
 
-<body>
+<body class="requester-page">
     <div class="app-shell">
         <aside class="sidebar requester-sidebar">
             <div class="brand"><span class="brand-mark">PF</span>PharmaFlow</div>
             <nav class="nav"><a class="" href="dashboard.html">Dashboard<span class="nav-count"
-                        data-count-for="Dashboard"></span></a><a class="" href="explore-equipment-services.html">Explore
-                    Equipment & Services<span class="nav-count"
-                        data-count-for="Explore Equipment & Services"></span></a><a class=""
-                    href="my-testing-requests.html">My Testing Requests<span class="nav-count"
-                        data-count-for="My Testing Requests"></span></a><a class="active"
+                        data-count-for="Dashboard"></span></a><a class="" href="explore-equipment-services.html">Explore<span class="nav-count"
+                        data-count-for="Explore"></span></a><a class=""
+                    href="my-testing-requests.html">My Testing Requests</a><a class="active"
                     href="laboratory-profile.html">Laboratory Profile<span class="nav-count"
                         data-count-for="Laboratory Profile"></span></a></nav>
-            <div class="account"><button class="account-trigger" type="button"><span
+            <div class="account"><button class="account-trigger" type="button" aria-expanded="false"><span
                         class="account-avatar">R</span><span class="account-label"><strong
                             data-laboratory-name>Requester Laboratory</strong><small>Requester</small></span><span
                         class="account-more">•••</span></button>

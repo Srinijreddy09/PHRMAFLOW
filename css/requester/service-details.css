@@ -1,0 +1,764 @@
+html {
+  min-width: 0;
+}
+
+.requester-service-details-page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: auto;
+  color: #0f172a;
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.requester-service-details-page .app-shell {
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: visible;
+}
+
+.requester-service-details-page .main {
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: visible;
+}
+
+.requester-service-details-page .details-topbar {
+  min-height: 74px;
+  flex: 0 0 74px;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.requester-service-details-page .details-topbar h1 {
+  color: #0f172a;
+  font-size: 28px;
+  font-weight: 750;
+  line-height: 1.25;
+}
+
+.requester-service-details-page .details-close {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--brand-900);
+  transition: background .15s ease, border-color .15s ease, color .15s ease;
+}
+
+.requester-service-details-page .details-close:hover {
+  border-color: var(--brand-700);
+  background: var(--brand-50);
+}
+
+.requester-service-details-page .details-close svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 1.8;
+}
+
+.requester-service-details-page .page-content {
+  min-height: calc(100vh - 74px);
+  overflow: visible;
+  padding: 28px clamp(18px, 3vw, 40px);
+}
+
+.requester-service-details-page .service-details-container {
+  width: min(1440px, 100%);
+  margin: 0 auto;
+}
+
+.requester-service-details-page .service-details-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 26px;
+}
+
+.requester-service-details-page .service-overview-card,
+.requester-service-details-page .service-details-card {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--card-radius);
+  background: #fff;
+  box-shadow: var(--shadow);
+  animation: requester-detail-enter .5s ease backwards;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.requester-service-details-page .service-overview-card:hover,
+.requester-service-details-page .service-details-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+
+.requester-service-details-page .service-details-card:nth-child(1) {
+  animation-delay: .08s;
+}
+
+.requester-service-details-page .service-details-card:nth-child(2) {
+  animation-delay: .16s;
+}
+
+.requester-service-details-page .service-overview-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.requester-service-details-page .service-detail-visual {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: clamp(320px, 38vh, 400px);
+  min-height: 320px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 20px;
+  background:
+    radial-gradient(ellipse at 50% 35%, rgba(255, 255, 255, .9), transparent 60%),
+    linear-gradient(145deg, #f8fbfc, #e6eff1);
+  color: var(--brand-950);
+  font-size: 20px;
+  font-weight: 750;
+  text-align: center;
+}
+
+.requester-service-details-page .service-detail-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform .35s ease;
+}
+
+.requester-service-details-page .service-detail-visual:hover .service-detail-image {
+  transform: scale(1.025);
+}
+
+.requester-service-details-page .service-detail-image-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.requester-service-details-page .service-detail-visual-mark {
+  display: grid;
+  width: 54px;
+  height: 54px;
+  flex: 0 0 54px;
+  place-items: center;
+  border-radius: 14px;
+  background: #fff;
+  color: var(--brand-700);
+  font-size: 16px;
+  box-shadow: 0 3px 12px rgba(20, 48, 60, .1);
+}
+
+.requester-service-details-page .service-overview-heading {
+  padding: 24px 26px 14px;
+}
+
+.requester-service-details-page .service-detail-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 10px;
+}
+
+.requester-service-details-page .service-detail-badge {
+  display: inline-flex;
+  min-height: 32px;
+  align-items: center;
+  padding: 3px 9px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--brand-50);
+  color: var(--brand-900);
+  font-size: 15px;
+  font-weight: 750;
+  line-height: 1.3;
+}
+
+.requester-service-details-page .service-detail-badge--availability {
+  border-color: #b7dfc9;
+  background: #eaf7ef;
+  color: #226b4c;
+}
+
+.requester-service-details-page .service-detail-badge--unavailable {
+  border-color: #efc7c2;
+  background: #fff1ef;
+  color: #9c3c31;
+}
+
+.requester-service-details-page .service-overview-heading h2 {
+  margin: 0;
+  color: #0f172a;
+  font-size: clamp(30px, 2.4vw, 34px);
+  font-weight: 750;
+  line-height: 1.3;
+}
+
+.requester-service-details-page .service-detail-subtitle {
+  margin: 7px 0 0;
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.requester-service-details-page .service-overview-price {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 26px;
+  border-top: 1px solid #d5e9e9;
+  border-bottom: 1px solid #d5e9e9;
+  background: linear-gradient(90deg, #eff9f7, #f8fbfa);
+}
+
+.requester-service-details-page .service-price-copy {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.requester-service-details-page .service-price-copy span {
+  color: var(--muted);
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.requester-service-details-page .service-price-copy small {
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: #d7f0eb;
+  color: #0f766e;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.requester-service-details-page .service-overview-price strong {
+  color: #0f766e;
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.requester-service-details-page .service-description-block {
+  padding: 20px 26px 0;
+}
+
+.requester-service-details-page .service-description-block h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 10px;
+  margin: 0 0 10px;
+  border-bottom: 1px solid var(--border);
+  color: #0f172a;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.requester-service-details-page .service-description-block h3::before {
+  width: 4px;
+  height: 21px;
+  flex: 0 0 4px;
+  border-radius: 4px;
+  background: #0f766e;
+  content: "";
+}
+
+.requester-service-details-page .service-description-block p {
+  margin: 0;
+  color: #475569;
+  font-size: 17px;
+  line-height: 1.7;
+  white-space: pre-line;
+}
+
+.requester-service-details-page .service-description-block .equipment-model-line {
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  padding: 6px 11px;
+  margin: 0 0 9px;
+  border: 1px solid #d5e9e9;
+  border-radius: 8px;
+  background: #f0f8f7;
+  color: #0f766e;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.requester-service-details-page .service-details-actions {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  padding: 24px 26px 26px;
+  margin-top: auto;
+}
+
+.requester-service-details-page .service-details-actions .btn {
+  min-height: 52px;
+  flex: 1;
+  font-size: 17px;
+  font-weight: 700;
+  transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+}
+
+.requester-service-details-page .service-details-actions .btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(16, 42, 58, .12);
+}
+
+.requester-service-details-page .service-details-actions .btn:active {
+  transform: translateY(0);
+}
+
+.requester-service-details-page .service-details-information {
+  display: grid;
+  align-content: start;
+  gap: 18px;
+}
+
+.requester-service-details-page .service-details-card {
+  padding: 22px;
+}
+
+.requester-service-details-page .service-details-card h2 {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding-bottom: 14px;
+  margin: 0 0 16px;
+  border-bottom: 1px solid var(--border);
+  color: #0f172a;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.requester-service-details-page .detail-card-icon {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  place-items: center;
+  border-radius: 11px;
+  background: #e7f4f2;
+  color: #0f766e;
+}
+
+.requester-service-details-page .detail-card-icon--requirements {
+  background: #eef2ff;
+  color: #4f46e5;
+}
+
+.requester-service-details-page .detail-card-icon svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
+
+.requester-service-details-page .provider-detail-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.requester-service-details-page .provider-detail-heading h3 {
+  min-width: 0;
+  margin: 0;
+  color: var(--text);
+  font-size: 23px;
+  font-weight: 750;
+  overflow-wrap: anywhere;
+}
+
+.requester-service-details-page .provider-verification {
+  flex: 0 0 auto;
+  padding: 6px 10px;
+  border: 1px solid #b7dfc9;
+  border-radius: 999px;
+  background: #eaf7ef;
+  color: #226b4c;
+  font-size: 15px;
+  font-weight: 750;
+}
+
+.requester-service-details-page .provider-verification--unverified {
+  border-color: var(--border);
+  background: var(--brand-50);
+  color: var(--muted);
+}
+
+.requester-service-details-page .provider-detail-location {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 8px 0;
+  color: #475569;
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+.requester-service-details-page .provider-detail-location svg {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  fill: none;
+  stroke: #0f766e;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.requester-service-details-page .provider-detail-location span {
+  overflow-wrap: anywhere;
+}
+
+.requester-service-details-page .provider-detail-rating {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 17px;
+}
+
+.requester-service-details-page .provider-detail-stars {
+  color: #d49b18;
+  font-size: 21px;
+  letter-spacing: 1.5px;
+}
+
+.requester-service-details-page .provider-detail-rating strong {
+  color: #0f172a;
+  font-size: 18px;
+}
+
+.requester-service-details-page .provider-detail-rating > span:last-child {
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.requester-service-details-page .service-spec-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.requester-service-details-page .service-spec-grid > div {
+  min-width: 0;
+  min-height: 82px;
+  padding: 13px;
+  border: 1px solid #e1e9ed;
+  border-radius: 10px;
+  background: linear-gradient(145deg, #f8fafc, #f1f7f8);
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+
+.requester-service-details-page .service-spec-grid > div:hover {
+  transform: translateY(-2px);
+  border-color: #b6d7d8;
+  box-shadow: 0 8px 18px rgba(16, 42, 58, .08);
+}
+
+.requester-service-details-page .service-spec-grid span,
+.requester-service-details-page .service-spec-grid strong {
+  display: block;
+}
+
+.requester-service-details-page .service-spec-grid span {
+  margin-bottom: 6px;
+  color: #64748b;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.requester-service-details-page .service-spec-grid strong {
+  color: #0f172a;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.requester-service-details-page .available-slot-count {
+  color: #0f766e !important;
+}
+
+.requester-service-details-page .service-details-state {
+  width: min(520px, 100%);
+  margin: auto;
+  padding: 34px 26px;
+  border: 1px solid var(--border);
+  border-radius: var(--card-radius);
+  background: #fff;
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+@keyframes requester-detail-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.requester-service-details-page .service-details-state h2 {
+  margin: 0 0 8px;
+  color: var(--brand-950);
+}
+
+.requester-service-details-page .service-details-state p {
+  margin: 0 0 18px;
+  color: var(--muted);
+  font-size: 17px;
+}
+
+@media (max-width: 992px) {
+  .requester-service-details-page .page-content {
+    padding: 22px;
+  }
+
+  .requester-service-details-page .service-details-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+}
+
+@media (max-width: 900px) {
+  .requester-service-details-page .app-shell,
+  .requester-service-details-page .main {
+    height: auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow: visible;
+  }
+
+  .requester-service-details-page .details-topbar {
+    min-height: 68px;
+    flex-basis: 68px;
+    padding: 0 20px;
+  }
+
+  .requester-service-details-page .requester-sidebar {
+    width: 76px;
+    padding: 8px 10px;
+  }
+
+  .requester-service-details-page .requester-sidebar .brand {
+    justify-content: center;
+    gap: 0;
+    padding: 0 0 12px;
+    font-size: 0;
+  }
+
+  .requester-service-details-page .requester-sidebar .nav {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 6px;
+    margin-top: 12px;
+  }
+
+  .requester-service-details-page .requester-sidebar .nav a {
+    display: block;
+    position: relative;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    font-size: 0;
+  }
+
+  .requester-service-details-page .requester-sidebar .nav a::before {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .requester-service-details-page .requester-sidebar .nav-count {
+    top: 4px;
+    right: 2px;
+    min-width: 18px;
+    padding: 0 4px;
+    transform: none;
+    font-size: 11px;
+  }
+
+  .requester-service-details-page .requester-sidebar .account {
+    margin-top: auto;
+  }
+
+  .requester-service-details-page .requester-sidebar .account-trigger {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    padding-right: 0;
+    padding-left: 0;
+  }
+
+  .requester-service-details-page .requester-sidebar .account-label,
+  .requester-service-details-page .requester-sidebar .account-more {
+    display: none;
+  }
+
+  .requester-service-details-page .requester-sidebar .account-menu {
+    right: auto;
+    bottom: 0;
+    left: calc(100% + 10px);
+  }
+
+  .requester-service-details-page .main {
+    margin-left: 76px;
+  }
+
+  .requester-service-details-page .page-content {
+    min-height: 0;
+    overflow: visible;
+    padding: 18px;
+  }
+
+  .requester-service-details-page .service-overview-card {
+    overflow: hidden;
+  }
+}
+
+@media (max-width: 600px) {
+  .requester-service-details-page .details-topbar {
+    gap: 12px;
+    padding: 0 16px;
+  }
+
+  .requester-service-details-page .details-topbar h1 {
+    font-size: 24px;
+  }
+
+  .requester-service-details-page .details-close {
+    width: 38px;
+    height: 38px;
+    flex-basis: 38px;
+  }
+
+  .requester-service-details-page .page-content {
+    padding: 14px 12px 24px;
+  }
+
+  .requester-service-details-page .service-detail-visual {
+    height: clamp(260px, 72vw, 320px);
+    min-height: 260px;
+    padding: 14px;
+  }
+
+  .requester-service-details-page .service-overview-heading {
+    padding: 18px 18px 12px;
+  }
+
+  .requester-service-details-page .service-overview-heading h2 {
+    font-size: 31px;
+  }
+
+  .requester-service-details-page .service-overview-price {
+    padding: 14px 18px;
+  }
+
+  .requester-service-details-page .service-overview-price strong {
+    font-size: 32px;
+  }
+
+  .requester-service-details-page .service-price-copy {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .requester-service-details-page .service-description-block {
+    padding: 18px 18px 0;
+  }
+
+  .requester-service-details-page .service-description-block h3 {
+    font-size: 21px;
+  }
+
+  .requester-service-details-page .service-details-actions {
+    align-items: stretch;
+    flex-direction: column;
+    padding: 20px 18px 18px;
+  }
+
+  .requester-service-details-page .service-details-actions .btn {
+    width: 100%;
+  }
+
+  .requester-service-details-page .service-details-card {
+    padding: 18px;
+  }
+
+  .requester-service-details-page .service-details-card h2 {
+    font-size: 21px;
+  }
+
+  .requester-service-details-page .service-spec-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .requester-service-details-page .service-spec-grid > div {
+    min-height: 78px;
+    padding: 10px;
+  }
+
+  .requester-service-details-page .service-spec-grid span {
+    font-size: 15px;
+  }
+
+  .requester-service-details-page .service-spec-grid strong {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 400px) {
+  .requester-service-details-page .service-spec-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .requester-service-details-page .service-overview-card,
+  .requester-service-details-page .service-details-card,
+  .requester-service-details-page .service-detail-image,
+  .requester-service-details-page .service-details-actions .btn,
+  .requester-service-details-page .service-spec-grid > div,
+  .requester-service-details-page .details-close {
+    animation: none;
+    transition: none;
+  }
+
+  .requester-service-details-page .service-overview-card:hover,
+  .requester-service-details-page .service-details-card:hover,
+  .requester-service-details-page .service-spec-grid > div:hover,
+  .requester-service-details-page .service-details-actions .btn:hover,
+  .requester-service-details-page .service-detail-visual:hover .service-detail-image {
+    transform: none;
+  }
+}

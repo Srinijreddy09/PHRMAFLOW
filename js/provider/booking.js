@@ -2,6 +2,7 @@ import { initProvider, equipmentFor, serviceFor, createPagination, toast } from 
 import { getDatabase, saveDatabase } from "../shared/storage.js";
 import { openOverlay, closeOverlay, bindOverlayClosers } from "../shared/modal.js";
 import { formatMoney } from "../shared/app.js";
+import { showCustomConfirm } from "../shared/dialogs.js";
 
 const session = initProvider();
 bindOverlayClosers();
@@ -208,8 +209,14 @@ function decide(approved, reason = "") {
   else toast.success(`Booking ${booking.id} rejected. The requester will see your reason.`);
 }
 
-approveButton.addEventListener("click", () => {
-  if (confirm("Approve this booking request?")) decide(true);
+approveButton.addEventListener("click", async () => {
+  const confirmed = await showCustomConfirm({
+    title: "Approve Booking?",
+    message: "Approve this booking request?",
+    confirmText: "Approve Booking",
+    cancelText: "Review Request"
+  });
+  if (confirmed) decide(true);
 });
 
 rejectButton.addEventListener("click", () => {

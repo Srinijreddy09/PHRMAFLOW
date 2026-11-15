@@ -1,22 +1,278 @@
 import { initRequester, isApprovedActiveProvider, providerRating, todayAsLocalDate } from "./requester-common.js";
-import { getDatabase, saveDatabase } from "../shared/storage.js";
-import { openOverlay, closeOverlay, bindOverlayClosers } from "../shared/modal.js";
+import { getDatabase } from "../shared/storage.js";
 import { formatMoney } from "../shared/app.js";
 import { getEquipmentImage, imageUrl } from "../shared/equipment-image-storage.js";
 
-const session = initRequester();
-bindOverlayClosers();
+initRequester();
+const PAGE_SIZE = 8;
 const byId = id => document.getElementById(id);
-const ui = { searchType:byId('searchType'), keyword:byId('keyword'), searchButton:byId('searchButton'), locationFilter:byId('locationFilter'), maxPrice:byId('maxPrice'), ratingFilter:byId('ratingFilter'), dateFilter:byId('dateFilter'), applyFilters:byId('applyFilters'), clearFilters:byId('clearFilters'), sort:byId('sort'), resultsCount:byId('resultsCount'), activeFilters:byId('activeFilters'), results:byId('results'), serviceSubtitle:byId('serviceSubtitle'), serviceDetail:byId('serviceDetail'), requestBooking:byId('requestBooking') };
-let selectedResult = null, selectedSlotId = null, renderToken = 0;
-const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ui = {
+  keyword: byId("keyword"),
+  locationFilter: byId("locationFilter"),
+  maxPrice: byId("maxPrice"),
+  ratingFilter: byId("ratingFilter"),
+  dateFilter: byId("dateFilter"),
+  clearFilters: byId("clearFilters"),
+  sort: byId("sort"),
+  resultsCount: byId("resultsCount"),
+  activeFilters: byId("activeFilters"),
+  results: byId("results"),
+  pagination: byId("pagination")
+};
 
-function eligibleProviderServices() { const database=getDatabase(), today=todayAsLocalDate(), services=[]; for(const equipment of database.equipment||[]){ if(equipment.draft||equipment.status!=="ACTIVE") continue; const provider=(database.laboratories||[]).find(item=>item.id===equipment.labId); if(!isApprovedActiveProvider(database,provider)) continue; for(const service of equipment.services||[]){ if(service.status!=="ACTIVE"||Number(service.price)<=0) continue; const slots=(database.slots||[]).filter(slot=>slot.labId===provider.id&&slot.equipmentId===equipment.id&&slot.serviceId===service.id&&slot.status==="AVAILABLE"&&slot.date>=today).sort((a,b)=>`${a.date} ${a.start}`.localeCompare(`${b.date} ${b.start}`)); if(slots.length) services.push({provider,equipment,service,slots,rating:providerRating(database,provider.id)}); }} return services; }
-function activeFilterLabels(term){return [term&&`${ui.searchType.value==='equipment'?'Equipment':'Service'}: ${ui.keyword.value.trim()}`,ui.locationFilter.value&&`Location: ${ui.locationFilter.value.trim()}`,ui.maxPrice.value&&`Maximum: ${formatMoney(ui.maxPrice.value)}`,ui.ratingFilter.value!=='0'&&`${ui.ratingFilter.value}+ stars`,ui.dateFilter.value&&`Available: ${ui.dateFilter.value}`].filter(Boolean)}
-function sortResults(items){items.sort((a,b)=>{switch(ui.sort.value){case'price-desc':return b.service.price-a.service.price;case'rating':return(b.rating||0)-(a.rating||0);case'date':return`${a.slots[0].date} ${a.slots[0].start}`.localeCompare(`${b.slots[0].date} ${b.slots[0].start}`);case'location':return String(a.provider.address||'').localeCompare(String(b.provider.address||''));default:return a.service.price-b.service.price;}})}
+function updateSidebarBrand() {
+  const brand = document.querySelector(".requester-sidebar .brand");
+  if (!brand) return;
+  if (window.matchMedia("(min-width: 901px)").matches) {
+    brand.setAttribute("role", "button");
+    brand.setAttribute("tabindex", "0");
+    return;
+  }
+  brand.removeAttribute("role");
+  brand.removeAttribute("tabindex");
+  brand.removeAttribute("aria-expanded");
+  brand.setAttribute("aria-label", "PharmaFlow");
+}
 
-async function renderResults(){ const token=++renderToken, term=ui.keyword.value.trim().toLowerCase(); let items=eligibleProviderServices(); if(term) items=items.filter(r=>String(ui.searchType.value==='equipment'?r.equipment.name:r.service.name).toLowerCase().includes(term)); items=items.filter(r=>(!ui.locationFilter.value||String(r.provider.address||'').toLowerCase().includes(ui.locationFilter.value.trim().toLowerCase()))&&(!ui.maxPrice.value||Number(r.service.price)<=Number(ui.maxPrice.value))&&(ui.ratingFilter.value==='0'||(r.rating||0)>=Number(ui.ratingFilter.value))&&(!ui.dateFilter.value||r.slots.some(s=>s.date===ui.dateFilter.value))); sortResults(items); ui.resultsCount.textContent=`${items.length} eligible provider service${items.length===1?'':'s'}`; const labels=activeFilterLabels(term); ui.activeFilters.innerHTML=labels.length?labels.map(x=>`<span class="filter-chip">${escapeHtml(x)}</span>`).join(''):'<span class="filter-hint">No optional filters applied.</span>'; if(!items.length){ui.results.innerHTML='<div class="empty eligibility-empty"><h3>No eligible provider services found</h3><p>Try changing the search or filters. Published services also require a future available slot.</p></div>';return;} const cards=await Promise.all(items.map(async r=>{const image=await getEquipmentImage(r.equipment.id);return{r,url:image?imageUrl(image):''}})); if(token!==renderToken)return; ui.results.innerHTML=cards.map(({r,url})=>`<article class="service-result-card"><div class="service-image">${url?`<img src="${escapeHtml(url)}" alt="${escapeHtml(r.equipment.name)}">`:`<div class="service-image-placeholder"><span aria-hidden="true">PF</span><small>Equipment image unavailable</small></div>`}<span class="provider-rating">${r.rating?`${r.rating.toFixed(1)} ★`:'New provider'}</span></div><div class="service-card-body"><div class="service-provider-head"><div><p class="service-eyebrow">${escapeHtml(r.provider.name)}</p><h3>${escapeHtml(r.equipment.name)}</h3><p>${escapeHtml(r.provider.address||'Location not provided')}</p></div></div><div class="service-name">${escapeHtml(r.service.name)}</div><div class="service-card-meta"><div><span>Price</span><strong>${formatMoney(r.service.price)}</strong></div><div><span>Next available</span><strong>${escapeHtml(r.slots[0].date)} · ${escapeHtml(r.slots[0].start)}</strong></div></div><div class="service-card-secondary"><span>${escapeHtml(r.service.minimum)} ${escapeHtml(r.service.unit)} sample</span><span>${escapeHtml(r.service.duration)}</span></div><button class="btn btn-primary service-view-button" type="button" data-equipment="${escapeHtml(r.equipment.id)}" data-service="${escapeHtml(r.service.id)}">View Service</button></div></article>`).join(''); ui.results.querySelectorAll('[data-service]').forEach(button=>button.addEventListener('click',()=>showServiceDetails(button.dataset.equipment,button.dataset.service))); }
+let currentPage = 1;
+let renderToken = 0;
+let filterTimeout;
+const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, character => ({
+  "&": "&amp;",
+  "<": "&lt;",
+  ">": "&gt;",
+  '"': "&quot;",
+  "'": "&#39;"
+}[character]));
 
-function showServiceDetails(equipmentId,serviceId){const r=eligibleProviderServices().find(x=>x.equipment.id===equipmentId&&x.service.id===serviceId);if(!r){alert('This provider service is no longer available. Refresh the results.');renderResults();return;} selectedResult=r;selectedSlotId=null;ui.serviceSubtitle.textContent=`${r.provider.name} • ${r.service.name}`;ui.serviceDetail.innerHTML=`<div class="service-detail-sections"><section class="service-detail-card"><div class="detail-grid"><div class="detail-item"><strong>Provider Laboratory</strong>${escapeHtml(r.provider.name)}</div><div class="detail-item"><strong>Location</strong>${escapeHtml(r.provider.address||'-')}</div><div class="detail-item"><strong>Equipment</strong>${escapeHtml(r.equipment.name)}</div><div class="detail-item"><strong>Test Service</strong>${escapeHtml(r.service.name)}</div><div class="detail-item"><strong>Service Price</strong>${formatMoney(r.service.price)}</div><div class="detail-item"><strong>Provider Rating</strong>${r.rating?`${r.rating.toFixed(1)} / 5`:'No ratings yet'}</div></div></section><section class="service-detail-card"><h3>Sample and Testing Requirements</h3><div class="detail-grid"><div class="detail-item"><strong>Accepted Sample</strong>${escapeHtml(r.service.minimum)} ${escapeHtml(r.service.unit)} (${escapeHtml(r.service.sampleType)})</div><div class="detail-item"><strong>Testing Duration</strong>${escapeHtml(r.service.duration)}</div></div></section><section class="service-detail-card"><h3>Select an Available Slot</h3><div class="slot-list">${r.slots.map(s=>`<label class="slot-choice"><input name="selectedSlot" type="radio" value="${escapeHtml(s.id)}"><span><strong>${escapeHtml(s.date)}</strong><br><small>${escapeHtml(s.start)}-${escapeHtml(s.end)}</small></span><span class="badge success">Available</span></label>`).join('')}</div></section></div>`;ui.serviceDetail.querySelectorAll('input[name="selectedSlot"]').forEach(input=>input.addEventListener('change',()=>{selectedSlotId=input.value;ui.serviceDetail.querySelectorAll('.slot-choice').forEach(label=>label.classList.toggle('selected',label.contains(input)))}));openOverlay('serviceOverlay');}
-ui.requestBooking.addEventListener('click',()=>{if(!selectedSlotId){alert('Select one Available slot.');return;}const db=getDatabase(),slot=(db.slots||[]).find(x=>x.id===selectedSlotId);if(!slot||slot.status!=='AVAILABLE'){alert('This slot is no longer available. Refresh the search results.');closeOverlay('serviceOverlay');renderResults();return;}const id=`BR-${Date.now()}`;slot.status='HELD';slot.bookingId=id;db.bookings=db.bookings||[];db.bookings.unshift({id,requesterLabId:session.labId,providerLabId:selectedResult.provider.id,equipmentId:selectedResult.equipment.id,serviceId:selectedResult.service.id,slotId:slot.id,price:selectedResult.service.price,status:'PENDING_PROVIDER_APPROVAL',sample:null,history:[{status:'PENDING_PROVIDER_APPROVAL',actor:'Requester',at:new Date().toISOString()}],report:null,rating:null,updatedAt:new Date().toISOString()});saveDatabase(db);closeOverlay('serviceOverlay');location.href=`my-testing-requests.html?booking=${encodeURIComponent(id)}`;});
-ui.searchButton.addEventListener('click',renderResults);ui.keyword.addEventListener('keydown',e=>{if(e.key==='Enter')renderResults()});ui.applyFilters.addEventListener('click',renderResults);ui.clearFilters.addEventListener('click',()=>{ui.locationFilter.value='';ui.maxPrice.value='';ui.ratingFilter.value='0';ui.dateFilter.value='';renderResults()});ui.sort.addEventListener('change',renderResults);ui.dateFilter.min=todayAsLocalDate();renderResults();
+function eligibleProviderServices() {
+  const database = getDatabase();
+  const today = todayAsLocalDate();
+  const ratings = database.ratings || [];
+  const services = [];
+
+  for (const equipment of database.equipment || []) {
+    if (equipment.draft || equipment.status !== "ACTIVE") continue;
+    const provider = (database.laboratories || []).find(item => item.id === equipment.labId);
+    if (!isApprovedActiveProvider(database, provider)) continue;
+
+    for (const service of equipment.services || []) {
+      if (service.status !== "ACTIVE" || Number(service.price) <= 0) continue;
+      const slots = (database.slots || [])
+        .filter(slot => slot.labId === provider.id &&
+          slot.equipmentId === equipment.id &&
+          slot.serviceId === service.id &&
+          slot.status === "AVAILABLE" &&
+          slot.date >= today)
+        .sort((a, b) => `${a.date} ${a.start}`.localeCompare(`${b.date} ${b.start}`));
+      if (!slots.length) continue;
+
+      services.push({
+        provider,
+        equipment,
+        service,
+        slots,
+        rating: providerRating(database, provider.id),
+        reviewCount: ratings.filter(rating => rating.providerLabId === provider.id).length
+      });
+    }
+  }
+  return services;
+}
+
+function activeFilterLabels(term) {
+  return [
+    term && `Search: ${ui.keyword.value.trim()}`,
+    ui.locationFilter.value && `Location: ${ui.locationFilter.value.trim()}`,
+    ui.maxPrice.value && `Maximum: ${formatMoney(ui.maxPrice.value)}`,
+    ui.ratingFilter.value !== "0" && `${ui.ratingFilter.value}+ stars`,
+    ui.dateFilter.value && `Slot: ${ui.dateFilter.value}`
+  ].filter(Boolean);
+}
+
+function sortResults(items) {
+  items.sort((a, b) => {
+    switch (ui.sort.value) {
+      case "price-desc":
+        return b.service.price - a.service.price;
+      case "rating":
+        return (b.rating || 0) - (a.rating || 0);
+      case "date":
+        return `${a.slots[0].date} ${a.slots[0].start}`.localeCompare(`${b.slots[0].date} ${b.slots[0].start}`);
+      case "location":
+        return String(a.provider.address || "").localeCompare(String(b.provider.address || ""));
+      default:
+        return a.service.price - b.service.price;
+    }
+  });
+}
+
+function providerCity(address) {
+  return String(address || "")
+    .split(",")
+    .map(part => part.trim())
+    .find(Boolean) || "Location not provided";
+}
+
+function starDisplay(rating) {
+  const filled = rating ? Math.max(0, Math.min(5, Math.round(rating))) : 0;
+  return "★".repeat(filled) + "☆".repeat(5 - filled);
+}
+
+function renderPagination(totalPages) {
+  if (!totalPages) {
+    ui.pagination.hidden = true;
+    ui.pagination.innerHTML = "";
+    return;
+  }
+
+  const firstRangePage = currentPage <= 2 ? 1 : currentPage - 1;
+  const lastRangePage = currentPage <= 2 ? Math.min(totalPages, 3) : Math.min(totalPages, currentPage + 1);
+  const pageNumbers = new Set([1, totalPages]);
+  for (let page = firstRangePage; page <= lastRangePage; page++) pageNumbers.add(page);
+  const sortedPages = [...pageNumbers].sort((a, b) => a - b);
+  let items = `<button class="explore-page-button" type="button" data-page="${currentPage - 1}" aria-label="Previous page"${currentPage === 1 ? " disabled" : ""}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m10 3-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>`;
+  let previous = 0;
+
+  for (const page of sortedPages) {
+    if (page - previous > 1) {
+      items += '<span class="explore-page-ellipsis" aria-hidden="true">…</span>';
+    }
+    items += `<button class="explore-page-button" type="button" data-page="${page}" aria-label="Page ${page}"${page === currentPage ? ' aria-current="page"' : ""}>${page}</button>`;
+    previous = page;
+  }
+
+  items += `<button class="explore-page-button" type="button" data-page="${currentPage + 1}" aria-label="Next page"${currentPage === totalPages ? " disabled" : ""}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>`;
+  ui.pagination.innerHTML = items;
+  ui.pagination.hidden = false;
+}
+
+function renderServiceCard(result) {
+  const { provider, equipment, service, slots, rating, reviewCount } = result;
+  const equipmentImage = result.imageUrl
+    ? `<img src="${escapeHtml(result.imageUrl)}" alt="${escapeHtml(equipment.name)}">`
+    : '<div class="service-image-placeholder"><span aria-hidden="true">PF</span><small>Equipment image not available</small></div>';
+  const ratingText = rating ? rating.toFixed(1) : "New";
+  const ratingLabel = rating ? `${rating.toFixed(1)} out of 5 stars` : "No ratings yet";
+  const ratingCount = `${reviewCount} review${reviewCount === 1 ? "" : "s"}`;
+  const slot = slots[0];
+  const detailsHref = `service-details.html?id=${encodeURIComponent(service.id)}&equipmentId=${encodeURIComponent(equipment.id)}`;
+
+  return `
+    <article class="service-result-card">
+      <div class="service-image">
+        ${equipmentImage}
+      </div>
+      <div class="service-card-body">
+        <h3 class="service-title">${escapeHtml(equipment.name)}</h3>
+        <p class="equipment-caption">${escapeHtml(service.name)}</p>
+        <div class="service-provider">
+          <div class="service-provider-name">
+            <strong>${escapeHtml(provider.name)}</strong>
+            <span class="verified-provider" title="Verified provider" aria-label="Verified provider">
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3.5 8.2 2.8 2.7 6.2-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            </span>
+          </div>
+          <p class="provider-location">
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13 6.5c0 3.2-5 7.5-5 7.5S3 9.7 3 6.5a5 5 0 1 1 10 0Z" stroke="currentColor" stroke-width="1.4"></path><circle cx="8" cy="6.5" r="1.6" stroke="currentColor" stroke-width="1.4"></circle></svg>
+            <span>${escapeHtml(providerCity(provider.address))}</span>
+          </p>
+        </div>
+        <div class="service-rating">
+          <span class="service-rating-stars" role="img" aria-label="${ratingLabel}">${starDisplay(rating)}</span>
+          <strong>${ratingText}</strong>
+          <span class="service-rating-count">(${ratingCount})</span>
+        </div>
+        <div class="service-price-row">
+          <strong class="service-price">${formatMoney(service.price)} <small>/ test</small></strong>
+          <span class="service-next-slot">Next slot<br>${escapeHtml(slot.date)} · ${escapeHtml(slot.start)}</span>
+        </div>
+        <footer class="service-card-actions">
+          <a class="btn btn-primary" href="${detailsHref}">Book Now</a>
+        </footer>
+      </div>
+    </article>
+  `;
+}
+
+async function renderResults(resetPage = true) {
+  if (resetPage) currentPage = 1;
+  const token = ++renderToken;
+  const term = ui.keyword.value.trim().toLowerCase();
+  let items = eligibleProviderServices();
+  if (term) {
+    items = items.filter(result =>
+      [result.equipment.name, result.service.name, result.provider.name, result.provider.address]
+        .some(value => String(value || "").toLowerCase().includes(term))
+    );
+  }
+  items = items.filter(result =>
+    (!ui.locationFilter.value || String(result.provider.address || "")
+      .toLowerCase().includes(ui.locationFilter.value.trim().toLowerCase())) &&
+    (!ui.maxPrice.value || Number(result.service.price) <= Number(ui.maxPrice.value)) &&
+    (ui.ratingFilter.value === "0" || (result.rating || 0) >= Number(ui.ratingFilter.value)) &&
+    (!ui.dateFilter.value || result.slots.some(slot => slot.date === ui.dateFilter.value))
+  );
+  sortResults(items);
+
+  ui.resultsCount.textContent = `${items.length} available equipment service${items.length === 1 ? "" : "s"}`;
+  const labels = activeFilterLabels(term);
+  ui.activeFilters.innerHTML = labels.length
+    ? labels.map(label => `<span class="filter-chip">${escapeHtml(label)}</span>`).join("")
+    : '<span class="filter-hint">No optional filters applied.</span>';
+
+  if (!items.length) {
+    ui.results.innerHTML = '<div class="eligibility-empty"><h3>No available equipment or services found</h3><p>Try changing the search or filters. Published services also require a future available slot.</p></div>';
+    renderPagination(0);
+    return true;
+  }
+
+  const totalPages = Math.ceil(items.length / PAGE_SIZE);
+  currentPage = Math.min(currentPage, totalPages);
+  renderPagination(totalPages);
+  const start = (currentPage - 1) * PAGE_SIZE;
+  const pageItems = items.slice(start, start + PAGE_SIZE);
+  const cards = await Promise.all(pageItems.map(async result => {
+    try {
+      const image = await getEquipmentImage(result.equipment.id);
+      return { ...result, imageUrl: image ? imageUrl(image) : "" };
+    } catch (error) {
+      console.error("Unable to load the provider equipment image.", error);
+      return { ...result, imageUrl: "" };
+    }
+  }));
+  if (token !== renderToken) return false;
+
+  ui.results.innerHTML = cards.map(renderServiceCard).join("");
+  return true;
+}
+ui.clearFilters.addEventListener("click", () => {
+  ui.keyword.value = "";
+  ui.locationFilter.value = "";
+  ui.maxPrice.value = "";
+  ui.ratingFilter.value = "0";
+  ui.dateFilter.value = "";
+  renderResults();
+});
+function scheduleFilterRender() {
+  clearTimeout(filterTimeout);
+  filterTimeout = setTimeout(() => renderResults(), 160);
+}
+
+ui.keyword.addEventListener("input", scheduleFilterRender);
+ui.locationFilter.addEventListener("input", scheduleFilterRender);
+ui.maxPrice.addEventListener("input", scheduleFilterRender);
+ui.ratingFilter.addEventListener("change", () => renderResults());
+ui.dateFilter.addEventListener("change", () => renderResults());
+ui.sort.addEventListener("change", () => renderResults());
+ui.pagination.addEventListener("click", async event => {
+  const button = event.target.closest("[data-page]");
+  if (!button || button.disabled) return;
+  currentPage = Number(button.dataset.page);
+  const rendered = await renderResults(false);
+  if (rendered) ui.results.scrollIntoView({ behavior: "smooth", block: "start" });
+});
+ui.dateFilter.min = todayAsLocalDate();
+updateSidebarBrand();
+window.addEventListener("resize", updateSidebarBrand);
+renderResults();

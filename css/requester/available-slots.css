@@ -1,0 +1,615 @@
+html {
+  min-width: 0;
+}
+
+.requester-available-slots-page {
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.requester-available-slots-page .app-shell {
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.requester-available-slots-page .main {
+  display: flex;
+  height: 100%;
+  min-height: 0;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.requester-available-slots-page .slots-topbar {
+  min-height: 74px;
+  flex: 0 0 74px;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.requester-available-slots-page .slots-topbar h1 {
+  color: var(--brand-950);
+}
+
+.requester-available-slots-page .details-close {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--brand-900);
+}
+
+.requester-available-slots-page .details-close:hover {
+  border-color: var(--brand-700);
+  background: var(--brand-50);
+}
+
+.requester-available-slots-page .details-close svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 1.8;
+}
+
+.requester-available-slots-page .page-content {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 14px 24px;
+}
+
+.requester-available-slots-page .slots-container {
+  display: grid;
+  width: min(1420px, 100%);
+  height: 100%;
+  min-height: 0;
+  grid-template-rows: max-content minmax(0, 1fr) max-content max-content 48px;
+  align-content: stretch;
+  margin: 0 auto;
+}
+
+.requester-available-slots-page .slots-content,
+.requester-available-slots-page .slot-picker-card {
+  display: contents;
+}
+
+.requester-available-slots-page .slot-picker-heading {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 0 12px;
+}
+
+.requester-available-slots-page .slot-picker-heading h2 {
+  margin: 0;
+  color: var(--brand-950);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.requester-available-slots-page .slot-picker-heading p {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.requester-available-slots-page .slot-total {
+  flex: 0 0 auto;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: var(--brand-50);
+  color: var(--brand-900);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.requester-available-slots-page .slot-table-wrap {
+  min-height: 0;
+  flex: 1;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.requester-available-slots-page .slot-table {
+  width: 100%;
+  height: 100%;
+  table-layout: fixed;
+}
+
+.requester-available-slots-page .slot-table tbody {
+  height: 100%;
+}
+
+.requester-available-slots-page .slot-table th,
+.requester-available-slots-page .slot-table td {
+  height: 50px;
+  padding: 8px 12px;
+  overflow: hidden;
+  text-align: left;
+  text-overflow: ellipsis;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.requester-available-slots-page .slot-table th {
+  background: var(--brand-100);
+  color: var(--brand-900);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.requester-available-slots-page .slot-table td {
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  font-size: 15px;
+}
+
+.requester-available-slots-page .slot-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.requester-available-slots-page .slot-table th:nth-child(1) {
+  width: 10%;
+}
+
+.requester-available-slots-page .slot-table th:nth-child(2) {
+  width: 32%;
+}
+
+.requester-available-slots-page .slot-table th:nth-child(3),
+.requester-available-slots-page .slot-table th:nth-child(4) {
+  width: 20%;
+}
+
+.requester-available-slots-page .slot-table th:nth-child(5) {
+  width: 18%;
+}
+
+.requester-available-slots-page .slot-choice {
+  transition: background .16s ease;
+}
+
+.requester-available-slots-page .slot-choice:hover {
+  background: var(--soft);
+}
+
+.requester-available-slots-page .slot-choice.selected {
+  background: #eaf7f4;
+  box-shadow: inset 4px 0 0 var(--brand-700);
+}
+
+.requester-available-slots-page .slot-choice-date {
+  color: var(--text);
+  font-weight: 650;
+}
+
+.requester-available-slots-page .slot-choice-time {
+  font-variant-numeric: tabular-nums;
+}
+
+.requester-available-slots-page .slot-radio-label {
+  display: inline-flex;
+  min-width: 30px;
+  min-height: 30px;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.requester-available-slots-page .slot-radio-label input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--brand-700);
+  cursor: pointer;
+}
+
+.requester-available-slots-page .slot-choice-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border: 1px solid #b7dfc9;
+  border-radius: 14px;
+  background: var(--success-bg);
+  color: var(--success);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.requester-available-slots-page .slot-table-wrap.has-results .slot-table,
+.requester-available-slots-page .slot-table-wrap.has-results .slot-table tbody {
+  height: auto;
+}
+
+.requester-available-slots-page .slot-empty-row {
+  height: 100%;
+}
+
+.requester-available-slots-page .slot-table .slot-empty-row td {
+  height: 100%;
+  border-bottom: 0;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 550;
+  text-align: center;
+  vertical-align: middle;
+  white-space: normal;
+}
+
+.requester-available-slots-page .slot-table-footer {
+  display: flex;
+  min-height: 30px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 2px 2px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.requester-available-slots-page .slot-table-footer p {
+  margin: 0;
+}
+
+.requester-available-slots-page .slot-selected-summary {
+  color: var(--brand-700);
+  font-weight: 650;
+  text-align: right;
+}
+
+.requester-available-slots-page .slot-picker-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 8px;
+}
+
+.requester-available-slots-page .slot-picker-actions .btn {
+  min-height: 36px;
+  padding: 6px 12px;
+  font-size: 13px;
+}
+
+.requester-available-slots-page .slot-picker-actions .btn:disabled {
+  cursor: not-allowed;
+  opacity: .58;
+}
+
+.requester-available-slots-page .slot-pagination {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 5px 0 3px;
+}
+
+.requester-available-slots-page .slot-page-button {
+  display: inline-grid;
+  min-width: 42px;
+  height: 40px;
+  place-items: center;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--brand-900);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: border-color .16s ease, background .16s ease, color .16s ease;
+}
+
+.requester-available-slots-page .slot-page-button:not(:disabled):hover {
+  border-color: var(--brand-700);
+  background: var(--brand-50);
+}
+
+.requester-available-slots-page .slot-page-button[aria-current="page"] {
+  border-color: var(--brand-700);
+  background: var(--brand-700);
+  color: #fff;
+}
+
+.requester-available-slots-page .slot-page-button:disabled {
+  background: var(--soft);
+  color: #9aa8ae;
+  cursor: not-allowed;
+}
+
+.requester-available-slots-page .slot-page-button svg {
+  width: 17px;
+  height: 17px;
+}
+
+.requester-available-slots-page .slot-page-ellipsis {
+  display: grid;
+  min-width: 24px;
+  height: 40px;
+  place-items: center;
+  color: var(--muted);
+}
+
+.requester-available-slots-page .slots-state {
+  width: min(520px, 100%);
+  align-self: center;
+  justify-self: center;
+  padding: 34px 26px;
+  border: 1px solid var(--border);
+  border-radius: var(--card-radius);
+  background: #fff;
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.requester-available-slots-page .slots-state h2 {
+  margin: 0 0 8px;
+  color: var(--brand-950);
+}
+
+.requester-available-slots-page .slots-state p {
+  margin: 0 0 18px;
+  color: var(--muted);
+}
+
+@media (max-width: 900px) {
+  .requester-available-slots-page {
+    height: auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow: auto;
+  }
+
+  .requester-available-slots-page .app-shell,
+  .requester-available-slots-page .main {
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+  }
+
+  .requester-available-slots-page .slots-topbar {
+    min-height: 68px;
+    flex-basis: 68px;
+    padding: 0 20px;
+  }
+
+  .requester-available-slots-page .requester-sidebar {
+    width: 76px;
+    padding: 8px 10px;
+  }
+
+  .requester-available-slots-page .requester-sidebar .brand {
+    justify-content: center;
+    gap: 0;
+    padding: 0 0 12px;
+    font-size: 0;
+  }
+
+  .requester-available-slots-page .requester-sidebar .nav {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 6px;
+    margin-top: 12px;
+  }
+
+  .requester-available-slots-page .requester-sidebar .nav a {
+    display: block;
+    position: relative;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    font-size: 0;
+  }
+
+  .requester-available-slots-page .requester-sidebar .nav a::before {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .requester-available-slots-page .requester-sidebar .account {
+    margin-top: auto;
+  }
+
+  .requester-available-slots-page .requester-sidebar .account-trigger {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    padding-right: 0;
+    padding-left: 0;
+  }
+
+  .requester-available-slots-page .requester-sidebar .account-label,
+  .requester-available-slots-page .requester-sidebar .account-more {
+    display: none;
+  }
+
+  .requester-available-slots-page .requester-sidebar .account-menu {
+    right: auto;
+    bottom: 0;
+    left: calc(100% + 10px);
+  }
+
+  .requester-available-slots-page .main {
+    margin-left: 76px;
+  }
+
+  .requester-available-slots-page .page-content {
+    min-height: calc(100vh - 142px);
+    min-height: calc(100dvh - 142px);
+    flex: none;
+    overflow: visible;
+    padding: 14px 18px;
+  }
+
+  .requester-available-slots-page .slots-container {
+    display: flex;
+    height: auto;
+    min-height: 0;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .requester-available-slots-page .slot-table-wrap {
+    min-height: 300px;
+    flex: none;
+    overflow: auto;
+  }
+
+  .requester-available-slots-page .slot-table {
+    height: auto;
+    table-layout: auto;
+  }
+
+  .requester-available-slots-page .slot-table tbody {
+    height: auto;
+  }
+}
+
+@media (max-width: 680px) {
+  .requester-available-slots-page .page-content {
+    padding: 14px 12px;
+  }
+
+  .requester-available-slots-page .slot-picker-heading {
+    align-items: flex-start;
+  }
+
+  .requester-available-slots-page .slot-picker-heading h2 {
+    font-size: 18px;
+  }
+
+  .requester-available-slots-page .slot-picker-heading p {
+    font-size: 13px;
+  }
+
+  .requester-available-slots-page .slot-table th,
+  .requester-available-slots-page .slot-table td {
+    height: auto;
+    padding: 7px 8px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+
+  .requester-available-slots-page .slot-table {
+    display: table;
+    min-width: 740px;
+    table-layout: fixed;
+  }
+
+  .requester-available-slots-page .slot-table thead {
+    display: table-header-group;
+  }
+
+  .requester-available-slots-page .slot-table tbody {
+    display: table-row-group;
+  }
+
+  .requester-available-slots-page .slot-table tr {
+    display: table-row;
+    width: auto;
+    padding: 0;
+    border-bottom: 0;
+  }
+
+  .requester-available-slots-page .slot-table td {
+    display: table-cell;
+    width: auto;
+  }
+
+  .requester-available-slots-page .slot-table th {
+    font-size: 13px;
+  }
+
+  .requester-available-slots-page .slot-choice-status {
+    padding: 4px 6px;
+    font-size: 12px;
+  }
+
+  .requester-available-slots-page .slot-table-footer {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .requester-available-slots-page .slot-selected-summary {
+    text-align: left;
+  }
+
+  .requester-available-slots-page .slot-picker-actions {
+    flex-wrap: wrap;
+  }
+
+  .requester-available-slots-page .slot-picker-actions .btn {
+    flex: 1;
+  }
+
+  .requester-available-slots-page .slot-pagination {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 480px) {
+  .requester-available-slots-page .slot-picker-actions {
+    align-items: stretch;
+    flex-direction: column-reverse;
+  }
+
+  .requester-available-slots-page .slot-picker-actions .btn {
+    width: 100%;
+  }
+}
+
+@media (max-height: 720px) and (min-width: 901px) {
+  .requester-available-slots-page,
+  .requester-available-slots-page .app-shell {
+    height: auto;
+    min-height: 100dvh;
+    overflow: visible;
+  }
+
+  .requester-available-slots-page .main {
+    min-height: 100dvh;
+    overflow: visible;
+  }
+
+  .requester-available-slots-page .page-content {
+    min-height: calc(100dvh - 74px);
+    overflow: visible;
+    padding-bottom: 32px;
+  }
+
+  .requester-available-slots-page .slots-container {
+    height: auto;
+    min-height: calc(100dvh - 120px);
+    grid-template-rows: max-content minmax(360px, 1fr) max-content max-content 48px;
+  }
+
+  .requester-available-slots-page .slot-table-wrap {
+    min-height: 360px;
+    overflow: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .requester-available-slots-page .slot-choice,
+  .requester-available-slots-page .slot-page-button {
+    transition: none;
+  }
+}

@@ -1,1 +1,196 @@
 .requester-container{width:min(1360px,100%)}.requester-sidebar .nav a{position:relative}.nav-count{display:none;position:absolute;right:10px;top:50%;min-width:23px;padding:1px 6px;transform:translateY(-50%);border:1px solid currentColor;border-radius:999px;text-align:center;font-size:11px}.nav-count:not(:empty){display:inline-block}.account-trigger{display:grid;grid-template-columns:42px minmax(0,1fr) auto;align-items:center;gap:10px}.account-avatar{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#fff;color:var(--brand-900);font-weight:700}.account-label{min-width:0}.account-more{letter-spacing:2px}.account-summary{padding:8px 10px 12px;border-bottom:1px solid var(--border)}.account-summary strong,.account-summary small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.requester-filter-card{margin-bottom:20px;padding:18px;border:1px solid var(--border);border-radius:var(--card-radius);background:#fff;box-shadow:var(--shadow)}.requester-filter-grid{display:grid;grid-template-columns:minmax(260px,1.6fr) repeat(2,minmax(170px,1fr)) auto;gap:12px;align-items:end}.requester-filter-grid>*{min-width:0}.requester-drawer{width:min(1040px,97vw)}.detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 28px}.detail-item{padding-bottom:12px;border-bottom:1px solid var(--border)}.detail-item.full{grid-column:1/-1}.detail-item strong{display:block;margin-bottom:5px;color:var(--muted);font-size:11px;text-transform:uppercase}.section-card{padding:18px;border:1px solid var(--border);border-radius:9px;background:#fff}.status-note{margin-top:18px;padding:16px;border-left:3px solid var(--brand-700);background:var(--soft)}@media(max-width:900px){.requester-filter-grid{grid-template-columns:repeat(2,1fr)}.detail-grid{grid-template-columns:1fr}}@media(max-width:620px){.requester-filter-grid{grid-template-columns:1fr}.requester-filter-grid .btn{width:100%}}
+
+.requester-page .app-shell {
+  display: block;
+}
+
+.requester-page .requester-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 20;
+  width: var(--sidebar);
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+  transition: width .24s ease, padding .24s ease;
+}
+
+.requester-page .requester-sidebar .nav {
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 0;
+  overflow: hidden;
+}
+
+.requester-page .requester-sidebar .account {
+  flex: 0 0 auto;
+  margin-top: auto;
+}
+
+.requester-page .main {
+  min-width: 0;
+  margin-left: var(--sidebar);
+  transition: margin-left .24s ease;
+}
+
+.requester-page .requester-sidebar .account:focus-within .account-menu {
+  display: block;
+}
+
+@media (hover: hover) {
+  .requester-page .requester-sidebar .account:hover .account-menu {
+    display: block;
+  }
+}
+
+.requester-page .requester-sidebar .nav a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+}
+
+.requester-page .requester-sidebar .nav a::before {
+  content: "";
+  width: 19px;
+  height: 19px;
+  flex: 0 0 19px;
+  background-color: currentColor;
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+  -webkit-mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+}
+
+.requester-page .requester-sidebar .nav a[href="dashboard.html"]::before {
+  mask-image: url("../../assets/icons/dashboard.svg");
+  -webkit-mask-image: url("../../assets/icons/dashboard.svg");
+}
+
+.requester-page .requester-sidebar .nav a[href="explore-equipment-services.html"]::before {
+  mask-image: url("../../assets/icons/requester/equipment-services.svg");
+  -webkit-mask-image: url("../../assets/icons/requester/equipment-services.svg");
+}
+
+.requester-page .requester-sidebar .nav a[href="my-testing-requests.html"]::before {
+  mask-image: url("../../assets/icons/requester/testing-requests.svg");
+  -webkit-mask-image: url("../../assets/icons/requester/testing-requests.svg");
+}
+
+.requester-page .requester-sidebar .nav a[href="laboratory-profile.html"]::before {
+  mask-image: url("../../assets/icons/laboratory.svg");
+  -webkit-mask-image: url("../../assets/icons/laboratory.svg");
+}
+
+@media (min-width: 901px) {
+  html.requester-sidebar-collapsed .requester-page .requester-sidebar {
+    width: 76px;
+    padding-right: 10px;
+    padding-left: 10px;
+  }
+
+  html.requester-sidebar-collapsed .requester-page .main {
+    margin-left: 76px;
+  }
+
+  html.requester-sidebar-collapsed .requester-page .requester-sidebar .brand {
+    justify-content: center;
+    gap: 0;
+    padding-right: 0;
+    padding-left: 0;
+    font-size: 0;
+  }
+
+  html.requester-sidebar-collapsed .requester-page .requester-sidebar .nav {
+    justify-items: center;
+  }
+
+  html.requester-sidebar-collapsed .requester-page .requester-sidebar .nav a {
+    display: block;
+    position: relative;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    font-size: 0;
+  }
+
+  html.requester-sidebar-collapsed .requester-page .requester-sidebar .nav a::before {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  html.requester-sidebar-collapsed .requester-page .requester-sidebar .nav-count {
+    top: 4px;
+    right: 2px;
+    min-width: 18px;
+    padding: 0 4px;
+    transform: none;
+    font-size: 11px;
+  }
+
+  html.requester-sidebar-collapsed .requester-page .requester-sidebar .account-trigger {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    padding-right: 0;
+    padding-left: 0;
+  }
+
+  html.requester-sidebar-collapsed .requester-page .requester-sidebar .account-label,
+  html.requester-sidebar-collapsed .requester-page .requester-sidebar .account-more {
+    display: none;
+  }
+
+  html.requester-sidebar-collapsed .requester-page .requester-sidebar .account-menu {
+    right: auto;
+    bottom: 0;
+    left: calc(100% + 10px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .requester-page .requester-sidebar,
+  .requester-page .main {
+    transition: none;
+  }
+}
+
+@media (max-height: 420px) {
+  .requester-page .requester-sidebar {
+    padding: 8px 10px;
+  }
+
+  .requester-page .requester-sidebar .brand {
+    padding-bottom: 8px;
+    font-size: 16px;
+  }
+
+  .requester-page .requester-sidebar .nav {
+    gap: 3px;
+    margin-top: 8px;
+  }
+
+  .requester-page .requester-sidebar .nav a {
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+
+  .requester-page .requester-sidebar .account-trigger {
+    grid-template-columns: 34px minmax(0, 1fr) auto;
+    gap: 7px;
+    padding: 6px 8px;
+  }
+
+  .requester-page .requester-sidebar .account-avatar {
+    width: 34px;
+    height: 34px;
+  }
+
+  html.requester-sidebar-collapsed .requester-page .requester-sidebar .account-trigger {
+    grid-template-columns: 1fr;
+  }
+}

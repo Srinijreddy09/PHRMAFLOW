@@ -4,6 +4,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
+    <script src="../../js/requester/sidebar-state.js"></script>
     <title>Requester Dashboard | PharmaFlow</title>
     <link rel="stylesheet" href="../../css/shared/tokens.css">
     <link rel="stylesheet" href="../../css/shared/base.css">
@@ -17,19 +18,17 @@
     <link rel="stylesheet" href="../../css/requester/dashboard.css">
 </head>
 
-<body>
+<body class="requester-page requester-dashboard-page">
     <div class="app-shell">
         <aside class="sidebar requester-sidebar">
             <div class="brand"><span class="brand-mark">PF</span>PharmaFlow</div>
-            <nav class="nav"><a class="active" href="dashboard.html">Dashboard<span class="nav-count"
-                        data-count-for="Dashboard"></span></a><a class="" href="explore-equipment-services.html">Explore
-                    Equipment & Services<span class="nav-count"
-                        data-count-for="Explore Equipment & Services"></span></a><a class=""
-                    href="my-testing-requests.html">My Testing Requests<span class="nav-count"
-                        data-count-for="My Testing Requests"></span></a><a class=""
+            <nav class="nav" aria-label="Requester navigation"><a class="active" href="dashboard.html">Dashboard<span class="nav-count"
+                        data-count-for="Dashboard"></span></a><a class="" href="explore-equipment-services.html">Explore<span class="nav-count"
+                        data-count-for="Explore"></span></a><a class=""
+                    href="my-testing-requests.html">My Testing Requests</a><a class=""
                     href="laboratory-profile.html">Laboratory Profile<span class="nav-count"
                         data-count-for="Laboratory Profile"></span></a></nav>
-            <div class="account"><button class="account-trigger" type="button"><span
+            <div class="account"><button class="account-trigger" type="button" aria-expanded="false"><span
                         class="account-avatar">R</span><span class="account-label"><strong
                             data-laboratory-name>Requester Laboratory</strong><small>Requester</small></span><span
                         class="account-more">•••</span></button>
@@ -41,35 +40,76 @@
             </div>
         </aside>
         <main class="main">
-            <header class="topbar">
+            <header class="topbar requester-topbar">
                 <h1>Requester Dashboard</h1>
             </header>
             <section class="page-content">
                 <div class="container requester-container">
-                    <p class="page-intro">Monitor booking approvals, sample dispatch, testing progress, and available
-                        reports.</p>
-                    <div class="dashboard-head">
-                        <div></div><a class="btn btn-primary" href="explore-equipment-services.html">Find Testing
-                            Services</a>
-                    </div>
-                    <div class="requester-metrics" id="metrics"></div>
-                    <section class="requester-section">
-                        <div class="section-head">
-                            <h2>Action Required</h2>
-                        </div>
-                        <div class="table-wrap">
-                            <table class="data-table">
-                                <thead>
-                                    <tr>
-                                        <th>Booking ID</th>
-                                        <th>Provider Laboratory</th>
-                                        <th>Service</th>
-                                        <th>Current Stage</th>
-                                        <th>Next Action</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="actionRows"></tbody>
-                            </table>
+                    <section class="requester-dashboard" aria-label="Requester statistics and booking analytics">
+                        <div class="requester-metrics" id="metrics" aria-live="polite"></div>
+                        <div class="requester-charts">
+                            <article class="requester-chart">
+                                <header class="requester-chart-heading">
+                                    <h2>
+                                        <span class="requester-chart-icon" aria-hidden="true">
+                                            <svg viewBox="0 0 24 24" fill="none">
+                                                <path d="M12 3.5a8.5 8.5 0 1 0 8.5 8.5H12V3.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"></path>
+                                                <path d="M15 3.9v5.1h5.1A8.5 8.5 0 0 0 15 3.9Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"></path>
+                                            </svg>
+                                        </span>
+                                        <span>Booking Approval Status</span>
+                                    </h2>
+                                </header>
+                                <div class="requester-chart-content requester-pie-content">
+                                    <div class="chart-canvas" id="approvalChart"></div>
+                                    <ul class="requester-chart-legend" id="approvalLegend"></ul>
+                                </div>
+                                <div class="requester-chart-tooltip" id="approvalChartTooltip" role="tooltip" aria-hidden="true">
+                                    <span class="requester-chart-tooltip-swatch" aria-hidden="true"></span>
+                                    <span class="requester-chart-tooltip-copy"><strong></strong><small></small></span>
+                                </div>
+                            </article>
+                            <article class="requester-chart">
+                                <header class="requester-chart-heading">
+                                    <h2>
+                                        <span class="requester-chart-icon" aria-hidden="true">
+                                            <svg viewBox="0 0 24 24" fill="none">
+                                                <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.7"></circle>
+                                                <path d="M12 7v5l3.2 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
+                                            </svg>
+                                        </span>
+                                        <span>Testing &amp; Sample Lifecycle</span>
+                                    </h2>
+                                </header>
+                                <div class="requester-chart-content requester-lifecycle-content" id="lifecycleChart"></div>
+                                <div class="requester-lifecycle-stats" id="lifecycleStats"></div>
+                                <div class="requester-chart-tooltip" id="lifecycleChartTooltip" role="tooltip" aria-hidden="true">
+                                    <span class="requester-chart-tooltip-swatch" aria-hidden="true"></span>
+                                    <span class="requester-chart-tooltip-copy"><strong></strong><small></small></span>
+                                </div>
+                            </article>
+                            <article class="requester-chart">
+                                <header class="requester-chart-heading">
+                                    <h2>
+                                        <span class="requester-chart-icon" aria-hidden="true">
+                                            <svg viewBox="0 0 24 24" fill="none">
+                                                <path d="M4 19V5m0 14h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path>
+                                                <path d="m7 15 3.5-4 3 2 4.5-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
+                                                <circle cx="18" cy="7" r="1.2" fill="currentColor"></circle>
+                                            </svg>
+                                        </span>
+                                        <span>Request Completion Breakdown</span>
+                                    </h2>
+                                </header>
+                                <div class="requester-chart-content requester-pie-content">
+                                    <div class="chart-canvas" id="completionChart"></div>
+                                    <ul class="requester-chart-legend" id="completionLegend"></ul>
+                                </div>
+                                <div class="requester-chart-tooltip" id="completionChartTooltip" role="tooltip" aria-hidden="true">
+                                    <span class="requester-chart-tooltip-swatch" aria-hidden="true"></span>
+                                    <span class="requester-chart-tooltip-copy"><strong></strong><small></small></span>
+                                </div>
+                            </article>
                         </div>
                     </section>
                 </div>
