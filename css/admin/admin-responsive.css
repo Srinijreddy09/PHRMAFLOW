@@ -1,0 +1,169 @@
+.admin-sidebar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  align-self: start;
+  height: 100vh;
+  height: 100dvh;
+}
+
+@media (max-width: 900px) {
+  .admin-sidebar {
+    height: auto;
+  }
+}
+
+body.admin-dashboard-page,
+body.admin-verification-page,
+body.admin-laboratory-page,
+body.admin-profile-page {
+  height: auto;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.admin-dashboard-page .app-shell,
+.admin-verification-page .app-shell,
+.admin-laboratory-page .app-shell,
+.admin-profile-page .app-shell {
+  height: auto;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: visible;
+}
+
+.admin-dashboard-page .main,
+.admin-verification-page .main,
+.admin-laboratory-page .main,
+.admin-profile-page .main {
+  height: auto;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: visible;
+}
+
+.admin-dashboard-page .main {
+  grid-template-rows: auto auto;
+}
+
+.admin-dashboard-page .page-content,
+.admin-verification-page .page-content,
+.admin-laboratory-page .page-content,
+.admin-profile-page .page-content {
+  height: auto;
+  min-height: 0;
+  overflow: visible;
+}
+
+.admin-dashboard-page .admin-container,
+.admin-verification-page .admin-container,
+.admin-laboratory-page .admin-container {
+  height: auto;
+  min-height: 0;
+}
+
+.admin-dashboard-page .admin-dashboard {
+  grid-template-rows: auto auto;
+}
+
+.admin-dashboard-page .admin-charts {
+  min-height: 360px;
+}
+
+.admin-verification-page .admin-container,
+.admin-laboratory-page .admin-container {
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-verification-page .verification-table-wrap,
+.admin-laboratory-page .laboratory-table-wrap {
+  height: clamp(300px, 58dvh, 620px);
+  min-height: 300px;
+  flex: none;
+  overflow: auto;
+}
+
+@media (min-width: 901px) {
+  .admin-verification-page .page-content,
+  .admin-laboratory-page .page-content {
+    min-height: calc(100dvh - 74px);
+    flex: 1 0 auto;
+  }
+
+  .admin-verification-page .admin-container,
+  .admin-laboratory-page .admin-container {
+    min-height: calc(100dvh - 102px);
+    flex: 1 0 auto;
+  }
+
+  .admin-verification-page .verification-table-wrap,
+  .admin-laboratory-page .laboratory-table-wrap {
+    height: auto;
+    min-height: 300px;
+    flex: 1 1 auto;
+  }
+
+  .admin-verification-page .verification-pagination,
+  .admin-laboratory-page .laboratory-pagination {
+    min-height: 48px;
+    flex: 0 0 48px;
+    margin-top: auto;
+    padding: 5px 0 3px;
+  }
+}
+
+.admin-laboratory-details-page .app-shell {
+  overflow: visible;
+}
+
+@media (max-width: 820px) {
+  .admin-dashboard-page .admin-charts {
+    min-height: 500px;
+  }
+}
+
+@media (max-height: 720px) and (min-width: 901px) {
+  .admin-laboratory-details-page,
+  .admin-laboratory-details-page .app-shell {
+    height: auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow: visible;
+  }
+
+  .admin-laboratory-details-page .main {
+    height: auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow: visible;
+  }
+
+  .admin-laboratory-details-page .page-content {
+    min-height: 0;
+    flex: none;
+    overflow: visible;
+  }
+
+  .admin-laboratory-details-page .admin-details-container,
+  .admin-laboratory-details-page .details-layout {
+    height: auto;
+    flex: none;
+  }
+
+  .admin-laboratory-details-page .details-layout {
+    grid-template-rows: auto;
+  }
+
+  .admin-laboratory-details-page .details-document-card {
+    height: min(70dvh, 680px);
+    min-height: 420px;
+  }
+
+  .admin-laboratory-details-page .details-information {
+    height: auto;
+    overflow: visible;
+  }
+}

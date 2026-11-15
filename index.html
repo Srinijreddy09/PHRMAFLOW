@@ -13,7 +13,7 @@
   <link href="css/public/public-shell.css" rel="stylesheet">
   <link href="css/public/landing.css" rel="stylesheet">
  </head>
- <body class="public-page">
+ <body class="public-page landing-page">
   <header class="public-header">
    <a class="public-brand" href="index.html">
     <span class="public-brand__mark">
@@ -21,132 +21,117 @@
     </span>
     PharmaFlow
    </a>
-   <nav class="actions" style="margin:0">
-    <a class="btn" href="pages/public/login.html">
-     Login
+   <nav class="landing-nav" aria-label="Main navigation">
+    <a class="landing-sign-in" href="pages/public/login.html">
+     Sign in
     </a>
-    <a class="btn btn-primary" href="pages/public/registration.html">
-     Register
+    <a class="btn btn-primary landing-nav-cta" href="pages/public/registration.html">
+     Get started
     </a>
    </nav>
   </header>
-  <main class="public-main">
+  <main class="public-main landing-main">
    <section class="landing-hero">
-    <div>
+    <div class="landing-hero-copy">
      <h1>
-      Specialized pharmaceutical testing, made accessible
+      Make specialized testing more accessible.
      </h1>
-     <p>
-      Connect with verified laboratories, find the required equipment or test service, and manage the complete testing journey in one place.
+     <p class="landing-hero-description">
+      Find a verified laboratory with the equipment and expertise you need. If your lab has available capacity, make it accessible to others.
      </p>
-     <div class="actions" style="justify-content:flex-start">
+     <div class="landing-hero-actions">
       <a class="btn btn-primary" href="pages/public/registration.html">
-       Register Laboratory
+       Register your laboratory <span aria-hidden="true">&rarr;</span>
       </a>
-      <a class="btn" href="pages/public/login.html">
-       Login
+      <a class="btn landing-secondary-cta" href="pages/public/login.html">
+       Sign in
       </a>
      </div>
     </div>
-    <aside class="connection-panel">
+    <aside class="connection-panel" aria-label="How PharmaFlow connects laboratories">
+     <div class="connection-panel-heading">
+      <h2>How the network connects</h2>
+     </div>
      <div class="connection-flow">
       <div class="connection-node">
-       Requester
-       <br>
-       Laboratory
+       <strong>Requester lab</strong>
+       <span class="connection-node-description">Find equipment and book testing.</span>
       </div>
-      <span class="connection-arrow">
-       &rarr;
+      <span class="connection-arrow" aria-hidden="true">
+       <span></span>
       </span>
       <div class="connection-node connection-node--brand">
-       PharmaFlow
+       <span class="connection-node-mark" aria-hidden="true">PF</span>
+       <strong>PharmaFlow</strong>
+       <span class="connection-node-description">Verified labs and services.</span>
       </div>
-      <span class="connection-arrow">
-       &rarr;
+      <span class="connection-arrow" aria-hidden="true">
+       <span></span>
       </span>
       <div class="connection-node">
-       Service Provider
-       <br>
-       Laboratory
+       <strong>Service provider</strong>
+       <span class="connection-node-description">Share equipment and offer tests.</span>
       </div>
      </div>
-     <p class="muted" style="text-align:center;margin:24px 0 0">
-      Verified access &bull; Service discovery &bull; Testing workflow
-     </p>
     </aside>
    </section>
    <section class="process-section">
-    <h2>
-     How PharmaFlow works
-    </h2>
-    <p class="muted">
-     A controlled workflow from laboratory verification to final report delivery.
-    </p>
+    <div class="process-heading">
+     <h2>From registration to final report</h2>
+    </div>
     <div class="process-grid">
      <article class="process-card">
-      <span class="process-number">
-       1
-      </span>
+      <span class="process-number">01</span>
       <h3>
-       Register and Get Verified
+       Register your laboratory
       </h3>
       <p>
-       Requester and Service Provider laboratories register with licence details and one supporting document. Admin approval is required before login.
+       Submit your licence and a supporting document for admin review.
       </p>
      </article>
      <article class="process-card">
-      <span class="process-number">
-       2
-      </span>
+      <span class="process-number">02</span>
       <h3>
-       Publish Testing Services
+       List equipment and services
       </h3>
       <p>
-       Service Providers add equipment, supported tests, service prices, and available slots through one guided setup.
+       Add available equipment, supported tests, prices and appointment times.
       </p>
      </article>
      <article class="process-card">
-      <span class="process-number">
-       3
-      </span>
+      <span class="process-number">03</span>
       <h3>
-       Find and Request a Slot
+       Request a suitable slot
       </h3>
       <p>
-       Requesters search by equipment or service, apply filters, select a Provider, and submit a booking request.
+       Search by test or instrument, compare providers and request a time.
       </p>
      </article>
      <article class="process-card">
-      <span class="process-number">
-       4
-      </span>
+      <span class="process-number">04</span>
       <h3>
-       Approve and Send Sample
+       Confirm and send your sample
       </h3>
       <p>
-       The Provider approves the request. The Requester submits sample details and sends the physical sample.
+       The provider confirms the request. Then send the sample details and physical sample.
       </p>
      </article>
      <article class="process-card">
-      <span class="process-number">
-       5
-      </span>
+      <span class="process-number">05</span>
       <h3>
-       Track Testing Progress
+       Follow testing progress
       </h3>
       <p>
-       The Provider updates Sample Received, Testing In Progress, and Testing Completed. Both laboratories see the same timeline.
+       Follow updates from sample receipt through testing completion.
       </p>
      </article>
      <article class="process-card">
-      <span class="process-number">
-       6
-      </span>
+      <span class="process-number">06</span>
       <h3>
-       Receive Report and Rate
+       Review your report
       </h3>
       <p>
-       The Provider uploads the report. The Requester downloads it and submits a rating and optional feedback.
+       Download the completed report and leave a rating or feedback.
       </p>
      </article>
     </div>
@@ -159,12 +144,12 @@
       PharmaFlow
      </h3>
      <p>
-      Connecting verified Requester laboratories with Service Provider laboratories offering specialized equipment and testing services.
+      Helping laboratories find trusted testing services and make better use of their equipment.
      </p>
     </div>
     <div>
      <h3>
-      Platform Scope
+      On the platform
      </h3>
      <p>
       Service discovery
@@ -182,12 +167,12 @@
      </h3>
      <p>
       <a href="pages/public/registration.html">
-       Register Laboratory
+       Register a laboratory
       </a>
      </p>
      <p>
       <a href="pages/public/login.html">
-       Login
+       Sign in
       </a>
      </p>
     </div>

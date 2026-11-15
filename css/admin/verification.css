@@ -366,12 +366,12 @@
   .admin-verification-page .page-content {
     min-height: calc(100dvh - 74px);
     overflow: visible;
-    padding-bottom: 32px;
+    padding-bottom: 16px;
   }
 
   .admin-verification-page .admin-container {
     height: auto;
-    min-height: calc(100dvh - 120px);
+    min-height: calc(100dvh - 104px);
     grid-template-rows: max-content max-content minmax(360px, 1fr) 48px;
   }
 
