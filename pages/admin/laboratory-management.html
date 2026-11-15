@@ -100,33 +100,6 @@
   </table>
 </div>
 <nav class="laboratory-pagination" id="pagination" aria-label="Laboratory account pages"></nav>
-<div class="overlay" id="detailOverlay" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
-  <aside class="drawer admin-review-drawer">
-    <header class="overlay-head">
-      <h2 id="detailTitle">Laboratory Details</h2>
-      <button class="btn btn-small" data-close="detailOverlay" type="button">Close</button>
-    </header>
-    <div class="review-layout">
-      <section class="document-column">
-        <div class="document-heading"><h3>Approved Licence Document</h3><button class="btn btn-small" id="downloadApprovedDocument" type="button">Download</button></div>
-        <div class="document-preview" id="approvedDocumentPreview"></div>
-        <div class="document-footer"><span id="approvedDocumentName"></span><button class="btn btn-small" id="openApprovedPreview" type="button">Open Full Preview</button></div>
-      </section>
-      <section class="review-information" id="detailBody"></section>
-    </div>
-    <footer class="overlay-foot"><button class="btn btn-danger" id="toggleStatus" type="button">Deactivate Laboratory</button></footer>
-  </aside>
-</div>
-<div class="overlay" id="statusOverlay" role="dialog" aria-modal="true" aria-labelledby="statusTitle">
-  <section class="modal admin-decision-modal">
-    <header class="overlay-head"><h2 id="statusTitle">Change Account Status</h2><button class="btn btn-small" data-close="statusOverlay" type="button">Close</button></header>
-    <form class="overlay-body" id="statusForm">
-      <p id="statusInstruction" class="muted"></p>
-      <div class="form-group"><label class="required">Reason</label><textarea class="form-control" id="statusReason" maxlength="300"></textarea><div class="field-error"></div></div>
-      <div class="actions"><button class="btn" type="button" data-close="statusOverlay">Cancel</button><button class="btn btn-danger" type="submit" id="confirmStatus">Confirm</button></div>
-    </form>
-  </section>
-</div>
 
         </div>
       </section>

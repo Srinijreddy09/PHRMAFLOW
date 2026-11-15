@@ -18,7 +18,8 @@ export function initializePage(requiredRole) {
   const sidebar = document.querySelector(".admin-sidebar");
   const brand = sidebar?.querySelector(".brand");
   if (brand) {
-    const collapsed = window.matchMedia("(min-width: 901px)").matches &&
+    const collapsed = document.body.classList.contains("admin-laboratory-details-page") ||
+      window.matchMedia("(min-width: 901px)").matches &&
       sessionStorage.getItem("pharmaflow-admin-sidebar-collapsed") === "true";
     document.documentElement.classList.toggle("admin-sidebar-collapsed", collapsed);
     brand.setAttribute("role", "button");

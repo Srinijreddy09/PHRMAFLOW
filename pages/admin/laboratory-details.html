@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="../../js/shared/sidebar-state.js"></script>
+  <script>document.documentElement.classList.add("admin-sidebar-collapsed");</script>
+  <title>Laboratory Details | PharmaFlow</title>
+  <link rel="stylesheet" href="../../css/shared/tokens.css">
+  <link rel="stylesheet" href="../../css/shared/base.css">
+  <link rel="stylesheet" href="../../css/shared/buttons.css">
+  <link rel="stylesheet" href="../../css/shared/forms.css">
+  <link rel="stylesheet" href="../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../css/shared/overlay.css">
+  <link rel="stylesheet" href="../../css/shared/responsive.css">
+  <link rel="stylesheet" href="../../css/admin/admin-common.css">
+  <link rel="stylesheet" href="../../css/admin/laboratory-details.css">
+</head>
+<body class="admin-laboratory-details-page">
+  <div class="app-shell">
+    <aside class="sidebar admin-sidebar">
+      <div class="brand"><span class="brand-mark">PF</span>PharmaFlow</div>
+      <nav class="nav" aria-label="Administrator navigation">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="verification-requests.html">Verification Requests<span class="nav-count" data-nav-count="verification"></span></a>
+        <a href="laboratory-management.html">Laboratory Management</a>
+      </nav>
+      <div class="account">
+        <button class="account-trigger" type="button" aria-expanded="false">
+          <span class="account-avatar">A</span>
+          <span class="account-label"><strong data-user-name>Administrator</strong><small>Account</small></span>
+          <span class="account-more" aria-hidden="true">•••</span>
+        </button>
+        <div class="account-menu">
+          <div class="account-summary"><strong>Administrator</strong><small>admin@pharmaflow.com</small></div>
+          <a href="profile-settings.html">Profile &amp; Settings</a>
+          <button data-logout type="button">Logout</button>
+        </div>
+      </div>
+    </aside>
+    <main class="main">
+      <header class="topbar details-topbar">
+        <h1>Laboratory Details</h1>
+        <a class="details-close" id="closeDetails" href="verification-requests.html"
+           aria-label="Close laboratory details" title="Close laboratory details">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+        </a>
+      </header>
+      <section class="page-content">
+        <div class="container admin-details-container">
+          <div class="details-layout">
+            <section class="details-document-card">
+              <div class="details-card-heading">
+                <div><h3>Licence Document</h3><p id="documentName" class="muted"></p></div>
+                <button class="btn btn-small" id="downloadDocument" type="button" disabled>Download</button>
+              </div>
+              <div class="document-preview" id="documentPreview"></div>
+              <button class="btn btn-small details-preview-button" id="openFullPreview" type="button" disabled>Open Full Preview</button>
+            </section>
+            <div class="details-information">
+              <section class="details-card">
+                <h3>Laboratory and Contact</h3>
+                <div class="details-grid" id="accountDetails"></div>
+              </section>
+              <section class="details-card">
+                <h3>Location</h3>
+                <div class="details-grid" id="locationDetails"></div>
+              </section>
+              <section class="details-card">
+                <h3>Licence and Verification</h3>
+                <div class="details-grid" id="licenceDetails"></div>
+              </section>
+              <section class="details-card hidden" id="crossCheckCard">
+                <h3>Document Cross-check</h3>
+                <div class="details-checks">
+                  <label><input type="checkbox" data-crosscheck> Laboratory name matches the document</label>
+                  <label><input type="checkbox" data-crosscheck> Licence number and authority match</label>
+                  <label><input type="checkbox" data-crosscheck> Address and validity dates match</label>
+                </div>
+              </section>
+              <section class="details-card hidden" id="rejectionCard">
+                <h3>Reject Registration</h3>
+                <p class="muted">Explain what the laboratory needs to correct before resubmitting.</p>
+                <form id="rejectForm">
+                  <div class="form-group">
+                    <label class="required" for="rejectRemark">Rejection reason</label>
+                    <textarea class="form-control" id="rejectRemark" maxlength="500"></textarea>
+                    <div class="field-error" id="rejectError"></div>
+                    <p class="help"><span id="remarkCount">0</span>/500 characters</p>
+                  </div>
+                  <div class="details-actions">
+                    <button class="btn" id="cancelReject" type="button">Cancel</button>
+                    <button class="btn btn-danger" type="submit">Confirm Rejection</button>
+                  </div>
+                </form>
+              </section>
+              <section class="details-card hidden" id="statusReasonCard">
+                <h3 id="statusReasonTitle">Account Status Change</h3>
+                <form id="statusForm">
+                  <div class="form-group">
+                    <label class="required" for="statusReason">Reason</label>
+                    <textarea class="form-control" id="statusReason" maxlength="300"></textarea>
+                    <div class="field-error" id="statusError"></div>
+                  </div>
+                  <div class="details-actions">
+                    <button class="btn" id="cancelStatus" type="button">Cancel</button>
+                    <button class="btn btn-danger" id="confirmStatus" type="submit">Confirm</button>
+                  </div>
+                </form>
+              </section>
+            </div>
+          </div>
+          <div class="details-page-message" id="detailsMessage" aria-live="polite"></div>
+          <footer class="details-footer hidden" id="pendingActions">
+            <button class="btn btn-danger" id="rejectRegistration" type="button">Reject</button>
+            <button class="btn btn-primary" id="approveRegistration" type="button">Approve Registration</button>
+          </footer>
+          <footer class="details-footer hidden" id="approvedActions">
+            <button class="btn" id="changeStatus" type="button">Deactivate Laboratory</button>
+          </footer>
+          <dialog class="details-confirm-dialog" id="approveDialog" aria-labelledby="approveDialogTitle">
+            <form method="dialog">
+              <h2 id="approveDialogTitle">Approve Registration?</h2>
+              <p>This will activate the laboratory account and allow the user to log in.</p>
+              <div class="details-actions">
+                <button class="btn" value="cancel">Cancel</button>
+                <button class="btn btn-primary" id="confirmApproval" value="approve">Approve</button>
+              </div>
+            </form>
+          </dialog>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="../../js/admin/laboratory-details.js"></script>
+</body>
+</html>
