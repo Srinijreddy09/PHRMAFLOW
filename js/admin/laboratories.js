@@ -54,7 +54,7 @@ function filterRecords() {
 function updatePageSize() {
   const table = document.querySelector(".laboratory-table-wrap");
   const header = table.querySelector("thead");
-  pageSize = Math.max(1, Math.floor((table.clientHeight - header.getBoundingClientRect().height) / 44));
+  pageSize = Math.max(1, Math.floor((table.clientHeight - header.getBoundingClientRect().height) / 50));
   currentPage = Math.min(currentPage, Math.max(1, Math.ceil(filteredData.length / pageSize)));
 }
 
@@ -81,6 +81,7 @@ function renderRows() {
   const database = getDatabase();
   const start = (currentPage - 1) * pageSize;
   const pageRecords = filteredData.slice(start, start + pageSize);
+  document.querySelector(".laboratory-table-wrap").classList.toggle("has-results", pageRecords.length > 0);
   rows.innerHTML = pageRecords.length
     ? pageRecords.map(item => `<tr><td>${escapeHtml(database.users.find(user => user.labId === item.id)?.id || "-")}</td><td>${escapeHtml(item.name)}</td><td>${item.type === "PROVIDER" ? "Service Provider" : "Requester"}</td><td>${new Date(item.approved || item.registrationDate).toLocaleDateString("en-IN")}</td><td>${badge(item.status)}</td><td><button class="btn btn-small" type="button" data-id="${escapeHtml(item.id)}">Review</button></td></tr>`).join("")
     : '<tr class="laboratory-empty-row"><td colspan="6">No approved laboratory accounts match the selected filters.</td></tr>';

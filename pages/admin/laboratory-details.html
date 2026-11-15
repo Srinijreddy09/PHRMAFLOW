@@ -108,16 +108,16 @@
                   </div>
                 </form>
               </section>
+              <div class="details-page-message" id="detailsMessage" aria-live="polite"></div>
+              <footer class="details-footer hidden" id="pendingActions">
+                <button class="btn btn-danger" id="rejectRegistration" type="button">Reject</button>
+                <button class="btn btn-primary" id="approveRegistration" type="button">Approve Registration</button>
+              </footer>
+              <footer class="details-footer hidden" id="approvedActions">
+                <button class="btn" id="changeStatus" type="button">Deactivate Laboratory</button>
+              </footer>
             </div>
           </div>
-          <div class="details-page-message" id="detailsMessage" aria-live="polite"></div>
-          <footer class="details-footer hidden" id="pendingActions">
-            <button class="btn btn-danger" id="rejectRegistration" type="button">Reject</button>
-            <button class="btn btn-primary" id="approveRegistration" type="button">Approve Registration</button>
-          </footer>
-          <footer class="details-footer hidden" id="approvedActions">
-            <button class="btn" id="changeStatus" type="button">Deactivate Laboratory</button>
-          </footer>
           <dialog class="details-confirm-dialog" id="approveDialog" aria-labelledby="approveDialogTitle">
             <form method="dialog">
               <h2 id="approveDialogTitle">Approve Registration?</h2>

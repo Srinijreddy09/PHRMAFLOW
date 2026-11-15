@@ -51,7 +51,7 @@ async function renderDocument(record) {
   openFullPreview.disabled = false;
   const isPdf = currentDocument.type === "application/pdf" || currentDocument.name.toLowerCase().endsWith(".pdf");
   documentPreview.innerHTML = isPdf
-    ? `<iframe class="actual-document-frame" src="${currentDocumentUrl}#page=1&view=Fit&zoom=page-fit&toolbar=0&navpanes=0&scrollbar=0" title="Licence document"></iframe>`
+    ? `<iframe class="actual-document-frame" src="${currentDocumentUrl}#page=1&zoom=page-fit&toolbar=0&navpanes=0&scrollbar=0" title="Licence document"></iframe>`
     : `<img class="actual-document-image" src="${currentDocumentUrl}" alt="Uploaded laboratory licence document">`;
 }
 

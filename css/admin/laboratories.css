@@ -196,6 +196,11 @@
   table-layout: fixed;
 }
 
+.laboratory-table-wrap.has-results .data-table,
+.laboratory-table-wrap.has-results .data-table tbody {
+  height: auto;
+}
+
 .laboratory-table-wrap .data-table tbody {
   height: 100%;
 }
@@ -217,12 +222,24 @@
 
 .laboratory-table-wrap .data-table th,
 .laboratory-table-wrap .data-table td {
-  height: 44px;
-  padding: 6px 10px;
+  height: 50px;
+  padding: 8px 12px;
   overflow: hidden;
-  font-size: 13px;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.laboratory-table-wrap .data-table th {
+  font-size: 14px;
+}
+
+.laboratory-table-wrap .data-table td {
+  font-size: 15px;
+}
+
+.laboratory-table-wrap .data-table tbody tr:not(.laboratory-empty-row) td {
+  text-align: left;
+  vertical-align: top;
 }
 
 .laboratory-table-wrap .data-table th:nth-child(1) { width: 15%; }
@@ -233,14 +250,14 @@
 .laboratory-table-wrap .data-table th:nth-child(6) { width: 13%; }
 
 .laboratory-table-wrap .badge {
-  padding: 4px 7px;
-  font-size: 12px;
+  padding: 4px 8px;
+  font-size: 13px;
 }
 
 .laboratory-table-wrap .btn-small {
-  min-height: 30px;
-  padding: 4px 9px;
-  font-size: 12px;
+  min-height: 32px;
+  padding: 5px 10px;
+  font-size: 13px;
 }
 
 .laboratory-pagination {
@@ -350,6 +367,14 @@
 
   .laboratory-table-wrap .data-table {
     table-layout: auto;
+  }
+
+  .laboratory-table-wrap .data-table th,
+  .laboratory-table-wrap .data-table td {
+    height: auto;
+    padding: 7px 8px;
+    font-size: 14px;
+    white-space: normal;
   }
 
   .laboratory-pagination {
