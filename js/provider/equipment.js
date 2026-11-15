@@ -1,4 +1,4 @@
-import { initProvider } from "./provider-common.js";
+import { initProvider, toast } from "./provider-common.js";
 import { getDatabase, saveDatabase } from "../shared/storage.js";
 import { openOverlay, closeOverlay, bindOverlayClosers } from "../shared/modal.js";
 import { saveEquipmentImage, getEquipmentImage, imageUrl } from "../shared/equipment-image-storage.js";
@@ -9,15 +9,15 @@ bindOverlayClosers();
 
 const byId = id => document.getElementById(id);
 const elements = {
-  search: byId('search'), statusFilter: byId('statusFilter'), sort: byId('sort'), clearFilters: byId('clearFilters'),
+  search: byId('search'), statusFilter: byId('statusFilter'), sort: byId('sort'), applyFilters: byId('applyFilters'), clearFilters: byId('clearFilters'),
   addEquipment: byId('addEquipment'), equipmentList: byId('equipmentList'), equipmentForm: byId('equipmentForm'),
   equipmentDrawerTitle: byId('equipmentDrawerTitle'), equipmentName: byId('equipmentName'), equipmentModel: byId('equipmentModel'),
-  equipmentDescription: byId('equipmentDescription'), equipmentStatus: byId('equipmentStatus'), wizardSteps: byId('wizardSteps'),
+  equipmentDescription: byId('equipmentDescription'), equipmentStatus: byId('equipmentStatus'), wizardSteps: byId('wizardSteps'), wizardPagination: byId('wizardPagination'), equipmentCount: byId('equipmentCount'),
   serviceRows: byId('serviceRows'), addService: byId('addService'), pricingRows: byId('pricingRows'),
   equipmentImage: byId('equipmentImage'), chooseImage: byId('chooseImage'), equipmentImagePreview: byId('equipmentImagePreview'),
   equipmentImagePlaceholder: byId('equipmentImagePlaceholder'), slotService: byId('slotService'), slotDate: byId('slotDate'),
   slotStart: byId('slotStart'), slotEnd: byId('slotEnd'), addSlot: byId('addSlot'), slotServiceFilter: byId('slotServiceFilter'),
-  slotStatusFilter: byId('slotStatusFilter'), slotDateFilter: byId('slotDateFilter'), clearSlotFilters: byId('clearSlotFilters'),
+  slotStatusFilter: byId('slotStatusFilter'), slotDateFilter: byId('slotDateFilter'), applySlotFilters: byId('applySlotFilters'), clearSlotFilters: byId('clearSlotFilters'),
   slotSummary: byId('slotSummary'), slotRows: byId('slotRows'), wizardMessage: byId('wizardMessage'),
   saveDraft: byId('saveDraft'), previousStep: byId('previousStep'), nextStep: byId('nextStep'), publish: byId('publish')
 };
@@ -27,26 +27,37 @@ let editingId = null;
 let selectedImage = null;
 let previewObjectUrl = null;
 let wizard = { services: [], slots: [] };
+// Filters take effect only when Apply is clicked.
+const appliedFilters = { search: '', status: 'ALL', sort: 'UPDATED' };
+const appliedSlotFilters = { service: 'ALL', status: 'ALL', date: '' };
 
 const escapeHtml = value => String(value ?? '').replace(/[&<>'"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
 const todayLocal = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); };
-const showMessage = message => { elements.wizardMessage.innerHTML = message ? `<div class="notice error">${escapeHtml(message)}</div>` : ''; };
+// Validation and error messages are shown as toast notifications (empty calls are ignored).
+const showMessage = (message, type = 'warning') => { if (message) toast[type](message); };
 
 async function renderList() {
   const db = getDatabase();
-  const q = elements.search.value.trim().toLowerCase();
+  const q = appliedFilters.search;
   let data = db.equipment.filter(e => e.labId === session.labId).filter(e => {
     const services = Array.isArray(e.services) ? e.services : [];
     const matchesQuery = !q || String(e.name || '').toLowerCase().includes(q) || services.some(s => String(s.name || '').toLowerCase().includes(q));
-    const matchesStatus = elements.statusFilter.value === 'ALL' ||
-      (elements.statusFilter.value === 'DRAFT' && e.draft) ||
-      (elements.statusFilter.value === 'PUBLISHED' && !e.draft && e.status === 'ACTIVE') ||
-      (elements.statusFilter.value === 'INACTIVE' && e.status === 'INACTIVE');
+    const matchesStatus = appliedFilters.status === 'ALL' ||
+      (appliedFilters.status === 'DRAFT' && e.draft) ||
+      (appliedFilters.status === 'PUBLISHED' && !e.draft && e.status === 'ACTIVE') ||
+      (appliedFilters.status === 'INACTIVE' && e.status === 'INACTIVE');
     return matchesQuery && matchesStatus;
   });
-  data.sort(elements.sort.value === 'NAME' ? (a, b) => String(a.name).localeCompare(String(b.name)) : (a, b) => String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')));
+  data.sort(appliedFilters.sort === 'NAME' ? (a, b) => String(a.name).localeCompare(String(b.name)) : (a, b) => String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')));
+  const totalEquipment = db.equipment.filter(e => e.labId === session.labId).length;
+  elements.equipmentCount.textContent = totalEquipment ? `Showing ${data.length} of ${totalEquipment} equipment` : '';
   elements.equipmentList.replaceChildren();
-  if (!data.length) { elements.equipmentList.innerHTML = '<div class="empty">No equipment matches the selected filters.</div>'; return; }
+  if (!data.length) {
+    elements.equipmentList.innerHTML = totalEquipment
+      ? '<div class="empty">No equipment matches the selected filters. Try a different search or status, or click <strong>Clear Filters</strong>.</div>'
+      : '<div class="empty"><strong>No equipment added yet</strong><p>Click <strong>+ Add Equipment</strong> to set up your first instrument, its testing services, pricing and availability.</p></div>';
+    return;
+  }
 
   for (const e of data) {
     const image = await getEquipmentImage(e.id);
@@ -89,7 +100,7 @@ async function renderList() {
 }
 
 function serviceCard(service = {}, index = 0) {
-  return `<article class="service-card" data-index="${index}"><div class="section-head"><h4>Service ${index + 1}</h4><button class="btn btn-small btn-danger remove-service" type="button">Remove</button></div><div class="form-grid"><div class="form-group"><label class="required">Service Name</label><input class="form-control" data-field="name" maxlength="120" value="${escapeHtml(service.name)}"></div><div class="form-group"><label class="required">Accepted Sample Type</label><input class="form-control" data-field="sampleType" maxlength="120" value="${escapeHtml(service.sampleType)}"></div><div class="form-group"><label class="required">Minimum Quantity</label><input class="form-control" data-field="minimum" type="number" min="0.01" step="0.01" value="${escapeHtml(service.minimum)}"></div><div class="form-group"><label class="required">Quantity Unit</label><input class="form-control" data-field="unit" maxlength="30" value="${escapeHtml(service.unit)}"></div><div class="form-group"><label class="required">Testing Duration</label><input class="form-control" data-field="duration" maxlength="80" placeholder="Example: 2 working days" value="${escapeHtml(service.duration)}"></div><div class="form-group"><label class="required">Service Status</label><select class="form-control" data-field="status"><option value="ACTIVE" ${service.status !== 'INACTIVE' ? 'selected' : ''}>Active</option><option value="INACTIVE" ${service.status === 'INACTIVE' ? 'selected' : ''}>Inactive</option></select></div><div class="form-group full"><label class="required">Service Description</label><textarea class="form-control" data-field="description" maxlength="1000">${escapeHtml(service.description)}</textarea></div></div></article>`;
+  return `<article class="service-card" data-index="${index}"><div class="section-head"><h4>Service ${index + 1}</h4><button class="btn btn-small btn-danger remove-service" type="button">Remove</button></div><div class="form-grid"><div class="form-group"><label class="required">Service Name</label><input class="form-control" data-field="name" maxlength="120" placeholder="Example: Assay by HPLC" value="${escapeHtml(service.name)}"><p class="help">The test requesters will book.</p></div><div class="form-group"><label class="required">Accepted Sample Type</label><input class="form-control" data-field="sampleType" maxlength="120" placeholder="Example: Tablet, powder, liquid" value="${escapeHtml(service.sampleType)}"><p class="help">The kind of sample you can test.</p></div><div class="form-group"><label class="required">Minimum Quantity</label><input class="form-control" data-field="minimum" type="number" min="0.01" step="0.01" value="${escapeHtml(service.minimum)}"><p class="help">The smallest sample amount you accept.</p></div><div class="form-group"><label class="required">Quantity Unit</label><input class="form-control" data-field="unit" maxlength="30" placeholder="Example: mg, ml, g" value="${escapeHtml(service.unit)}"><p class="help">Unit for the minimum quantity.</p></div><div class="form-group"><label class="required">Testing Duration</label><input class="form-control" data-field="duration" maxlength="80" placeholder="Example: 2 working days" value="${escapeHtml(service.duration)}"></div><div class="form-group"><label class="required">Service Status</label><select class="form-control" data-field="status"><option value="ACTIVE" ${service.status !== 'INACTIVE' ? 'selected' : ''}>Active</option><option value="INACTIVE" ${service.status === 'INACTIVE' ? 'selected' : ''}>Inactive</option></select><p class="help">Inactive services are hidden from requesters.</p></div><div class="form-group full"><label class="required">Service Description</label><textarea class="form-control" data-field="description" maxlength="1000" placeholder="Explain what this test measures and what requesters will receive">${escapeHtml(service.description)}</textarea></div></div></article>`;
 }
 
 function collectServices() {
@@ -118,17 +129,20 @@ async function openWizard(id = null) {
 
 function renderWizard() {
   [...elements.equipmentForm.querySelectorAll('[data-step]')].forEach(section => section.classList.toggle('hidden', Number(section.dataset.step) !== currentStep));
-  elements.wizardSteps.innerHTML = ['Equipment', 'Services', 'Pricing', 'Availability'].map((label, index) => {
+  const stepLabels = ['Equipment', 'Services', 'Pricing', 'Availability'];
+  const stepTitles = ['Equipment Details', 'Testing Services', 'Price per Service', 'Service Availability'];
+  elements.wizardSteps.innerHTML = `<div class="wizard-progress-top"><div><span class="wizard-progress-count">Step ${currentStep} of 4</span><strong class="wizard-progress-title">${stepTitles[currentStep - 1]}</strong></div><span class="wizard-progress-next">${currentStep < 4 ? `Next: ${stepLabels[currentStep]}` : 'Final step: review and publish'}</span></div><div class="wizard-progress-bar" role="progressbar" aria-label="Setup progress" aria-valuemin="1" aria-valuemax="4" aria-valuenow="${currentStep}"><span style="width:${currentStep * 25}%"></span></div>`;
+  elements.wizardPagination.innerHTML = stepLabels.map((label, index) => {
     const step = index + 1;
     const stateClass = step === currentStep ? 'active' : step < currentStep ? 'completed' : '';
-    return `<button class="equipment-step ${stateClass}" type="button" data-go-step="${step}" ${step === currentStep ? 'aria-current="step"' : ''}><span class="equipment-step-number">${step}</span><span>${label}</span></button>`;
+    return `<button class="wizard-page ${stateClass}" type="button" data-go-step="${step}" title="${label}" aria-label="Step ${step} of 4: ${label}" ${step === currentStep ? 'aria-current="step"' : ''}>${step}</button>`;
   }).join('');
   if (currentStep === 2) {
     elements.serviceRows.innerHTML = wizard.services.map(serviceCard).join('');
     elements.serviceRows.querySelectorAll('.remove-service').forEach((button, index) => button.addEventListener('click', () => { if (wizard.services.length === 1) { showMessage('At least one service is required.'); return; } wizard.services.splice(index, 1); renderWizard(); }));
   }
   if (currentStep === 3) {
-    elements.pricingRows.innerHTML = wizard.services.map((s, index) => `<article class="pricing-card"><div class="form-grid"><div class="form-group"><label>Service</label><input class="form-control read-only" value="${escapeHtml(s.name)}" readonly></div><div class="form-group"><label class="required">Price in INR</label><input class="form-control service-price" data-index="${index}" type="number" min="0.01" step="0.01" value="${Number(s.price) > 0 ? escapeHtml(s.price) : ''}"></div></div></article>`).join('');
+    elements.pricingRows.innerHTML = wizard.services.map((s, index) => `<article class="pricing-card"><div class="form-grid"><div class="form-group"><label>Service</label><input class="form-control read-only" value="${escapeHtml(s.name)}" readonly></div><div class="form-group"><label class="required">Price in INR</label><input class="form-control service-price" data-index="${index}" type="number" min="0.01" step="0.01" value="${Number(s.price) > 0 ? escapeHtml(s.price) : ''}"><p class="help">Required for every active service.</p></div></div></article>`).join('');
     elements.pricingRows.querySelectorAll('.service-price').forEach(i => i.addEventListener('input', () => { wizard.services[Number(i.dataset.index)].price = Number(i.value); }));
   }
   if (currentStep === 4) renderSlots();
@@ -137,16 +151,16 @@ function renderWizard() {
 
 function renderSlots() {
   const serviceOptions = wizard.services.map((s, i) => `<option value="${i}">${escapeHtml(s.name || `Service ${i + 1}`)}</option>`).join('');
-  const previousService = elements.slotService.value; const previousFilter = elements.slotServiceFilter.value || 'ALL';
+  const previousService = elements.slotService.value; const previousFilter = appliedSlotFilters.service || 'ALL';
   elements.slotService.innerHTML = serviceOptions; elements.slotServiceFilter.innerHTML = '<option value="ALL">All Services</option>' + serviceOptions;
   if ([...elements.slotService.options].some(o => o.value === previousService)) elements.slotService.value = previousService;
-  if ([...elements.slotServiceFilter.options].some(o => o.value === previousFilter)) elements.slotServiceFilter.value = previousFilter;
-  const sf = elements.slotServiceFilter.value, st = elements.slotStatusFilter.value, dt = elements.slotDateFilter.value;
+  if ([...elements.slotServiceFilter.options].some(o => o.value === previousFilter)) elements.slotServiceFilter.value = previousFilter; else { elements.slotServiceFilter.value = 'ALL'; appliedSlotFilters.service = 'ALL'; }
+  const sf = appliedSlotFilters.service, st = appliedSlotFilters.status, dt = appliedSlotFilters.date;
   const shown = wizard.slots.filter(s => (sf === 'ALL' || String(s.serviceIndex) === sf) && (st === 'ALL' || s.status === st) && (!dt || s.date === dt)).sort((a,b) => `${a.date}T${a.start}`.localeCompare(`${b.date}T${b.start}`));
   elements.slotSummary.innerHTML = ['AVAILABLE','HELD','BOOKED','BLOCKED'].map(status => `<div class="slot-summary-card"><strong>${wizard.slots.filter(s => s.status === status).length}</strong><span>${status}</span></div>`).join('');
   elements.slotRows.innerHTML = shown.length ? shown.map(s => `<tr><td><strong>${escapeHtml(s.date)}</strong><br><small>${escapeHtml(s.start)}–${escapeHtml(s.end)}</small></td><td>${escapeHtml(wizard.services[s.serviceIndex]?.name || '-')}</td><td>${badge(s.status)}</td><td>${escapeHtml(s.bookingId || 'Not assigned')}</td><td>${['AVAILABLE','BLOCKED'].includes(s.status) ? `<button class="btn btn-small" type="button" data-status="${escapeHtml(s.tempId)}">${s.status === 'AVAILABLE' ? 'Block' : 'Reopen'}</button> <button class="btn btn-small btn-danger" type="button" data-remove="${escapeHtml(s.tempId)}">Remove</button>` : s.status === 'HELD' ? '<a class="btn btn-small" href="booking-requests.html">Review Request</a>' : '<a class="btn btn-small" href="testing-management.html">View Booking</a>'}</td></tr>`).join('') : '<tr><td colspan="5"><div class="empty">No slots match the selected filters.</div></td></tr>';
   elements.slotRows.querySelectorAll('[data-status]').forEach(b => b.addEventListener('click', () => { const slot = wizard.slots.find(x => x.tempId === b.dataset.status); if (slot && ['AVAILABLE','BLOCKED'].includes(slot.status)) { slot.status = slot.status === 'AVAILABLE' ? 'BLOCKED' : 'AVAILABLE'; renderSlots(); } }));
-  elements.slotRows.querySelectorAll('[data-remove]').forEach(b => b.addEventListener('click', () => { const slot = wizard.slots.find(x => x.tempId === b.dataset.remove); if (slot && ['AVAILABLE','BLOCKED'].includes(slot.status) && confirm('Remove this slot?')) { wizard.slots = wizard.slots.filter(x => x.tempId !== b.dataset.remove); renderSlots(); } }));
+  elements.slotRows.querySelectorAll('[data-remove]').forEach(b => b.addEventListener('click', () => { const slot = wizard.slots.find(x => x.tempId === b.dataset.remove); if (slot && ['AVAILABLE','BLOCKED'].includes(slot.status) && confirm('Remove this slot?')) { wizard.slots = wizard.slots.filter(x => x.tempId !== b.dataset.remove); renderSlots(); toast.info('Slot removed. Save or publish to keep your changes.'); } }));
 }
 
 function validStep() {
@@ -194,21 +208,23 @@ function goToStep(targetStep) {
 
   currentStep = target;
   renderWizard();
+  elements.wizardSteps.closest('.overlay-body')?.scrollTo({ top: 0 });
 }
 
 function addMinutes(time, minutes) { const [h,m] = time.split(':').map(Number); const total = h * 60 + m + minutes; if (total >= 1440) return ''; return `${String(Math.floor(total / 60)).padStart(2,'0')}:${String(total % 60).padStart(2,'0')}`; }
 
 elements.chooseImage.addEventListener('click', () => elements.equipmentImage.click());
-elements.equipmentImage.addEventListener('change', () => { const file = elements.equipmentImage.files[0]; if (!file) return; if (!['image/jpeg','image/png'].includes(file.type) || file.size > 5 * 1024 * 1024) { showMessage('Use JPG, JPEG, or PNG up to 5 MB.'); elements.equipmentImage.value = ''; return; } selectedImage = file; if (previewObjectUrl) URL.revokeObjectURL(previewObjectUrl); previewObjectUrl = URL.createObjectURL(file); elements.equipmentImagePreview.src = previewObjectUrl; elements.equipmentImagePreview.classList.remove('hidden'); elements.equipmentImagePlaceholder.classList.add('hidden'); showMessage(''); });
+elements.equipmentImage.addEventListener('change', () => { const file = elements.equipmentImage.files[0]; if (!file) return; if (!['image/jpeg','image/png'].includes(file.type) || file.size > 5 * 1024 * 1024) { showMessage('Use JPG, JPEG, or PNG up to 5 MB.', 'error'); elements.equipmentImage.value = ''; return; } selectedImage = file; if (previewObjectUrl) URL.revokeObjectURL(previewObjectUrl); previewObjectUrl = URL.createObjectURL(file); elements.equipmentImagePreview.src = previewObjectUrl; elements.equipmentImagePreview.classList.remove('hidden'); elements.equipmentImagePlaceholder.classList.add('hidden'); showMessage(''); });
 elements.addEquipment.addEventListener('click', () => openWizard());
 elements.addService.addEventListener('click', () => { collectServices(); wizard.services.push({ status: 'ACTIVE' }); renderWizard(); });
-elements.wizardSteps.addEventListener('click', event => { const stepButton = event.target.closest('[data-go-step]'); if (stepButton) goToStep(stepButton.dataset.goStep); });
+elements.wizardPagination.addEventListener('click', event => { const stepButton = event.target.closest('[data-go-step]'); if (stepButton) goToStep(stepButton.dataset.goStep); });
 elements.nextStep.addEventListener('click', () => goToStep(currentStep + 1));
 elements.previousStep.addEventListener('click', () => goToStep(currentStep - 1));
 document.querySelectorAll('[data-duration]').forEach(b => b.addEventListener('click', () => { if (!elements.slotStart.value) { showMessage('Select Start Time first.'); return; } const end = addMinutes(elements.slotStart.value, Number(b.dataset.duration)); if (!end) { showMessage('The selected duration cannot continue past midnight.'); return; } elements.slotEnd.value = end; showMessage(''); }));
-elements.addSlot.addEventListener('click', () => { const serviceIndex = Number(elements.slotService.value), date = elements.slotDate.value, start = elements.slotStart.value, end = elements.slotEnd.value; if (!Number.isInteger(serviceIndex) || !date || !start || !end || date < todayLocal() || end <= start) { showMessage('Use a current or future date and an End Time later than Start Time.'); return; } const overlap = wizard.slots.some(s => s.serviceIndex === serviceIndex && s.date === date && start < s.end && end > s.start); if (overlap) { showMessage('Duplicate or overlapping slots are not allowed for the same service.'); return; } wizard.slots.push({ tempId: `TMP-${Date.now()}-${Math.random().toString(36).slice(2,7)}`, serviceIndex, date, start, end, status: 'AVAILABLE' }); showMessage(''); elements.slotStart.value = ''; elements.slotEnd.value = ''; renderSlots(); });
-[elements.slotServiceFilter, elements.slotStatusFilter, elements.slotDateFilter].forEach(c => c.addEventListener('change', renderSlots));
-elements.clearSlotFilters.addEventListener('click', () => { elements.slotServiceFilter.value = 'ALL'; elements.slotStatusFilter.value = 'ALL'; elements.slotDateFilter.value = ''; renderSlots(); });
+elements.addSlot.addEventListener('click', () => { const serviceIndex = Number(elements.slotService.value), date = elements.slotDate.value, start = elements.slotStart.value, end = elements.slotEnd.value; if (!Number.isInteger(serviceIndex) || !date || !start || !end || date < todayLocal() || end <= start) { showMessage('Use a current or future date and an End Time later than Start Time.'); return; } const overlap = wizard.slots.some(s => s.serviceIndex === serviceIndex && s.date === date && start < s.end && end > s.start); if (overlap) { showMessage('Duplicate or overlapping slots are not allowed for the same service.'); return; } wizard.slots.push({ tempId: `TMP-${Date.now()}-${Math.random().toString(36).slice(2,7)}`, serviceIndex, date, start, end, status: 'AVAILABLE' }); elements.slotStart.value = ''; elements.slotEnd.value = ''; renderSlots(); toast.success('Slot added. Save or publish to keep your changes.'); });
+function applyCurrentSlotFilters() { appliedSlotFilters.service = elements.slotServiceFilter.value || 'ALL'; appliedSlotFilters.status = elements.slotStatusFilter.value || 'ALL'; appliedSlotFilters.date = elements.slotDateFilter.value || ''; renderSlots(); }
+elements.applySlotFilters.addEventListener('click', () => { applyCurrentSlotFilters(); if (elements.slotRows.querySelector('.empty')) toast.info('No slots match the selected filters.'); });
+elements.clearSlotFilters.addEventListener('click', () => { elements.slotServiceFilter.value = 'ALL'; elements.slotStatusFilter.value = 'ALL'; elements.slotDateFilter.value = ''; applyCurrentSlotFilters(); toast.info('Slot filters cleared.'); });
 elements.saveDraft.addEventListener('click', () => saveEquipment(true));
 elements.publish.addEventListener('click', () => { if (validStep()) saveEquipment(false); });
 
@@ -226,10 +242,14 @@ async function saveEquipment(draft) {
     const slotIndex = db.slots.findIndex(x => x.id === record.id); if (slotIndex >= 0) db.slots[slotIndex] = record; else db.slots.push(record);
   });
   saveDatabase(db); if (selectedImage) await saveEquipmentImage(id, selectedImage); closeOverlay('equipmentOverlay'); await renderList();
+  if (draft) toast.success('Draft saved. You can continue the setup later.');
+  else toast.success(`${equipment.name} saved and published successfully.`);
 }
 
-function toggleEquipment(id) { const db = getDatabase(); const equipment = db.equipment.find(x => x.id === id); if (!equipment) return; equipment.status = equipment.status === 'ACTIVE' ? 'INACTIVE' : 'ACTIVE'; equipment.updatedAt = new Date().toISOString(); saveDatabase(db); renderList(); }
-elements.clearFilters.addEventListener('click', () => { elements.search.value = ''; elements.statusFilter.value = 'ALL'; elements.sort.value = 'UPDATED'; renderList(); });
-elements.search.addEventListener('input', renderList); elements.statusFilter.addEventListener('change', renderList); elements.sort.addEventListener('change', renderList);
+function toggleEquipment(id) { const db = getDatabase(); const equipment = db.equipment.find(x => x.id === id); if (!equipment) return; equipment.status = equipment.status === 'ACTIVE' ? 'INACTIVE' : 'ACTIVE'; equipment.updatedAt = new Date().toISOString(); saveDatabase(db); renderList(); toast.success(`${equipment.name} ${equipment.status === 'ACTIVE' ? 'activated' : 'deactivated'} successfully.`); }
+async function applyCurrentFilters() { appliedFilters.search = elements.search.value.trim().toLowerCase(); appliedFilters.status = elements.statusFilter.value; appliedFilters.sort = elements.sort.value; await renderList(); }
+elements.applyFilters.addEventListener('click', async () => { await applyCurrentFilters(); if (elements.equipmentList.querySelector('.empty') && getDatabase().equipment.some(e => e.labId === session.labId)) toast.info('No equipment matches the selected filters.'); });
+elements.search.addEventListener('keydown', event => { if (event.key === 'Enter') elements.applyFilters.click(); });
+elements.clearFilters.addEventListener('click', async () => { elements.search.value = ''; elements.statusFilter.value = 'ALL'; elements.sort.value = 'UPDATED'; await applyCurrentFilters(); toast.info('Filters cleared.'); });
 elements.slotDate.min = todayLocal();
 renderList();

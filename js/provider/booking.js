@@ -1,4 +1,4 @@
-import { initProvider, equipmentFor, serviceFor } from "./provider-common.js";
+import { initProvider, equipmentFor, serviceFor, createPagination, toast } from "./provider-common.js";
 import { getDatabase, saveDatabase } from "../shared/storage.js";
 import { openOverlay, closeOverlay, bindOverlayClosers } from "../shared/modal.js";
 import { formatMoney } from "../shared/app.js";
@@ -7,6 +7,7 @@ const session = initProvider();
 bindOverlayClosers();
 
 const DEFAULT_STATUS = "PENDING_PROVIDER_APPROVAL";
+const DEFAULT_FILTER = "ALL";
 const APPROVED_STATUSES = new Set([
   "APPROVED",
   "BOOKING_APPROVED",
@@ -53,9 +54,28 @@ function bookingWasRejected(booking) {
     historyStatuses.some(status => REJECTED_STATUSES.has(status));
 }
 
+// Display group: 0 = Pending Approval, 1 = Approved, 2 = Rejected, 3 = anything else
+function statusGroup(booking) {
+  const current = normalizedStatus(booking.status);
+  if (current === DEFAULT_STATUS) return 0;
+  if (REJECTED_STATUSES.has(current)) return 2;
+  if (bookingWasApproved(booking)) return 1;
+  if (bookingWasRejected(booking)) return 2;
+  return 3;
+}
+
+function statusBadge(booking) {
+  const group = statusGroup(booking);
+  if (group === 0) return '<span class="badge warning">Pending Approval</span>';
+  if (group === 1) return '<span class="badge success">Approved</span>';
+  if (group === 2) return '<span class="badge danger">Rejected</span>';
+  return `<span class="badge info">${escapeHtml(normalizedStatus(booking.status).replaceAll("_", " ") || "-")}</span>`;
+}
+
 const searchInput = document.getElementById("search");
 const statusFilter = document.getElementById("statusFilter");
 const serviceFilter = document.getElementById("serviceFilter");
+const applyFilters = document.getElementById("applyFilters");
 const clearFilters = document.getElementById("clearFilters");
 const rows = document.getElementById("rows");
 const bookingDetail = document.getElementById("bookingDetail");
@@ -66,6 +86,10 @@ const rejectForm = document.getElementById("rejectForm");
 const rejectReason = document.getElementById("rejectReason");
 
 let currentId = null;
+// Filters take effect only when Apply is clicked.
+const appliedFilters = { query: "", status: DEFAULT_FILTER, service: "ALL" };
+
+const pager = createPagination({ anchor: rows.closest(".table-wrap"), onChange: () => render() });
 
 const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, character => ({
   "&": "&amp;",
@@ -101,9 +125,9 @@ function setupServices() {
 
 function render() {
   const db = getDatabase();
-  const query = searchInput.value.trim().toLowerCase();
-  const selectedStatus = statusFilter.value || DEFAULT_STATUS;
-  const selectedService = serviceFilter.value || "ALL";
+  const query = appliedFilters.query;
+  const selectedStatus = appliedFilters.status;
+  const selectedService = appliedFilters.service;
 
   const data = (db.bookings || [])
     .filter(booking => booking.providerLabId === session.labId)
@@ -114,9 +138,12 @@ function render() {
       return String(booking.id || "").toLowerCase().includes(query) ||
         requesterName(db, booking).toLowerCase().includes(query);
     })
-    .sort((a, b) => String(b.updatedAt || b.createdAt || "").localeCompare(String(a.updatedAt || a.createdAt || "")));
+    .sort((a, b) => statusGroup(a) - statusGroup(b) ||
+      String(b.updatedAt || b.createdAt || "").localeCompare(String(a.updatedAt || a.createdAt || "")));
 
-  rows.innerHTML = data.length ? data.map(booking => {
+  const pageData = pager.apply(data);
+
+  rows.innerHTML = data.length ? pageData.map(booking => {
     const slot = (db.slots || []).find(item => item.id === booking.slotId);
     return `<tr>
       <td>${escapeHtml(booking.id)}</td>
@@ -125,9 +152,10 @@ function render() {
       <td>${escapeHtml(serviceFor(db, booking.serviceId)?.name || "-")}</td>
       <td>${slot ? `${escapeHtml(slot.date)}, ${escapeHtml(slot.start)}` : "-"}</td>
       <td>${formatMoney(Number(booking.price) || 0)}</td>
+      <td>${statusBadge(booking)}</td>
       <td><button class="btn btn-small" type="button" data-id="${escapeHtml(booking.id)}">View Details</button></td>
     </tr>`;
-  }).join("") : '<tr><td colspan="7"><div class="empty">No booking requests match the selected filters.</div></td></tr>';
+  }).join("") : '<tr><td colspan="8"><div class="empty">No booking requests match the selected filters.</div></td></tr>';
 
   rows.querySelectorAll("[data-id]").forEach(button => {
     button.addEventListener("click", () => show(button.dataset.id));
@@ -176,6 +204,8 @@ function decide(approved, reason = "") {
   closeOverlay("rejectOverlay");
   setupServices();
   render();
+  if (approved) toast.success(`Booking ${booking.id} approved successfully.`);
+  else toast.success(`Booking ${booking.id} rejected. The requester will see your reason.`);
 }
 
 approveButton.addEventListener("click", () => {
@@ -198,18 +228,32 @@ rejectForm.addEventListener("submit", event => {
   decide(false, reason);
 });
 
-clearFilters.addEventListener("click", () => {
-  searchInput.value = "";
-  statusFilter.value = DEFAULT_STATUS;
-  serviceFilter.value = "ALL";
+function applyCurrentFilters() {
+  appliedFilters.query = searchInput.value.trim().toLowerCase();
+  appliedFilters.status = statusFilter.value || DEFAULT_FILTER;
+  appliedFilters.service = serviceFilter.value || "ALL";
+  pager.reset();
   render();
+}
+
+applyFilters.addEventListener("click", () => {
+  applyCurrentFilters();
+  if (rows.querySelector(".empty")) toast.info("No booking requests match the selected filters.");
 });
 
-searchInput.addEventListener("input", render);
-statusFilter.addEventListener("change", render);
-serviceFilter.addEventListener("change", render);
+searchInput.addEventListener("keydown", event => {
+  if (event.key === "Enter") applyFilters.click();
+});
 
-statusFilter.value = DEFAULT_STATUS;
+clearFilters.addEventListener("click", () => {
+  searchInput.value = "";
+  statusFilter.value = DEFAULT_FILTER;
+  serviceFilter.value = "ALL";
+  applyCurrentFilters();
+  toast.info("Filters cleared.");
+});
+
+statusFilter.value = DEFAULT_FILTER;
 setupServices();
 render();
 

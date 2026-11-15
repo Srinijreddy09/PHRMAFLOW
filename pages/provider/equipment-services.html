@@ -14,11 +14,13 @@
   <link rel="stylesheet" href="../../css/shared/responsive.css">
   <link rel="stylesheet" href="../../css/provider/provider-common.css">
   <link rel="stylesheet" href="../../css/provider/equipment.css">
+  <script>try{if(sessionStorage.getItem("pharmaflow-provider-sidebar-collapsed")==="true")document.documentElement.classList.add("provider-sidebar-collapsed")}catch(e){}</script>
 </head>
 <body>
-  <div class="app-shell">
-    <aside class="sidebar provider-sidebar">
-      <div class="brand"><span class="brand-mark">PF</span>PharmaFlow</div>
+  <div class="app-shell provider-shell">
+      <div class="sidebar-backdrop" aria-hidden="true"></div>
+    <aside class="sidebar provider-sidebar" id="providerSidebar">
+      <div class="brand"><span class="brand-mark">PF</span>PharmaFlow<button class="sidebar-toggle" type="button" data-sidebar-toggle aria-controls="providerSidebar" aria-expanded="true" aria-label="Close sidebar" title="Close sidebar"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
       <nav class="nav" aria-label="Provider navigation">
         <a href="dashboard.html">Dashboard<span class="nav-count" data-count-for="Dashboard"></span></a>
         <a href="laboratory-profile.html">Laboratory Profile<span class="nav-count" data-count-for="Laboratory Profile"></span></a>
@@ -42,32 +44,44 @@
     </aside>
 
     <main class="main">
-      <header class="topbar"><h1>Equipment &amp; Services</h1></header>
+      <header class="topbar"><button class="topbar-toggle" type="button" data-sidebar-toggle aria-controls="providerSidebar" aria-expanded="false" aria-label="Open sidebar" title="Open sidebar"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><h1>Equipment &amp; Services</h1></header>
       <section class="page-content">
         <div class="container provider-container">
           <p class="page-intro">Manage equipment, linked testing services, pricing, and future availability from one place.</p>
+          <ol class="equipment-guide" aria-label="How equipment setup works">
+            <li><span>1</span><div><strong>Add equipment</strong><small>Name, photo and description of the instrument</small></div></li>
+            <li><span>2</span><div><strong>Add testing services</strong><small>Tests you perform using this equipment</small></div></li>
+            <li><span>3</span><div><strong>Set pricing</strong><small>Price in INR for each service</small></div></li>
+            <li><span>4</span><div><strong>Create availability</strong><small>Dates and time slots requesters can book</small></div></li>
+          </ol>
+          <div class="equipment-section-head">
+            <div>
+              <h2>Your Equipment</h2>
+              <p>Search and manage the instruments your laboratory offers. Only published, active equipment is visible to requesters.</p>
+            </div>
+            <span class="equipment-count" id="equipmentCount" aria-live="polite"></span>
+          </div>
           <div class="equipment-toolbar">
             <div class="provider-filter-grid">
-              <label class="sr-only" for="search">Search equipment or testing service</label>
-              <input class="form-control" id="search" placeholder="Search equipment or testing service">
-              <label class="sr-only" for="statusFilter">Filter by status</label>
-              <select class="form-control" id="statusFilter"><option value="ALL">All Statuses</option><option value="PUBLISHED">Published</option><option value="DRAFT">Draft</option><option value="INACTIVE">Inactive</option></select>
-              <label class="sr-only" for="sort">Sort equipment</label>
-              <select class="form-control" id="sort"><option value="UPDATED">Recently Updated</option><option value="NAME">Equipment Name</option></select>
-              <button class="btn" id="clearFilters" type="button">Clear</button>
+              <div class="filter-field"><label for="search">Search</label><input class="form-control" id="search" placeholder="Equipment or testing service name"></div>
+              <div class="filter-field"><label for="statusFilter">Status</label><select class="form-control" id="statusFilter"><option value="ALL">All Statuses</option><option value="PUBLISHED">Published</option><option value="DRAFT">Draft</option><option value="INACTIVE">Inactive</option></select></div>
+              <div class="filter-field"><label for="sort">Sort by</label><select class="form-control" id="sort"><option value="UPDATED">Recently Updated</option><option value="NAME">Equipment Name</option></select></div>
+              <button class="btn btn-primary" id="applyFilters" type="button">Apply</button>
+              <button class="btn" id="clearFilters" type="button">Clear Filters</button>
             </div>
-            <button class="btn btn-primary" id="addEquipment" type="button">Add Equipment</button>
+            <button class="btn btn-primary" id="addEquipment" type="button">+ Add Equipment</button>
           </div>
           <div id="equipmentList" class="equipment-list" aria-live="polite"></div>
 
           <div class="overlay" id="equipmentOverlay" aria-hidden="true">
             <aside class="drawer provider-drawer equipment-drawer" role="dialog" aria-modal="true" aria-labelledby="equipmentDrawerTitle">
-              <header class="overlay-head"><h2 id="equipmentDrawerTitle">Add Equipment</h2><button class="btn btn-small" data-close="equipmentOverlay" type="button">Close</button></header>
+              <header class="overlay-head"><div><h2 id="equipmentDrawerTitle">Add Equipment</h2><p class="drawer-sub">Set up an instrument, its testing services, pricing and availability.</p></div><button class="btn btn-small" data-close="equipmentOverlay" type="button">Close</button></header>
               <div class="overlay-body">
-                <div class="equipment-stepper" id="wizardSteps" aria-label="Equipment setup progress"></div>
+                <p class="muted wizard-intro">Complete the four steps below to set up your equipment. You can use <strong>Save Draft</strong> at any time and continue later from the equipment card.</p>
+                <div class="wizard-progress" id="wizardSteps" aria-label="Equipment setup progress"></div>
                 <form id="equipmentForm" novalidate>
                   <section data-step="1">
-                    <h3>Equipment Details</h3><p class="muted">Add an image and the information requesters need to recognize the instrument.</p>
+                    <h3>Equipment Details</h3><p class="muted">Tell requesters what this instrument is. Add a clear photo, its name, and a short description of what it can do.</p>
                     <div class="equipment-details-grid">
                       <div>
                         <label class="equipment-image-box" for="equipmentImage"><img class="hidden" id="equipmentImagePreview" alt="Equipment preview"><span id="equipmentImagePlaceholder">＋<small>Upload equipment image</small></span></label>
@@ -75,31 +89,31 @@
                         <button class="btn btn-small" id="chooseImage" type="button">Choose Image</button><p class="help">JPG, JPEG, or PNG • Maximum 5 MB</p>
                       </div>
                       <div class="form-grid">
-                        <div class="form-group"><label class="required" for="equipmentName">Equipment Name</label><input class="form-control" id="equipmentName" maxlength="120"></div>
-                        <div class="form-group"><label for="equipmentModel">Manufacturer / Model</label><input class="form-control" id="equipmentModel" maxlength="120"></div>
-                        <div class="form-group full"><label class="required" for="equipmentDescription">Equipment Description</label><textarea class="form-control" id="equipmentDescription" maxlength="1000"></textarea></div>
-                        <div class="form-group"><label class="required" for="equipmentStatus">Equipment Status</label><select class="form-control" id="equipmentStatus"><option value="ACTIVE">Active</option><option value="INACTIVE">Inactive</option></select></div>
+                        <div class="form-group"><label class="required" for="equipmentName">Equipment Name</label><input class="form-control" id="equipmentName" maxlength="120" placeholder="Example: HPLC System"><p class="help">The name requesters will see and search for.</p></div>
+                        <div class="form-group"><label for="equipmentModel">Manufacturer / Model</label><input class="form-control" id="equipmentModel" maxlength="120" placeholder="Example: Agilent 1260 Infinity II"><p class="help">Optional. Helps requesters recognise the exact instrument.</p></div>
+                        <div class="form-group full"><label class="required" for="equipmentDescription">Equipment Description</label><textarea class="form-control" id="equipmentDescription" maxlength="1000" placeholder="Describe what this equipment is used for and its key capabilities"></textarea><p class="help">At least 10 characters.</p></div>
+                        <div class="form-group"><label class="required" for="equipmentStatus">Equipment Status</label><select class="form-control" id="equipmentStatus"><option value="ACTIVE">Active</option><option value="INACTIVE">Inactive</option></select><p class="help">Active equipment is shown to requesters once published. Inactive equipment stays hidden.</p></div>
                       </div>
                     </div>
                   </section>
-                  <section data-step="2" class="hidden"><h3>Testing Services</h3><p class="muted">Add one or more services performed using this equipment.</p><div id="serviceRows"></div><button class="btn" id="addService" type="button">Add Another Service</button></section>
-                  <section data-step="3" class="hidden"><h3>Price per Service</h3><p class="muted">Enter the current INR price displayed to requesters. Existing bookings keep their original booked price.</p><div id="pricingRows"></div></section>
+                  <section data-step="2" class="hidden"><h3>Testing Services</h3><p class="muted">List each test you can perform using this equipment. Add as many services as you offer; each one gets its own price and availability.</p><div id="serviceRows"></div><button class="btn" id="addService" type="button">Add Another Service</button></section>
+                  <section data-step="3" class="hidden"><h3>Price per Service</h3><p class="muted">Enter the price in INR for each service. This is the price requesters will see. Existing bookings keep the price they were booked at.</p><div id="pricingRows"></div></section>
                   <section data-step="4" class="hidden">
-                    <h3>Service Availability</h3><p class="muted">Create future slots and manage Available, Held, Booked, and Blocked states.</p>
-                    <div class="create-slot-card"><h4>Create Slot</h4><div class="slot-create-grid">
+                    <h3>Service Availability</h3><p class="muted">Create the dates and time windows when requesters can book each service. At least one future Available slot is needed to publish active equipment.</p>
+                    <div class="create-slot-card"><h4>Create Slot</h4><p class="muted slot-help">Choose a service, a date and a start and end time, then click Add Slot. Use the quick duration buttons to fill the end time.</p><div class="slot-create-grid">
                       <div class="form-group"><label class="required" for="slotService">Service</label><select class="form-control" id="slotService"></select></div>
                       <div class="form-group"><label class="required" for="slotDate">Available Date</label><input class="form-control" id="slotDate" type="date"></div>
                       <div class="form-group"><label class="required" for="slotStart">Start Time</label><input class="form-control" id="slotStart" type="time"></div>
                       <div class="form-group"><label class="required" for="slotEnd">End Time</label><input class="form-control" id="slotEnd" type="time"></div>
                       <button class="btn btn-primary" id="addSlot" type="button">Add Slot</button>
                     </div><div class="quick-duration"><span>Quick duration:</span><button class="btn btn-small" type="button" data-duration="30">30 min</button><button class="btn btn-small" type="button" data-duration="60">1 hour</button><button class="btn btn-small" type="button" data-duration="120">2 hours</button></div></div>
-                    <div class="slot-manager"><div class="section-head"><div><h4>Manage Created Slots</h4><p>Only Available and Blocked slots can be manually changed.</p></div></div>
-                      <div class="slot-filter-grid"><select class="form-control" id="slotServiceFilter"><option value="ALL">All Services</option></select><select class="form-control" id="slotStatusFilter"><option value="ALL">All Statuses</option><option value="AVAILABLE">Available</option><option value="HELD">Held</option><option value="BOOKED">Booked</option><option value="BLOCKED">Blocked</option></select><input class="form-control" id="slotDateFilter" type="date" aria-label="Filter slots by date"><button class="btn" id="clearSlotFilters" type="button">Clear</button></div>
+                    <div class="slot-manager"><div class="section-head"><div><h4>Manage Created Slots</h4><p>Review the slots you have created. Only Available and Blocked slots can be manually changed.</p></div></div>
+                      <div class="slot-filter-grid"><select class="form-control" id="slotServiceFilter"><option value="ALL">All Services</option></select><select class="form-control" id="slotStatusFilter"><option value="ALL">All Statuses</option><option value="AVAILABLE">Available</option><option value="HELD">Held</option><option value="BOOKED">Booked</option><option value="BLOCKED">Blocked</option></select><input class="form-control" id="slotDateFilter" type="date" aria-label="Filter slots by date"><button class="btn btn-primary" id="applySlotFilters" type="button">Apply</button><button class="btn" id="clearSlotFilters" type="button">Clear</button></div>
                       <div id="slotSummary" class="slot-summary"></div><div class="table-wrap"><table class="data-table"><thead><tr><th>Date and Time</th><th>Service</th><th>Status</th><th>Booking / Request</th><th>Action</th></tr></thead><tbody id="slotRows"></tbody></table></div>
                     </div>
                   </section>
                   <div id="wizardMessage" role="alert" aria-live="assertive"></div>
-                  <div class="equipment-wizard-actions"><button class="btn" id="saveDraft" type="button">Save Draft</button><div><button class="btn" id="previousStep" type="button">Previous</button><button class="btn btn-primary" id="nextStep" type="button">Save &amp; Next</button><button class="btn btn-primary hidden" id="publish" type="button">Publish Equipment</button></div></div>
+                  <div class="equipment-wizard-actions"><button class="btn" id="saveDraft" type="button">Save Draft</button><div class="wizard-nav"><button class="btn" id="previousStep" type="button">&lsaquo; Previous</button><nav class="wizard-pagination" id="wizardPagination" aria-label="Setup steps"></nav><button class="btn btn-primary" id="nextStep" type="button">Save &amp; Next &rsaquo;</button><button class="btn btn-primary hidden" id="publish" type="button">Publish Equipment</button></div></div>
                 </form>
               </div>
             </aside>
