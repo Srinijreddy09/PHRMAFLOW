@@ -1,0 +1,127 @@
+.status-icon.is-deactivated {
+  color: var(--error);
+  background: var(--error-bg);
+}
+
+.status-icon.is-active {
+  color: var(--success);
+  background: var(--success-bg);
+}
+
+.status-shell {
+  width: min(760px, 100%);
+  border-radius: 16px;
+  box-shadow: 0 14px 36px rgba(16, 42, 58, .09);
+}
+
+.status-heading {
+  margin-bottom: 28px;
+}
+
+.status-heading h1 {
+  color: var(--brand-950);
+  font-size: 36px;
+}
+
+.status-heading p {
+  margin: 10px 0 0;
+  line-height: 1.6;
+}
+
+.status-summary {
+  gap: 20px;
+  align-items: flex-start;
+  padding: 30px;
+  background: linear-gradient(135deg, #fff, var(--soft));
+}
+
+.status-icon {
+  flex-basis: 58px;
+  height: 58px;
+  border-width: 2px;
+  font-size: 25px;
+}
+
+.status-summary h2 {
+  margin: 2px 0 8px;
+  color: var(--brand-950);
+  font-size: 23px;
+}
+
+.status-summary p {
+  margin-bottom: 0;
+  line-height: 1.65;
+}
+
+.status-remark {
+  margin: 22px 30px;
+  padding: 18px 20px;
+  border-color: #efdfb7;
+  border-radius: 10px;
+  background: var(--warning-bg);
+}
+
+.status-remark h3 {
+  margin: 0 0 8px;
+  color: var(--warning);
+  font-size: 14px;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.status-remark p {
+  margin-bottom: 0;
+  color: var(--text);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.status-contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin: 0;
+  padding: 18px 30px 22px;
+  border-top: 1px solid var(--border);
+  background: var(--soft);
+  color: var(--muted);
+}
+
+.status-contact a {
+  color: var(--brand-900);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 650px) {
+  .status-heading h1 {
+    font-size: 31px;
+  }
+
+  .status-summary {
+    gap: 14px;
+    padding: 22px 18px;
+  }
+
+  .status-icon {
+    flex-basis: 48px;
+    height: 48px;
+    font-size: 21px;
+  }
+
+  .status-summary h2 {
+    font-size: 20px;
+  }
+
+  .status-remark {
+    margin: 16px;
+    padding: 16px;
+  }
+
+  .status-contact {
+    padding: 16px;
+  }
+}

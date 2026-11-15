@@ -22,6 +22,7 @@ function getDashboardStats() {
 
   return {
     pendingVerification: registrationOutcomes[0].value,
+    rejectedRegistrations: registrationOutcomes[2].value,
     approvedRequesters: laboratories.filter(item => item.type === "REQUESTER").length,
     approvedProviders: laboratories.filter(item => item.type === "PROVIDER").length,
     activeLaboratories,
@@ -38,9 +39,10 @@ function renderMetrics(stats) {
   const metricDefinitions = [
     ["Pending verification", stats.pendingVerification, `<circle cx="12" cy="12" r="8.5"></circle><path d="M12 7v5l3 2"></path>`],
     ["Approved requesters", stats.approvedRequesters, `<circle cx="9" cy="8" r="3"></circle><path d="M3.5 19v-1.5a5.5 5.5 0 0 1 11 0V19h-11ZM16 11a3 3 0 1 0 0-6M17 14a4.5 4.5 0 0 1 3.5 4.4V19H17"></path>`],
-    ["Service providers", stats.approvedProviders, `<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3M8 15h8"></path>`],
+    ["Approved service providers", stats.approvedProviders, `<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3M8 15h8"></path>`],
     ["Active laboratories", stats.activeLaboratories, `<path d="M4 20V6h16v14M2.5 20h19M8 9h2m4 0h2M8 13h2m4 0h2M8 17h2m4 0h2"></path>`],
-    ["Inactive laboratories", stats.inactiveLaboratories, `<circle cx="12" cy="12" r="8.5"></circle><path d="M9.5 9v6m5-6v6"></path>`]
+    ["Inactive laboratories", stats.inactiveLaboratories, `<circle cx="12" cy="12" r="8.5"></circle><path d="M9.5 9v6m5-6v6"></path>`],
+    ["Rejected registrations", stats.rejectedRegistrations, `<circle cx="12" cy="12" r="8.5"></circle><path d="m9 9 6 6m0-6-6 6"></path>`]
   ];
 
   document.getElementById("metrics").innerHTML = metricDefinitions.map(([label, value, icon]) => `

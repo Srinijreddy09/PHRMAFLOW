@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Account Status | PharmaFlow</title>
+  <link href="../../css/shared/tokens.css" rel="stylesheet">
+  <link href="../../css/shared/base.css" rel="stylesheet">
+  <link href="../../css/shared/buttons.css" rel="stylesheet">
+  <link href="../../css/public/public-shell.css" rel="stylesheet">
+  <link href="../../css/public/registration-status.css" rel="stylesheet">
+  <link href="../../css/public/account-deactivated.css" rel="stylesheet">
+</head>
+<body class="public-page">
+  <header class="public-header">
+    <a class="public-brand" href="../../index.html"><span class="public-brand__mark">PF</span>PharmaFlow</a>
+  </header>
+  <main class="public-main">
+    <div class="status-heading">
+      <h1>Account Status</h1>
+      <p class="muted">Your access to PharmaFlow is currently unavailable.</p>
+    </div>
+    <section class="status-shell" aria-live="polite" aria-labelledby="statusTitle">
+      <div class="status-summary">
+        <span class="status-icon is-deactivated" id="statusIcon" aria-hidden="true">!</span>
+        <div>
+          <h2 id="statusTitle">Account Deactivated</h2>
+          <p class="muted" id="statusMessage">This account has been deactivated by the Admin. Contact the Admin for help. You can log in again once the account is activated.</p>
+        </div>
+      </div>
+      <section class="status-remark hidden" id="deactivationReasonSection" aria-labelledby="deactivationReasonHeading">
+        <h3 id="deactivationReasonHeading">Reason for Deactivation</h3>
+        <p id="deactivationReason"></p>
+      </section>
+      <p class="status-contact hidden" id="deactivationContact">
+        <span>Need help? Contact the Admin:</span>
+        <a href="mailto:support@pharmaflow-demo.com">support@pharmaflow-demo.com</a>
+      </p>
+    </section>
+  </main>
+  <script type="module" src="../../js/public/account-deactivated.js"></script>
+</body>
+</html>

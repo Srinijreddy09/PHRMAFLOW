@@ -270,24 +270,49 @@
   padding-top: 5px;
 }
 
+@media (min-width: 901px) {
+  .admin-laboratory-page .admin-container {
+    display: grid;
+    grid-template-rows: max-content max-content minmax(0, 1fr) 48px;
+    align-content: stretch;
+  }
+
+  .admin-laboratory-page .laboratory-filter-card { grid-row: 1; }
+  .admin-laboratory-page #filterMessage { grid-row: 2; }
+  .admin-laboratory-page .laboratory-table-wrap { grid-row: 3; }
+  .admin-laboratory-page .laboratory-pagination { grid-row: 4; }
+
+  .laboratory-pagination {
+    min-height: 48px;
+    padding: 5px 0 3px;
+  }
+}
+
 .laboratory-page-button {
   display: inline-grid;
-  min-width: 27px;
-  height: 27px;
+  min-width: 42px;
+  height: 40px;
   place-items: center;
-  padding: 0 5px;
+  padding: 0 10px;
   border: 1px solid var(--border);
-  border-radius: 50%;
+  border-radius: 8px;
   background: #fff;
   color: var(--brand-900);
   font: inherit;
-  font-size: 12px;
+  font-size: 15px;
+  font-weight: 650;
   cursor: pointer;
+  transition: border-color .16s ease, background .16s ease, color .16s ease;
+}
+
+.laboratory-page-button:not(:disabled):hover {
+  border-color: var(--brand-700);
+  background: var(--brand-50);
 }
 
 .laboratory-page-button svg {
-  width: 14px;
-  height: 14px;
+  width: 17px;
+  height: 17px;
 }
 
 .laboratory-page-button[aria-current="page"] {
@@ -297,12 +322,16 @@
 }
 
 .laboratory-page-button:disabled {
+  background: var(--soft);
   color: #9aa8ae;
   cursor: not-allowed;
 }
 
 .laboratory-page-ellipsis {
-  padding: 0 3px;
+  display: grid;
+  min-width: 24px;
+  height: 40px;
+  place-items: center;
   color: var(--muted);
 }
 
@@ -379,5 +408,36 @@
 
   .laboratory-pagination {
     flex-wrap: wrap;
+  }
+}
+
+@media (max-height: 720px) and (min-width: 901px) {
+  .admin-laboratory-page,
+  .admin-laboratory-page .app-shell {
+    height: auto;
+    min-height: 100dvh;
+    overflow: visible;
+  }
+
+  .admin-laboratory-page .main {
+    min-height: 100dvh;
+    overflow: visible;
+  }
+
+  .admin-laboratory-page .page-content {
+    min-height: calc(100dvh - 74px);
+    overflow: visible;
+    padding-bottom: 32px;
+  }
+
+  .admin-laboratory-page .admin-container {
+    height: auto;
+    min-height: calc(100dvh - 120px);
+    grid-template-rows: max-content max-content minmax(360px, 1fr) 48px;
+  }
+
+  .laboratory-table-wrap {
+    min-height: 360px;
+    overflow: auto;
   }
 }

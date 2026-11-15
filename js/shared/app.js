@@ -3,7 +3,8 @@ import {
 } from "../data/mock-data.js";
 import {
   getSession,
-  clearSession
+  clearSession,
+  getDatabase
 } from "./storage.js";
 export function initializePage(requiredRole) {
   seedDatabase();
@@ -11,6 +12,17 @@ export function initializePage(requiredRole) {
   if (!session || session.role !== requiredRole || session.status !== "APPROVED") {
     location.href = "../public/login.html";
     return null;
+  }
+  if (requiredRole !== "ADMIN") {
+    const database = getDatabase();
+    const user = database?.users.find(item => item.id === session.id);
+    const laboratory = user?.labId && database?.laboratories.find(item => item.id === user.labId);
+    if (user?.status === "INACTIVE" || laboratory?.status === "INACTIVE") {
+      sessionStorage.setItem("deactivatedAccountUserId", user.id);
+      clearSession();
+      location.href = "../public/account-deactivated.html";
+      return null;
+    }
   }
   document.querySelectorAll("[data-user-name]").forEach(element => {
     element.textContent = session.name;

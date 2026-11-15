@@ -28,20 +28,27 @@ togglePassword.onclick = () => {
 };
 form.onsubmit = event => {
   event.preventDefault();
+  sessionStorage.removeItem("deactivatedAccountUserId");
   clearErrors(form);
   message.innerHTML = "";
   if (!validators.email(email.value)) setError(form, "email", "Enter a valid email address.");
   if (!password.value) setError(form, "password", "Password is required.");
   if (!validators.email(email.value) || !password.value) return;
-  const user = getDatabase().users.find(item => item.email === email.value && item.password === password
-    .value);
+  const database = getDatabase();
+  const user = database.users.find(item => item.email === email.value && item.password === password.value);
   if (!user) {
     message.innerHTML =
       '<div class="login-error" role="alert">Invalid email address or password. Please try again.</div>';
     return;
   }
+  const laboratory = (database.laboratories || []).find(item => item.id === user.labId);
+  if (user.status === "INACTIVE" || laboratory?.status === "INACTIVE") {
+    sessionStorage.setItem("deactivatedAccountUserId", user.id);
+    location.href = "account-deactivated.html";
+    return;
+  }
   if (["PENDING", "REJECTED"].includes(user.status)) {
-    const registration = getDatabase().registrations.find(item => item.userId === user.id);
+    const registration = (database.registrations || []).find(item => item.userId === user.id);
     if (registration) sessionStorage.setItem("registrationId", registration.id);
     location.href = "registration-status.html";
     return;

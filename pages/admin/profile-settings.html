@@ -55,12 +55,13 @@
       <header class="topbar"><h1>Profile & Settings</h1></header>
       <section class="page-content">
         <div class="container admin-container">
-          <div class="admin-page-heading">
-            <p>Manage the Admin name, email address, mobile number, and password. System-controlled details remain read-only.</p>
-          </div>
-          
 <section class="admin-profile-card">
-  <div class="section-head"><h2>Account Information</h2></div>
+  <div class="profile-card-heading">
+    <h2>Account Information</h2>
+    <a class="profile-close" href="dashboard.html" aria-label="Close profile settings" title="Close profile settings">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+    </a>
+  </div>
   <form id="profileForm" class="admin-profile-form">
     <div class="form-grid">
       <div class="form-group"><label>User ID</label><input class="form-control read-only" id="adminId" readonly></div>
@@ -68,7 +69,6 @@
       <div class="form-group"><label>Admin Name <span class="edit-indicator" aria-hidden="true">✎</span></label><input class="form-control" id="adminName" name="name"></div>
       <div class="form-group"><label>Email Address <span class="edit-indicator" aria-hidden="true">✎</span></label><input class="form-control" id="adminEmail" name="email" type="email"></div>
       <div class="form-group"><label>Mobile Number <span class="edit-indicator" aria-hidden="true">✎</span></label><input class="form-control" id="adminMobile" name="mobile" maxlength="10"></div>
-      <div class="form-group"><label>Account Status</label><input class="form-control read-only" value="Active" readonly></div>
     </div>
     <section class="password-section hidden" id="passwordSection">
       <h3>Change Password</h3>
@@ -81,7 +81,6 @@
     </section>
     <div id="profileMessage" aria-live="polite"></div>
     <div class="actions profile-actions">
-      <button class="btn" id="cancelChanges" type="button">Cancel</button>
       <button class="btn" id="togglePasswordSection" type="button">Change Password</button>
       <button class="btn btn-primary" type="submit">Save Changes</button>
     </div>

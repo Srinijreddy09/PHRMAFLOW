@@ -1,4 +1,4 @@
-import { initializePage, badge } from "../shared/app.js";
+import { initializePage } from "../shared/app.js";
 import { DATABASE_KEY, getDatabase } from "../shared/storage.js";
 
 initializePage("ADMIN");
@@ -8,6 +8,12 @@ let pageSize = 8;
 const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, character => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
 }[character]));
+
+function statusBadge(value) {
+  const status = String(value || "").trim().toUpperCase();
+  const tone = status === "ACTIVE" ? "success" : status === "INACTIVE" ? "danger" : "info";
+  return `<span class="badge ${tone}">${escapeHtml(status || "UNKNOWN")}</span>`;
+}
 
 function todayDate() {
   const today = new Date();
@@ -83,7 +89,7 @@ function renderRows() {
   const pageRecords = filteredData.slice(start, start + pageSize);
   document.querySelector(".laboratory-table-wrap").classList.toggle("has-results", pageRecords.length > 0);
   rows.innerHTML = pageRecords.length
-    ? pageRecords.map(item => `<tr><td>${escapeHtml(database.users.find(user => user.labId === item.id)?.id || "-")}</td><td>${escapeHtml(item.name)}</td><td>${item.type === "PROVIDER" ? "Service Provider" : "Requester"}</td><td>${new Date(item.approved || item.registrationDate).toLocaleDateString("en-IN")}</td><td>${badge(item.status)}</td><td><button class="btn btn-small" type="button" data-id="${escapeHtml(item.id)}">Review</button></td></tr>`).join("")
+    ? pageRecords.map(item => `<tr><td>${escapeHtml(database.users.find(user => user.labId === item.id)?.id || "-")}</td><td>${escapeHtml(item.name)}</td><td>${item.type === "PROVIDER" ? "Service Provider" : "Requester"}</td><td>${new Date(item.approved || item.registrationDate).toLocaleDateString("en-IN")}</td><td>${statusBadge(item.status)}</td><td><button class="btn btn-small" type="button" data-id="${escapeHtml(item.id)}">Review</button></td></tr>`).join("")
     : '<tr class="laboratory-empty-row"><td colspan="6">No approved laboratory accounts match the selected filters.</td></tr>';
   rows.querySelectorAll("[data-id]").forEach(button => button.addEventListener("click", () => {
     location.href = `laboratory-details.html?labId=${encodeURIComponent(button.dataset.id)}&returnTo=laboratories`;
