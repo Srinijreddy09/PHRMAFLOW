@@ -1,0 +1,65 @@
+.dashboard-head {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 18px
+}
+
+.requester-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px
+}
+
+.requester-metric {
+    min-height: 126px;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: var(--card-radius);
+    background: #fff;
+    box-shadow: var(--shadow)
+}
+
+.requester-metric span {
+    color: var(--muted)
+}
+
+.requester-metric strong {
+    display: block;
+    margin: 8px 0;
+    color: var(--brand-950);
+    font-size: 32px
+}
+
+.requester-metric small {
+    color: var(--muted)
+}
+
+.requester-section {
+    margin-top: 20px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--card-radius);
+    background: #fff;
+    box-shadow: var(--shadow)
+}
+
+.section-head {
+    padding: 18px 20px;
+    border-bottom: 1px solid var(--border)
+}
+
+.section-head h2 {
+    margin: 0
+}
+
+@media(max-width:900px) {
+    .requester-metrics {
+        grid-template-columns: repeat(2, 1fr)
+    }
+}
+
+@media(max-width:560px) {
+    .requester-metrics {
+        grid-template-columns: 1fr
+    }
+}

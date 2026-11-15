@@ -1,0 +1,33 @@
+.booking-modal {
+  width: min(760px, 94vw);
+}
+
+.booking-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 20px;
+}
+
+.booking-summary-item {
+  min-width: 0;
+}
+
+.booking-summary-item label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+
+.booking-summary-item div {
+  padding: 11px 12px;
+  overflow-wrap: anywhere;
+  border: 1px solid #aab6bc;
+  border-radius: 6px;
+  background: var(--soft);
+}
+
+@media (max-width: 620px) {
+  .booking-summary-grid {
+    grid-template-columns: 1fr;
+  }
+}

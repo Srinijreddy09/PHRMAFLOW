@@ -1,0 +1,7 @@
+.rating-overview { display:grid; grid-template-columns:280px minmax(0,1fr); gap:18px; margin-bottom:20px; }
+.average-rating,.rating-distribution { padding:22px; border:1px solid var(--border); border-radius:var(--card-radius); background:#fff; box-shadow:var(--shadow); }
+.average-rating>span { color:var(--muted); font-weight:600; }.average-rating strong { font-size:38px; }.average-rating p { color:var(--muted); }
+.distribution-row { display:grid; grid-template-columns:55px minmax(0,1fr) 30px; gap:10px; align-items:center; margin-bottom:8px; font-size:12px; }
+.distribution-bar { height:8px; overflow:hidden; border-radius:999px; background:#e3e8ea; }.distribution-fill { height:100%; background:#5d717b; }
+.feedback-rating-card { padding:22px; border:1px solid var(--border); border-radius:9px; text-align:center; }.feedback-stars { font-size:28px; letter-spacing:4px; }
+@media(max-width:760px){.rating-overview{grid-template-columns:1fr}}

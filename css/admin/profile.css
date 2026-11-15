@@ -1,0 +1,8 @@
+
+.admin-profile-card { border:1px solid var(--border); border-radius:var(--card-radius); background:#fff; box-shadow:var(--shadow); }
+.admin-profile-form { padding:24px; }
+.password-section { margin-top:22px; padding:20px; border:1px solid var(--border); border-radius:9px; background:var(--soft); }
+.password-section h3 { margin-top:0; }
+.password-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+.profile-actions { padding-top:18px; border-top:1px solid var(--border); }
+@media(max-width:900px){.password-grid{grid-template-columns:1fr}}

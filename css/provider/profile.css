@@ -1,0 +1,30 @@
+.profile-settings-card {
+    border: 1px solid var(--border);
+    border-radius: var(--card-radius);
+    background: #fff;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+.settings-body {
+    padding: 22px;
+}
+
+.password-section {
+    margin-top: 20px;
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--soft);
+}
+
+.edit-indicator {
+    display: inline-grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border: 1px solid #93a2a8;
+    border-radius: 50%;
+    color: var(--brand-900);
+    font-size: 11px;
+}

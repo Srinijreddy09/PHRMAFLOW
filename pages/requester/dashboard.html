@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Requester Dashboard | PharmaFlow</title>
+    <link rel="stylesheet" href="../../css/shared/tokens.css">
+    <link rel="stylesheet" href="../../css/shared/base.css">
+    <link rel="stylesheet" href="../../css/shared/buttons.css">
+    <link rel="stylesheet" href="../../css/shared/forms.css">
+    <link rel="stylesheet" href="../../css/shared/layout.css">
+    <link rel="stylesheet" href="../../css/shared/tables.css">
+    <link rel="stylesheet" href="../../css/shared/overlay.css">
+    <link rel="stylesheet" href="../../css/shared/responsive.css">
+    <link rel="stylesheet" href="../../css/requester/requester-common.css">
+    <link rel="stylesheet" href="../../css/requester/dashboard.css">
+</head>
+
+<body>
+    <div class="app-shell">
+        <aside class="sidebar requester-sidebar">
+            <div class="brand"><span class="brand-mark">PF</span>PharmaFlow</div>
+            <nav class="nav"><a class="active" href="dashboard.html">Dashboard<span class="nav-count"
+                        data-count-for="Dashboard"></span></a><a class="" href="explore-equipment-services.html">Explore
+                    Equipment & Services<span class="nav-count"
+                        data-count-for="Explore Equipment & Services"></span></a><a class=""
+                    href="my-testing-requests.html">My Testing Requests<span class="nav-count"
+                        data-count-for="My Testing Requests"></span></a><a class=""
+                    href="laboratory-profile.html">Laboratory Profile<span class="nav-count"
+                        data-count-for="Laboratory Profile"></span></a></nav>
+            <div class="account"><button class="account-trigger" type="button"><span
+                        class="account-avatar">R</span><span class="account-label"><strong
+                            data-laboratory-name>Requester Laboratory</strong><small>Requester</small></span><span
+                        class="account-more">•••</span></button>
+                <div class="account-menu">
+                    <div class="account-summary"><strong data-laboratory-name>Requester Laboratory</strong><small
+                            data-user-email></small></div><a href="profile-settings.html">Profile & Settings</a><button
+                        data-logout type="button">Logout</button>
+                </div>
+            </div>
+        </aside>
+        <main class="main">
+            <header class="topbar">
+                <h1>Requester Dashboard</h1>
+            </header>
+            <section class="page-content">
+                <div class="container requester-container">
+                    <p class="page-intro">Monitor booking approvals, sample dispatch, testing progress, and available
+                        reports.</p>
+                    <div class="dashboard-head">
+                        <div></div><a class="btn btn-primary" href="explore-equipment-services.html">Find Testing
+                            Services</a>
+                    </div>
+                    <div class="requester-metrics" id="metrics"></div>
+                    <section class="requester-section">
+                        <div class="section-head">
+                            <h2>Action Required</h2>
+                        </div>
+                        <div class="table-wrap">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Booking ID</th>
+                                        <th>Provider Laboratory</th>
+                                        <th>Service</th>
+                                        <th>Current Stage</th>
+                                        <th>Next Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="actionRows"></tbody>
+                            </table>
+                        </div>
+                    </section>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script type="module" src="../../js/requester/dashboard.js"></script>
+</body>
+
+</html>

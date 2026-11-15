@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Explore Equipment &amp; Services | PharmaFlow</title>
+  <link href="../../css/shared/tokens.css" rel="stylesheet">
+  <link href="../../css/shared/base.css" rel="stylesheet">
+  <link href="../../css/shared/buttons.css" rel="stylesheet">
+  <link href="../../css/shared/forms.css" rel="stylesheet">
+  <link href="../../css/shared/layout.css" rel="stylesheet">
+  <link href="../../css/shared/tables.css" rel="stylesheet">
+  <link href="../../css/shared/overlay.css" rel="stylesheet">
+  <link href="../../css/shared/responsive.css" rel="stylesheet">
+  <link href="../../css/requester/requester-common.css" rel="stylesheet">
+  <link href="../../css/requester/explore.css" rel="stylesheet">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar requester-sidebar">
+    <div class="brand"><span class="brand-mark">PF</span>PharmaFlow</div>
+    <nav class="nav" aria-label="Requester navigation">
+      <a href="dashboard.html">Dashboard<span class="nav-count" data-count-for="Dashboard"></span></a>
+      <a class="active" aria-current="page" href="explore-equipment-services.html">Explore Equipment &amp; Services<span class="nav-count" data-count-for="Explore Equipment & Services"></span></a>
+      <a href="my-testing-requests.html">My Testing Requests<span class="nav-count" data-count-for="My Testing Requests"></span></a>
+      <a href="laboratory-profile.html">Laboratory Profile<span class="nav-count" data-count-for="Laboratory Profile"></span></a>
+    </nav>
+    <div class="account"><button class="account-trigger" type="button"><span class="account-avatar">R</span><span class="account-label"><strong data-laboratory-name>Requester Laboratory</strong><small>Requester</small></span><span class="account-more">•••</span></button><div class="account-menu"><div class="account-summary"><strong data-laboratory-name>Requester Laboratory</strong><small data-user-email></small></div><a href="profile-settings.html">Profile &amp; Settings</a><button data-logout type="button">Logout</button></div></div>
+  </aside>
+  <main class="main"><header class="topbar"><h1>Explore Equipment &amp; Services</h1></header><section class="page-content"><div class="container requester-container">
+    <p class="page-intro">Search published testing services and narrow the results by provider, price, rating, and availability.</p>
+    <div class="explore-workspace">
+      <section aria-label="Search testing services" class="explore-search-bar"><select aria-label="Search by" class="form-control" id="searchType"><option value="service">Test Service</option><option value="equipment">Equipment</option></select><input class="form-control" id="keyword" placeholder="Enter a test service or equipment name"><button class="btn btn-primary" id="searchButton" type="button">Search</button></section>
+      <div class="explore-content-grid">
+        <aside aria-labelledby="filterHeading" class="explore-filter-card"><div class="filter-title-row"><h2 id="filterHeading">Filter Services</h2><button class="text-button" id="clearFilters" type="button">Clear All</button></div><div class="form-group"><label for="locationFilter">Provider Location</label><input class="form-control" id="locationFilter" placeholder="Example: Pune"></div><div class="form-group"><label for="maxPrice">Maximum Price</label><input class="form-control" id="maxPrice" min="1" placeholder="Any Price" type="number"></div><div class="form-group"><label for="ratingFilter">Minimum Rating</label><select class="form-control" id="ratingFilter"><option value="0">Any Rating</option><option value="3">3+ Stars</option><option value="4">4+ Stars</option><option value="4.5">4.5+ Stars</option></select></div><div class="form-group"><label for="dateFilter">Available Date</label><input class="form-control" id="dateFilter" type="date"></div><button class="btn btn-primary filter-apply" id="applyFilters" type="button">Apply Filters</button></aside>
+        <section class="search-results"><div class="results-head"><div><h2 id="resultsCount">0 testing services</h2><div aria-live="polite" class="active-filters" id="activeFilters"></div></div><div class="sort-row"><label for="sort">Sort By</label><select class="form-control" id="sort"><option value="price-asc">Price: Low to High</option><option value="price-desc">Price: High to Low</option><option value="rating">Rating: High to Low</option><option value="date">Earliest Available Slot</option><option value="location">Location: A to Z</option></select></div></div><div class="service-result-list" id="results" aria-live="polite"></div></section>
+      </div>
+    </div>
+    <div class="overlay" id="serviceOverlay"><aside class="drawer requester-drawer"><header class="overlay-head"><div><h2>Service Details</h2><p class="muted" id="serviceSubtitle"></p></div><button class="btn btn-small" data-close="serviceOverlay" type="button">Close</button></header><div class="overlay-body" id="serviceDetail"></div><footer class="overlay-foot"><button class="btn btn-primary" id="requestBooking" type="button">Request Booking</button></footer></aside></div>
+  </div></section></main>
+</div>
+<script src="../../js/requester/explore.js" type="module"></script>
+</body>
+</html>

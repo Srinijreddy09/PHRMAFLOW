@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8">
+  <meta content="width=device-width,initial-scale=1" name="viewport">
+  <title>
+   Login | PharmaFlow
+  </title>
+  <link href="../../css/shared/tokens.css" rel="stylesheet">
+  <link href="../../css/shared/base.css" rel="stylesheet">
+  <link href="../../css/shared/buttons.css" rel="stylesheet">
+  <link href="../../css/shared/forms.css" rel="stylesheet">
+  <link href="../../css/shared/overlay.css" rel="stylesheet">
+  <link href="../../css/public/public-shell.css" rel="stylesheet">
+  <link href="../../css/public/login.css" rel="stylesheet">
+ </head>
+ <body class="public-page">
+  <header class="public-header">
+   <a class="public-brand" href="../../index.html">
+    <span class="public-brand__mark">
+     PF
+    </span>
+    PharmaFlow
+   </a>
+   <a class="public-link" href="registration.html">
+    Register Laboratory
+   </a>
+  </header>
+  <main class="public-main">
+   <section class="login-shell">
+    <aside class="login-context">
+     <h1>
+      Access Your Laboratory Account
+     </h1>
+     <p class="muted">
+      Login with the credentials created during registration. PharmaFlow opens the correct interface automatically based on the verified account role.
+     </p>
+     <div class="role-list">
+      <div class="role-item">
+       <span class="role-icon">
+        R
+       </span>
+       <div>
+        <strong>
+         Requester Laboratory
+        </strong>
+        <p class="muted">
+         Explore equipment and services, manage requests, track progress, and download reports.
+        </p>
+       </div>
+      </div>
+      <div class="role-item">
+       <span class="role-icon">
+        P
+       </span>
+       <div>
+        <strong>
+         Service Provider Laboratory
+        </strong>
+        <p class="muted">
+         Manage equipment and services, approve requests, update testing, and upload reports.
+        </p>
+       </div>
+      </div>
+      <div class="role-item">
+       <span class="role-icon">
+        A
+       </span>
+       <div>
+        <strong>
+         Administrator
+        </strong>
+        <p class="muted">
+         Verify registrations and manage approved laboratory accounts.
+        </p>
+       </div>
+      </div>
+     </div>
+    </aside>
+    <div class="login-form-panel">
+     <h2>
+      Login
+     </h2>
+     <p class="muted">
+      Only approved and active accounts can access PharmaFlow.
+     </p>
+     <form id="loginForm">
+      <div class="form-group">
+       <label class="required">
+        Email Address
+       </label>
+       <input class="form-control" id="email" name="email" type="email">
+       <div class="field-error">
+       </div>
+      </div>
+      <div class="form-group">
+       <label class="required">
+        Password
+       </label>
+       <div class="password-control">
+        <input class="form-control" id="password" name="password" type="password">
+        <button aria-label="Show password" aria-pressed="false" class="password-toggle" id="togglePassword" type="button">
+         <svg aria-hidden="true" class="eye-open" viewbox="0 0 24 24">
+          <path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z">
+          </path>
+          <circle cx="12" cy="12" r="2.75">
+          </circle>
+         </svg>
+         <svg aria-hidden="true" class="eye-closed" viewbox="0 0 24 24">
+          <path d="M3 3l18 18">
+          </path>
+          <path d="M10.7 6.15A10.3 10.3 0 0 1 12 6c6 0 9.5 6 9.5 6a16.8 16.8 0 0 1-2.25 3">
+          </path>
+          <path d="M6.15 6.15C3.85 7.7 2.5 12 2.5 12s3.5 6 9.5 6a9.9 9.9 0 0 0 4.05-.85">
+          </path>
+          <path d="M9.9 9.9a3 3 0 0 0 4.2 4.2">
+          </path>
+         </svg>
+        </button>
+       </div>
+       <div class="field-error">
+       </div>
+      </div>
+      <div class="login-links">
+       <button class="btn" id="forgotPassword" style="border:0;background:transparent;color:var(--brand-700);padding:0" type="button">
+        Forgot Password?
+       </button>
+      </div>
+      <button class="btn btn-primary" type="submit">
+       Login
+      </button>
+      <p style="text-align:center">
+       New laboratory?
+       <a class="public-link" href="registration.html">
+        Register Laboratory
+       </a>
+      </p>
+      <div aria-live="polite" id="message">
+      </div>
+     </form>
+    </div>
+   </section>
+  </main>
+  <div class="overlay" id="recoveryOverlay">
+   <section class="modal recovery-modal">
+    <header class="overlay-head">
+     <h2 id="recoveryTitle">
+      Recover Password
+     </h2>
+    </header>
+    <div class="overlay-body" id="recoveryBody">
+    </div>
+   </section>
+  </div>
+  <script src="../../js/public/login.js" type="module">
+  </script>
+ </body>
+</html>

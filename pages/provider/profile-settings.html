@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Service Provider | PharmaFlow</title>
+    <link rel="stylesheet" href="../../css/shared/tokens.css">
+    <link rel="stylesheet" href="../../css/shared/base.css">
+    <link rel="stylesheet" href="../../css/shared/buttons.css">
+    <link rel="stylesheet" href="../../css/shared/forms.css">
+    <link rel="stylesheet" href="../../css/shared/layout.css">
+    <link rel="stylesheet" href="../../css/shared/tables.css">
+    <link rel="stylesheet" href="../../css/shared/overlay.css">
+    <link rel="stylesheet" href="../../css/shared/responsive.css">
+    <link rel="stylesheet" href="../../css/provider/provider-common.css">
+    <link rel="stylesheet" href="../../css/provider/profile.css">
+</head>
+
+<body>
+    <div class="app-shell">
+        <aside class="sidebar provider-sidebar">
+            <div class="brand"><span class="brand-mark">PF</span>PharmaFlow</div>
+            <nav class="nav"><a class="" href="dashboard.html">Dashboard<span class="nav-count"
+                        data-count-for="Dashboard"></span></a><a class="" href="laboratory-profile.html">Laboratory
+                    Profile<span class="nav-count" data-count-for="Laboratory Profile"></span></a><a class=""
+                    href="equipment-services.html">Equipment & Services<span class="nav-count"
+                        data-count-for="Equipment & Services"></span></a><a class=""
+                    href="booking-requests.html">Booking Requests<span class="nav-count"
+                        data-count-for="Booking Requests"></span></a><a class="" href="testing-management.html">Testing
+                    Management<span class="nav-count" data-count-for="Testing Management"></span></a><a class=""
+                    href="ratings-feedback.html">Ratings & Feedback<span class="nav-count"
+                        data-count-for="Ratings & Feedback"></span></a></nav>
+            <div class="account"><button class="account-trigger" type="button"><span
+                        class="account-avatar">P</span><span class="account-label"><strong data-user-name>Service
+                            Provider</strong><small>Service Provider</small></span><span
+                        class="account-more">•••</span></button>
+                <div class="account-menu">
+                    <div class="account-summary"><strong data-user-name>Service Provider</strong><small
+                            data-user-email></small></div><a href="profile-settings.html">Profile & Settings</a><button
+                        data-logout type="button">Logout</button>
+                </div>
+            </div>
+        </aside>
+        <main class="main">
+            <header class="topbar">
+                <h1>Service Provider</h1>
+            </header>
+            <section class="page-content">
+                <div class="container provider-container">
+                    <p class="page-intro">Manage permitted contact details and password.</p>
+                    <section class="profile-settings-card">
+                        <div class="section-head">
+                            <h2>Profile & Settings</h2>
+                        </div>
+                        <form id="settingsForm" class="settings-body">
+                            <div class="form-grid">
+                                <div class="form-group"><label>Contact Person Name <span
+                                            class="edit-indicator">✎</span></label><input class="form-control"
+                                        id="contactName"></div>
+                                <div class="form-group"><label>Email Address</label><input
+                                        class="form-control read-only" id="email" readonly></div>
+                                <div class="form-group"><label>Mobile Number <span
+                                            class="edit-indicator">✎</span></label><input class="form-control"
+                                        id="mobile" maxlength="10"></div>
+                                <div class="form-group"><label>Role</label><input class="form-control read-only"
+                                        value="Service Provider" readonly></div>
+                            </div>
+                            <section class="hidden password-section" id="passwordSection">
+                                <h3>Change Password</h3>
+                                <div class="form-grid">
+                                    <div class="form-group"><label>Current Password</label><input class="form-control"
+                                            id="currentPassword" type="password"></div>
+                                    <div class="form-group"><label>New Password</label><input class="form-control"
+                                            id="newPassword" type="password"></div>
+                                    <div class="form-group"><label>Confirm New Password</label><input
+                                            class="form-control" id="confirmPassword" type="password"></div>
+                                </div>
+                            </section>
+                            <div id="settingsMessage"></div>
+                            <div class="actions"><button class="btn" id="togglePassword" type="button">Change
+                                    Password</button><button class="btn btn-primary" type="submit">Save Changes</button>
+                            </div>
+                        </form>
+                    </section>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script type="module" src="../../js/provider/profile.js"></script>
+</body>
+
+</html>

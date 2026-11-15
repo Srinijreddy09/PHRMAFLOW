@@ -1,0 +1,84 @@
+.status-heading {
+    text-align: center;
+    margin-bottom: 42px
+}
+
+.status-heading h1 {
+    font-size: 42px;
+    color: var(--brand-950)
+}
+
+.status-shell {
+    width: min(930px, 100%);
+    margin: auto;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: var(--shadow)
+}
+
+.status-summary {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+    padding: 36px;
+    background: var(--soft);
+    border-bottom: 1px solid var(--border)
+}
+
+.status-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 68px;
+    height: 68px;
+    border: 3px solid currentColor;
+    border-radius: 50%;
+    font-size: 28px;
+    font-weight: 700
+}
+
+.status-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px 40px;
+    padding: 34px
+}
+
+.status-field {
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--border)
+}
+
+.status-field strong {
+    display: block;
+    margin-bottom: 6px
+}
+
+.status-remark {
+    grid-column: 1/-1;
+    padding: 22px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--error-bg)
+}
+
+.status-actions {
+    padding: 26px 34px;
+    border-top: 1px solid var(--border)
+}
+
+@media(max-width:650px) {
+    .status-details {
+        grid-template-columns: 1fr
+    }
+
+    .status-summary {
+        align-items: flex-start
+    }
+
+    .status-icon {
+        flex-basis: 54px;
+        height: 54px
+    }
+}

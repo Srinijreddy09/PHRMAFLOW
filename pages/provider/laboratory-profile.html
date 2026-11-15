@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Laboratory Profile | PharmaFlow</title>
+    <link rel="stylesheet" href="../../css/shared/tokens.css">
+    <link rel="stylesheet" href="../../css/shared/base.css">
+    <link rel="stylesheet" href="../../css/shared/buttons.css">
+    <link rel="stylesheet" href="../../css/shared/forms.css">
+    <link rel="stylesheet" href="../../css/shared/layout.css">
+    <link rel="stylesheet" href="../../css/shared/tables.css">
+    <link rel="stylesheet" href="../../css/shared/overlay.css">
+    <link rel="stylesheet" href="../../css/shared/responsive.css">
+    <link rel="stylesheet" href="../../css/provider/provider-common.css">
+    <link rel="stylesheet" href="../../css/provider/laboratory-profile.css">
+</head>
+
+<body>
+    <div class="app-shell">
+        <aside class="sidebar provider-sidebar">
+            <div class="brand"><span class="brand-mark">PF</span>PharmaFlow</div>
+            <nav class="nav"><a class="" href="dashboard.html">Dashboard<span class="nav-count"
+                        data-count-for="Dashboard"></span></a><a class="active"
+                    href="laboratory-profile.html">Laboratory Profile<span class="nav-count"
+                        data-count-for="Laboratory Profile"></span></a><a class=""
+                    href="equipment-services.html">Equipment & Services<span class="nav-count"
+                        data-count-for="Equipment & Services"></span></a><a class=""
+                    href="booking-requests.html">Booking Requests<span class="nav-count"
+                        data-count-for="Booking Requests"></span></a><a class="" href="testing-management.html">Testing
+                    Management<span class="nav-count" data-count-for="Testing Management"></span></a><a class=""
+                    href="ratings-feedback.html">Ratings & Feedback<span class="nav-count"
+                        data-count-for="Ratings & Feedback"></span></a></nav>
+            <div class="account"><button class="account-trigger" type="button"><span
+                        class="account-avatar">P</span><span class="account-label"><strong data-user-name>Service
+                            Provider</strong><small>Service Provider</small></span><span
+                        class="account-more">•••</span></button>
+                <div class="account-menu">
+                    <div class="account-summary"><strong data-user-name>Service Provider</strong><small
+                            data-user-email></small></div><a href="profile-settings.html">Profile & Settings</a><button
+                        data-logout type="button">Logout</button>
+                </div>
+            </div>
+        </aside>
+        <main class="main">
+            <header class="topbar">
+                <h1>Laboratory Profile</h1>
+            </header>
+            <section class="page-content">
+                <div class="container provider-container">
+                    <p class="page-intro">View verified laboratory information and update only operational details
+                        marked as editable.</p>
+                    <section class="profile-card">
+                        <div class="section-head">
+                            <h2>Laboratory Profile</h2>
+                        </div>
+                        <form id="laboratoryForm" class="profile-body">
+                            <div id="verifiedProfile" class="profile-block"></div>
+                            <div class="profile-block operational-block">
+                                <div class="form-group full"><label class="required">Laboratory Description <span
+                                            class="edit-indicator">✎</span></label><textarea class="form-control"
+                                        id="description" name="description"></textarea></div>
+                                <div class="form-grid">
+                                    <div class="form-group"><label class="required">Working Days <span
+                                                class="edit-indicator">✎</span></label><input class="form-control"
+                                            id="workingDays" name="workingDays" placeholder="Monday to Saturday"></div>
+                                    <div class="form-group"><label class="required">Opening Time <span
+                                                class="edit-indicator">✎</span></label><input class="form-control"
+                                            id="openingTime" name="opening" type="time"></div>
+                                    <div class="form-group"><label class="required">Closing Time <span
+                                                class="edit-indicator">✎</span></label><input class="form-control"
+                                            id="closingTime" name="closing" type="time"></div>
+                                </div>
+                            </div>
+                            <div class="profile-block document-block">
+                                <h3>Uploaded Registration Document</h3>
+                                <div id="documentDetails"></div>
+                            </div>
+                            <div id="profileMessage"></div>
+                            <div class="actions"><button class="btn" type="reset">Cancel</button><button
+                                    class="btn btn-primary" type="submit">Save Changes</button></div>
+                        </form>
+                    </section>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script type="module" src="../../js/provider/laboratory-profile.js"></script>
+</body>
+
+</html>

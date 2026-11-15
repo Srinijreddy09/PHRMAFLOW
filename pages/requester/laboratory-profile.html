@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Laboratory Profile | PharmaFlow</title>
+    <link rel="stylesheet" href="../../css/shared/tokens.css">
+    <link rel="stylesheet" href="../../css/shared/base.css">
+    <link rel="stylesheet" href="../../css/shared/buttons.css">
+    <link rel="stylesheet" href="../../css/shared/forms.css">
+    <link rel="stylesheet" href="../../css/shared/layout.css">
+    <link rel="stylesheet" href="../../css/shared/tables.css">
+    <link rel="stylesheet" href="../../css/shared/overlay.css">
+    <link rel="stylesheet" href="../../css/shared/responsive.css">
+    <link rel="stylesheet" href="../../css/requester/requester-common.css">
+    <link rel="stylesheet" href="../../css/requester/laboratory-profile.css">
+</head>
+
+<body>
+    <div class="app-shell">
+        <aside class="sidebar requester-sidebar">
+            <div class="brand"><span class="brand-mark">PF</span>PharmaFlow</div>
+            <nav class="nav"><a class="" href="dashboard.html">Dashboard<span class="nav-count"
+                        data-count-for="Dashboard"></span></a><a class="" href="explore-equipment-services.html">Explore
+                    Equipment & Services<span class="nav-count"
+                        data-count-for="Explore Equipment & Services"></span></a><a class=""
+                    href="my-testing-requests.html">My Testing Requests<span class="nav-count"
+                        data-count-for="My Testing Requests"></span></a><a class="active"
+                    href="laboratory-profile.html">Laboratory Profile<span class="nav-count"
+                        data-count-for="Laboratory Profile"></span></a></nav>
+            <div class="account"><button class="account-trigger" type="button"><span
+                        class="account-avatar">R</span><span class="account-label"><strong
+                            data-laboratory-name>Requester Laboratory</strong><small>Requester</small></span><span
+                        class="account-more">•••</span></button>
+                <div class="account-menu">
+                    <div class="account-summary"><strong data-laboratory-name>Requester Laboratory</strong><small
+                            data-user-email></small></div><a href="profile-settings.html">Profile & Settings</a><button
+                        data-logout type="button">Logout</button>
+                </div>
+            </div>
+        </aside>
+        <main class="main">
+            <header class="topbar">
+                <h1>Laboratory Profile</h1>
+            </header>
+            <section class="page-content">
+                <div class="container requester-container">
+                    <p class="page-intro">View verified laboratory information and update permitted Requester profile
+                        details.</p>
+                    <section class="laboratory-profile-card">
+                        <div class="section-head">
+                            <h2>Laboratory Profile</h2>
+                        </div>
+                        <form id="laboratoryForm" class="profile-body">
+                            <div id="profileFields"></div>
+                            <div id="documentDetails"></div>
+                            <div id="profileMessage"></div>
+                            <div class="actions"><button class="btn" type="reset">Cancel</button><button
+                                    class="btn btn-primary" type="submit">Save Changes</button></div>
+                        </form>
+                    </section>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script type="module" src="../../js/requester/laboratory-profile.js"></script>
+</body>
+
+</html>

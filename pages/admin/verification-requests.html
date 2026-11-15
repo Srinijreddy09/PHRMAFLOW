@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="../../js/shared/sidebar-state.js"></script>
+  <title>Verification Requests | PharmaFlow</title>
+  
+<link rel="stylesheet" href="../../css/shared/tokens.css">
+<link rel="stylesheet" href="../../css/shared/base.css">
+<link rel="stylesheet" href="../../css/shared/buttons.css">
+<link rel="stylesheet" href="../../css/shared/forms.css">
+<link rel="stylesheet" href="../../css/shared/layout.css">
+<link rel="stylesheet" href="../../css/shared/tables.css">
+<link rel="stylesheet" href="../../css/shared/overlay.css">
+<link rel="stylesheet" href="../../css/shared/responsive.css">
+<link rel="stylesheet" href="../../css/admin/admin-common.css">
+
+  <link rel="stylesheet" href="../../css/admin/verification.css">
+</head>
+<body class="admin-verification-page">
+  <div class="app-shell">
+    
+<aside class="sidebar admin-sidebar">
+  <div class="brand">
+    <span class="brand-mark">PF</span>
+    PharmaFlow
+  </div>
+  <nav class="nav" aria-label="Administrator navigation">
+    <a class="" href="dashboard.html">Dashboard</a>
+<a class="active" href="verification-requests.html">Verification Requests<span class="nav-count" data-nav-count="verification"></span></a>
+<a class="" href="laboratory-management.html">Laboratory Management</a>
+  </nav>
+  <div class="account">
+    <button class="account-trigger" type="button" aria-expanded="false">
+      <span class="account-avatar">A</span>
+      <span class="account-label">
+        <strong data-user-name>Administrator</strong>
+        <small>Account</small>
+      </span>
+      <span class="account-more" aria-hidden="true">•••</span>
+    </button>
+    <div class="account-menu">
+      <div class="account-summary">
+        <strong>Administrator</strong>
+        <small>admin@pharmaflow.com</small>
+      </div>
+      <a href="profile-settings.html">Profile &amp; Settings</a>
+      <button data-logout type="button">Logout</button>
+    </div>
+  </div>
+</aside>
+
+    <main class="main">
+      <header class="topbar"><h1>Verification Requests</h1></header>
+      <section class="page-content">
+        <div class="container admin-container">
+          
+<section class="verification-filter-card" aria-labelledby="filterHeading">
+  <h2 class="verification-filter-heading" id="filterHeading">Filter Registrations</h2>
+  <div class="verification-filter-grid">
+    <div class="form-group filter-search">
+      <label for="search">Search</label>
+      <input class="form-control" id="search" placeholder="User ID, laboratory, email, or licence">
+    </div>
+    <div class="form-group">
+      <label for="statusFilter">Verification Status</label>
+      <select class="form-control" id="statusFilter">
+        <option value="ALL">All Statuses</option>
+        <option value="PENDING">Pending Verification</option>
+        <option value="APPROVED">Approved</option>
+        <option value="REJECTED">Rejected</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="roleFilter">User Type</label>
+      <select class="form-control" id="roleFilter">
+        <option value="ALL">All User Types</option>
+        <option value="REQUESTER">Requester</option>
+        <option value="PROVIDER">Service Provider</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="fromDate">From date</label>
+      <input class="form-control" id="fromDate" type="date">
+    </div>
+    <div class="form-group">
+      <label for="toDate">To date</label>
+      <input class="form-control" id="toDate" type="date">
+    </div>
+    <div class="filter-card-actions">
+      <button class="btn btn-small" id="clearFilters" type="button">Clear</button>
+    </div>
+  </div>
+</section>
+<div id="filterMessage" aria-live="polite"></div>
+<div class="table-wrap verification-table-wrap">
+  <table class="data-table">
+    <thead>
+      <tr><th>User ID</th><th>Laboratory</th><th>Type</th><th>Submitted</th><th>Status</th><th>Review</th></tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+</div>
+<nav class="verification-pagination" id="pagination" aria-label="Verification request pages"></nav>
+<div class="overlay" id="reviewOverlay" role="dialog" aria-modal="true" aria-labelledby="reviewTitle">
+  <aside class="drawer admin-review-drawer">
+    <header class="overlay-head">
+      <h2 id="reviewTitle">Registration Review</h2>
+      <button class="btn btn-small" data-close="reviewOverlay" type="button">Close</button>
+    </header>
+    <div class="review-layout">
+      <section class="document-column">
+        <div class="document-heading">
+          <h3>Licence Document Preview</h3>
+          <button class="btn btn-small" id="downloadDocument" type="button">Download</button>
+        </div>
+        <div class="document-preview" id="documentPreview"></div>
+        <div class="document-footer">
+          <span id="documentFileName"></span>
+          <button class="btn btn-small" id="openFullPreview" type="button">Open Full Preview</button>
+        </div>
+      </section>
+      <section class="review-information" id="reviewBody"></section>
+    </div>
+    <footer class="overlay-foot" id="reviewActions">
+      <button class="btn btn-danger" id="reject" type="button">Reject</button>
+      <button class="btn btn-primary" id="approve" type="button">Approve</button>
+    </footer>
+  </aside>
+</div>
+<div class="overlay" id="rejectOverlay" role="dialog" aria-modal="true" aria-labelledby="rejectTitle">
+  <section class="modal admin-decision-modal">
+    <header class="overlay-head">
+      <div>
+        <h2 id="rejectTitle">Reject Registration</h2>
+        <p class="muted">The rejection reason will be shown to the laboratory.</p>
+      </div>
+    </header>
+    <form class="overlay-body" id="rejectForm">
+      <p class="muted">Enter a clear rejection reason and explain exactly what the laboratory must correct before resubmitting the existing registration.</p>
+      <div class="form-group">
+        <label class="required">Rejection Reason and Correction Remark</label>
+        <textarea class="form-control" id="rejectRemark" name="remark" maxlength="500"></textarea>
+        <div class="field-error"></div>
+        <p class="help"><span id="remarkCount">0</span>/500 characters</p>
+      </div>
+      <div class="actions">
+        <button class="btn" type="button" data-close="rejectOverlay">Cancel</button>
+        <button class="btn btn-danger" type="submit">Confirm Rejection</button>
+      </div>
+    </form>
+  </section>
+</div>
+
+        </div>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="../../js/admin/verification.js"></script>
+</body>
+</html>

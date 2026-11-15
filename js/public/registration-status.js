@@ -1,0 +1,14 @@
+import { seedDatabase } from "../data/mock-data.js";
+import { getDatabase } from "../shared/storage.js";
+seedDatabase();
+const escapeHtml=v=>String(v??"").replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const database=getDatabase(),requestedId=sessionStorage.getItem("registrationId");
+const registration=(database.registrations||[]).find(x=>x.id===requestedId);
+const date=value=>value?new Date(value).toLocaleDateString("en-IN",{day:"2-digit",month:"long",year:"numeric"}):"-";
+if(!registration){statusIcon.textContent="!";statusTitle.textContent="Registration Status Unavailable";statusMessage.textContent="No registration status was found in this browser.";statusActions.innerHTML='<a class="btn btn-primary" href="registration.html">Register a Laboratory</a>';}else{
+ const attempt=Math.max(1,Number(registration.verificationAttempts)||1),remaining=Math.max(0,3-attempt);
+ statusDetails.innerHTML=`<div class="status-field"><strong>User ID</strong>${escapeHtml(registration.userId)}</div><div class="status-field"><strong>Laboratory Name</strong>${escapeHtml(registration.labName)}</div><div class="status-field"><strong>User Type</strong>${registration.type==="PROVIDER"?"Service Provider":"Requester"}</div><div class="status-field"><strong>Submitted Date</strong>${date(registration.submitted)}</div><div class="status-field"><strong>Submission Attempt</strong>${attempt} of 3</div>`;
+ if(registration.status==="APPROVED"){statusIcon.textContent="✓";statusIcon.style.color="var(--success)";statusTitle.textContent="Verification Approved";statusMessage.textContent="The laboratory account has been verified successfully. Login is now available.";statusActions.innerHTML='<a class="btn btn-primary" href="login.html">Login</a>';}
+ else if(registration.status==="REJECTED"){statusIcon.textContent="×";statusIcon.style.color="var(--error)";statusTitle.textContent=remaining?"Verification Failed":"Verification Attempts Exhausted";statusMessage.textContent=remaining?"Review the Admin remark and update only the information that requires correction.":"The maximum of three submissions has been reached.";statusDetails.insertAdjacentHTML('beforeend',`<div class="status-field"><strong>Attempts Remaining</strong>${remaining}</div><div class="status-remark"><h3>Admin Verification Remark</h3><p>${escapeHtml(registration.remark||"The registration requires correction.")}</p></div>`);statusActions.innerHTML=remaining?'<a class="btn btn-primary" href="registration.html?resubmit=1">Edit and Resubmit Registration</a>':'<a class="btn" href="../../index.html">Return Home</a>';}
+ else{statusIcon.textContent="…";statusIcon.style.color="var(--warning)";statusTitle.textContent="Account Verification in Progress";statusMessage.textContent="The registration was submitted successfully and is currently under Admin verification.";}
+}

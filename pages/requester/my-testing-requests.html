@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>My Testing Requests | PharmaFlow</title>
+    <link rel="stylesheet" href="../../css/shared/tokens.css">
+    <link rel="stylesheet" href="../../css/shared/base.css">
+    <link rel="stylesheet" href="../../css/shared/buttons.css">
+    <link rel="stylesheet" href="../../css/shared/forms.css">
+    <link rel="stylesheet" href="../../css/shared/layout.css">
+    <link rel="stylesheet" href="../../css/shared/tables.css">
+    <link rel="stylesheet" href="../../css/shared/overlay.css">
+    <link rel="stylesheet" href="../../css/shared/responsive.css">
+    <link rel="stylesheet" href="../../css/requester/requester-common.css">
+    <link rel="stylesheet" href="../../css/requester/requests.css">
+</head>
+
+<body>
+    <div class="app-shell">
+        <aside class="sidebar requester-sidebar">
+            <div class="brand"><span class="brand-mark">PF</span>PharmaFlow</div>
+            <nav class="nav" aria-label="Requester navigation"><a href="dashboard.html">Dashboard<span class="nav-count"
+                        data-count-for="Dashboard"></span></a><a href="explore-equipment-services.html">Explore
+                    Equipment &amp; Services<span class="nav-count"
+                        data-count-for="Explore Equipment & Services"></span></a><a class="active" aria-current="page"
+                    href="my-testing-requests.html">My Testing Requests<span class="nav-count"
+                        data-count-for="My Testing Requests"></span></a><a href="laboratory-profile.html">Laboratory
+                    Profile<span class="nav-count" data-count-for="Laboratory Profile"></span></a></nav>
+            <div class="account"><button class="account-trigger" type="button"><span
+                        class="account-avatar">R</span><span class="account-label"><strong
+                            data-laboratory-name>Requester Laboratory</strong><small>Requester</small></span><span
+                        class="account-more">•••</span></button>
+                <div class="account-menu">
+                    <div class="account-summary"><strong data-laboratory-name>Requester Laboratory</strong><small
+                            data-user-email></small></div><a href="profile-settings.html">Profile &amp;
+                        Settings</a><button data-logout type="button">Logout</button>
+                </div>
+            </div>
+        </aside>
+        <main class="main">
+            <header class="topbar">
+                <h1>My Testing Requests</h1>
+            </header>
+            <section class="page-content">
+                <div class="container requester-container">
+                    <p class="page-intro">View every booking request and complete the next valid action from the same
+                        page.</p>
+                    <div class="requester-filter-card">
+                        <div class="requester-filter-grid"><input class="form-control" id="search"
+                                placeholder="Search Booking ID, Provider, or Service"><select class="form-control"
+                                id="statusFilter">
+                                <option value="ALL">All Statuses</option>
+                            </select><select class="form-control" id="serviceFilter">
+                                <option value="ALL">All Services</option>
+                            </select><button class="btn" id="clearFilters" type="button">Clear</button></div>
+                    </div>
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Booking</th>
+                                    <th>Provider Laboratory</th>
+                                    <th>Service &amp; Slot</th>
+                                    <th>Status</th>
+                                    <th>Updated</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="rows"></tbody>
+                        </table>
+                    </div>
+                    <div class="overlay" id="bookingOverlay">
+                        <aside class="drawer requester-drawer">
+                            <header class="overlay-head">
+                                <div>
+                                    <h2 id="bookingTitle">Booking Details</h2>
+                                    <p class="muted" id="bookingSubtitle"></p>
+                                </div><button class="btn btn-small" data-close="bookingOverlay"
+                                    type="button">Close</button>
+                            </header>
+                            <div class="overlay-body" id="bookingDetail"></div>
+                            <footer class="overlay-foot" id="bookingActions"></footer>
+                        </aside>
+                    </div>
+                    <div class="overlay" id="sampleOverlay">
+                        <section class="modal sample-modal">
+                            <header class="overlay-head">
+                                <h2>Submit Sample Details</h2><button class="btn btn-small" data-close="sampleOverlay"
+                                    type="button">Close</button>
+                            </header>
+                            <form class="overlay-body" id="sampleForm">
+                                <div id="sampleContext" class="notice"></div>
+                                <div class="form-grid">
+                                    <div class="form-group"><label class="required">Sample Name</label><input
+                                            class="form-control" name="name"></div>
+                                    <div class="form-group"><label class="required">Sample Type</label><input
+                                            class="form-control" name="type"></div>
+                                    <div class="form-group"><label class="required">Sample Quantity</label><input
+                                            class="form-control" name="quantity" min="0.01" step="0.01" type="number">
+                                    </div>
+                                    <div class="form-group"><label class="required">Quantity Unit</label><input
+                                            class="form-control" name="unit"></div>
+                                    <div class="form-group full"><label>Sample Description</label><textarea
+                                            class="form-control" name="description"></textarea></div>
+                                    <div class="form-group full"><label>Special Handling Instructions</label><textarea
+                                            class="form-control" name="instructions"></textarea></div>
+                                </div>
+                                <div class="actions"><button class="btn" data-close="sampleOverlay"
+                                        type="button">Cancel</button><button class="btn btn-primary"
+                                        type="submit">Submit Sample Details</button></div>
+                            </form>
+                        </section>
+                    </div>
+                    <div class="overlay" id="ratingOverlay">
+                        <section class="modal rating-modal">
+                            <header class="overlay-head">
+                                <h2>Rate Testing Service</h2><button class="btn btn-small" data-close="ratingOverlay"
+                                    type="button">Close</button>
+                            </header>
+                            <form class="overlay-body" id="ratingForm">
+                                <fieldset class="rating-fieldset">
+                                    <legend class="required">Rating</legend>
+                                    <div class="star-input" id="starInput" role="radiogroup"
+                                        aria-label="Service rating"><button type="button" data-rating="1" role="radio"
+                                            aria-checked="false" aria-label="1 star">★</button><button type="button"
+                                            data-rating="2" role="radio" aria-checked="false"
+                                            aria-label="2 stars">★</button><button type="button" data-rating="3"
+                                            role="radio" aria-checked="false" aria-label="3 stars">★</button><button
+                                            type="button" data-rating="4" role="radio" aria-checked="false"
+                                            aria-label="4 stars">★</button><button type="button" data-rating="5"
+                                            role="radio" aria-checked="false" aria-label="5 stars">★</button></div>
+                                    <p class="rating-help" id="ratingHelp">Select 1 to 5 stars.</p>
+                                </fieldset><input type="hidden" name="rating">
+                                <div class="form-group"><label for="ratingComment">Feedback Comment</label><textarea
+                                        class="form-control" id="ratingComment" name="comment" maxlength="1000"
+                                        placeholder="Optional feedback about the service"></textarea></div>
+                                <div class="actions"><button class="btn" data-close="ratingOverlay"
+                                        type="button">Cancel</button><button class="btn btn-primary"
+                                        type="submit">Submit Feedback</button></div>
+                            </form>
+                        </section>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script type="module" src="../../js/requester/requests.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Registration | PharmaFlow</title>
+    <link rel="stylesheet" href="../../css/shared/tokens.css">
+    <link rel="stylesheet" href="../../css/shared/base.css">
+    <link rel="stylesheet" href="../../css/shared/buttons.css">
+    <link rel="stylesheet" href="../../css/shared/forms.css">
+    <link rel="stylesheet" href="../../css/shared/layout.css">
+    <link rel="stylesheet" href="../../css/shared/tables.css">
+    <link rel="stylesheet" href="../../css/shared/overlay.css">
+    <link rel="stylesheet" href="../../css/shared/responsive.css">
+    <link rel="stylesheet" href="../../css/public/public-shell.css">
+    <link rel="stylesheet" href="../../css/public/registration.css">
+</head>
+
+<body class="public-page">
+    <header class="public-header"><a class="public-brand" href="../../index.html"><span
+                class="public-brand__mark">PF</span>PharmaFlow</a><a class="public-link" href="login.html">Already
+            registered? Login</a></header>
+    <main class="public-main">
+        <div class="registration-shell">
+        <div class="registration-header">
+            <div>
+                <h1>Register Your Laboratory</h1>
+                <p class="muted registration-required-note">Fields marked * are required</p>
+            </div>
+            <button class="registration-close" id="closeRegistration"
+                type="button" aria-label="Close registration"><svg viewBox="0 0 24 24">
+                    <path d="M6 6l12 12M18 6L6 18"></path>
+                </svg></button>
+        </div>
+        <div class="registration-stepper" id="stepper"><button class="registration-step active" type="button"
+                data-step-target="1">1. Laboratory Details</button><button class="registration-step" type="button"
+                data-step-target="2" disabled>2. Licence Verification</button><button class="registration-step"
+                type="button" data-step-target="3" disabled>3. Security &amp; Recovery</button></div>
+        <form id="registrationForm" novalidate>
+            <section class="registration-card" data-step="1">
+                <h2>Laboratory and Contact Details</h2>
+                <div class="form-grid">
+                    <div class="form-group"><label class="required" for="contact">Contact Person Name</label><input
+                            class="form-control" id="contact" name="contact" maxlength="80">
+                        <div class="field-error" id="contactError"></div>
+                    </div>
+                    <div class="form-group"><label class="required" for="labName">Laboratory / Organization
+                            Name</label><input class="form-control" id="labName" name="labName" maxlength="100">
+                        <div class="field-error" id="labNameError"></div>
+                    </div>
+                    <div class="form-group"><label class="required" for="email">Email Address</label><input
+                            class="form-control" id="email" name="email" type="email" maxlength="254">
+                        <div class="field-error" id="emailError"></div>
+                    </div>
+                    <div class="form-group"><label class="required" for="countryCode">Country Code</label><select
+                            class="form-control" id="countryCode" name="countryCode">
+                            <option value="">Select country code</option>
+                            <option value="+91" selected>India (+91)</option>
+                            <option value="+1">United States / Canada (+1)</option>
+                            <option value="+44">United Kingdom (+44)</option>
+                            <option value="+61">Australia (+61)</option>
+                            <option value="+65">Singapore (+65)</option>
+                            <option value="+971">United Arab Emirates (+971)</option>
+                            <option value="+49">Germany (+49)</option>
+                            <option value="+33">France (+33)</option>
+                            <option value="+81">Japan (+81)</option>
+                            <option value="+86">China (+86)</option>
+                            <option value="OTHER">Other</option>
+                        </select>
+                        <div class="registration-other-entry hidden" id="countryCodeOtherEntry">
+                            <input class="form-control" id="countryCodeOther" name="countryCodeOther"
+                                aria-label="Other country calling code" placeholder="Enter country code (e.g. +123)"
+                                maxlength="5" inputmode="tel">
+                            <button class="btn btn-small" type="button" data-return-to-list="countryCode">Choose from list</button>
+                        </div>
+                        <div class="field-error" id="countryCodeError"></div>
+                    </div>
+                    <div class="form-group"><label class="required" for="mobile">Mobile Number</label><input
+                            class="form-control" id="mobile" name="mobile" maxlength="10" inputmode="numeric">
+                        <div class="field-error" id="mobileError"></div>
+                    </div>
+                    <div class="form-group"><label class="required" for="role">User Type</label><select
+                            class="form-control" id="role" name="role">
+                            <option value="">Select</option>
+                            <option value="REQUESTER">Requester</option>
+                            <option value="PROVIDER">Service Provider</option>
+                        </select>
+                        <div class="field-error" id="roleError"></div>
+                    </div>
+                    <div class="form-group"><label class="required" for="country">Country</label><select
+                            class="form-control" id="country" name="country">
+                            <option value="">Select country</option>
+                            <option>India</option>
+                            <option>United States</option>
+                            <option>Canada</option>
+                            <option>United Kingdom</option>
+                            <option>Australia</option>
+                            <option>Singapore</option>
+                            <option>United Arab Emirates</option>
+                            <option>Germany</option>
+                            <option>France</option>
+                            <option>Japan</option>
+                            <option>China</option>
+                            <option value="OTHER">Other</option>
+                        </select>
+                        <div class="registration-other-entry hidden" id="countryOtherEntry">
+                            <input class="form-control" id="countryOther" name="countryOther" aria-label="Other country"
+                                placeholder="Enter country" maxlength="100">
+                            <button class="btn btn-small" type="button" data-return-to-list="country">Choose from list</button>
+                        </div>
+                        <div class="field-error" id="countryError"></div>
+                    </div>
+                    <div class="form-group"><label class="required" for="state">State / Province / Region</label><select
+                            class="form-control" id="state" name="state" disabled>
+                            <option value="">Select state / province</option>
+                        </select>
+                    <div class="registration-other-entry hidden" id="stateOtherEntry">
+                        <input class="form-control" id="stateOther" name="stateOther" aria-label="Other state, province, or region"
+                            placeholder="Enter state / province / region" maxlength="100">
+                        <button class="btn btn-small" type="button" data-return-to-list="state">Choose from list</button>
+                    </div>
+                        <div class="field-error" id="stateError"></div>
+                    </div>
+                    <div class="form-group"><label class="required" for="city">City</label><select
+                            class="form-control" id="city" name="city" disabled>
+                            <option value="">Select city</option>
+                        </select>
+                    <div class="registration-other-entry hidden" id="cityOtherEntry">
+                        <input class="form-control" id="cityOther" name="cityOther" aria-label="Other city"
+                            placeholder="Enter city" maxlength="100">
+                        <button class="btn btn-small" type="button" data-return-to-list="city">Choose from list</button>
+                    </div>
+                        <div class="field-error" id="cityError"></div>
+                    </div>
+                    <div class="form-group"><label class="required" for="pincode">Postal / PIN Code</label><input
+                            class="form-control" id="pincode" name="pincode" maxlength="12"
+                            autocomplete="postal-code">
+                        <div class="field-error" id="pincodeError"></div>
+                    </div>
+                    <div class="form-group full"><label class="required" for="address">Building and Street
+                            Address</label><textarea class="form-control" id="address" name="address"
+                            maxlength="500" placeholder="Building number, street, area, landmark"></textarea>
+                        <div class="field-error" id="addressError"></div>
+                    </div>
+                </div>
+            </section>
+            <section class="registration-card hidden" data-step="2">
+                <h2>Licence Verification</h2>
+                <p class="muted">Provide one valid laboratory licence or registration document for Admin verification.
+                </p>
+                <div class="form-grid">
+                    <div class="form-group"><label class="required" for="licence">Licence Number</label><input
+                            class="form-control" id="licence" name="licence" maxlength="50">
+                        <div class="field-error" id="licenceError"></div>
+                    </div>
+                    <div class="form-group"><label class="required" for="authority">Issuing Authority</label><select
+                            class="form-control" id="authority" name="authority">
+                            <option value="">Select issuing authority</option>
+                            <option value="NABL">NABL</option>
+                            <option value="CDSCO">CDSCO</option>
+                            <option value="STATE_FDA">State FDA / Drug Control Department</option>
+                            <option value="ICMR">ICMR</option>
+                            <option value="CPCSEA">CPCSEA</option>
+                            <option value="FSSAI">FSSAI</option>
+                            <option value="BIS">BIS</option>
+                            <option value="MOEFCC">MoEFCC</option>
+                            <option value="OTHER">Other</option>
+                        </select>
+                        <div class="registration-other-entry hidden" id="authorityOtherEntry">
+                            <input class="form-control" id="authorityOther" name="authorityOther"
+                                aria-label="Other issuing authority" placeholder="Enter issuing authority" maxlength="100">
+                            <button class="btn btn-small" type="button" data-return-to-list="authority">Choose from list</button>
+                        </div>
+                        <div class="field-error" id="authorityError"></div>
+                    </div>
+                    <div class="form-group"><label class="required" for="issue">Issue Date</label><input
+                            class="form-control" id="issue" name="issue" type="date">
+                        <div class="field-error" id="issueError"></div>
+                    </div>
+                    <div class="form-group"><label for="expiry">Expiry Date <span
+                                class="muted">(Optional)</span></label><input class="form-control" id="expiry"
+                            name="expiry" type="date">
+                        <div class="field-error" id="expiryError"></div>
+                    </div>
+                    <div class="form-group full"><label class="required" for="documentFile">Licence Document</label>
+                        <div class="upload-box" id="documentUploadBox">
+                            <input id="documentFile" name="document" type="file" accept=".pdf,.jpg,.jpeg,.png">
+                            <p class="help">PDF, JPG, JPEG or PNG. Maximum 5 MB.</p>
+                            <div class="field-error hidden" id="documentInfo" aria-live="polite"></div>
+                            <div class="upload-document-row hidden" id="documentRow" aria-live="polite">
+                                <span class="upload-document-name" id="documentName"></span>
+                                <div class="upload-actions">
+                                    <button class="btn upload-action" id="previewDocument" type="button"
+                                        aria-label="Preview document" title="Preview document" disabled>
+                                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                                            <path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"></path>
+                                            <circle cx="12" cy="12" r="2.75"></circle>
+                                        </svg>
+                                    </button>
+                                    <button class="btn upload-action" id="replaceDocument" type="button"
+                                        aria-label="Replace document" title="Replace document" disabled>
+                                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                                            <path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
+                                            <path d="M13 3v6h6M12 17V11m-3 3 3-3 3 3M13 3l6 6"></path>
+                                        </svg>
+                                    </button>
+                                    <button class="btn btn-danger upload-action" id="removeDocument" type="button"
+                                        aria-label="Remove document" title="Remove document" disabled>
+                                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                                            <path d="M4 7h16M10 11v6m4-6v6M5 7l1 14h12l1-14M9 7V4h6v3"></path>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="registration-card hidden" data-step="3">
+                <h2>Account Security and Recovery</h2>
+                <p class="muted">Create the login password and two laboratory-related recovery answers.</p>
+                <div class="form-grid">
+                    <div class="form-group"><label class="required" for="registrationPassword">Password</label>
+                        <div class="password-control"><input class="form-control" id="registrationPassword"
+                                name="password" type="password"><button class="password-toggle"
+                                id="toggleRegistrationPassword" type="button"></button></div>
+                        <div class="field-error" id="passwordError"></div>
+                    </div>
+                    <div class="form-group"><label class="required" for="registrationConfirmPassword">Confirm
+                            Password</label>
+                        <div class="password-control"><input class="form-control" id="registrationConfirmPassword"
+                                name="confirm" type="password"><button class="password-toggle"
+                                id="toggleRegistrationConfirmPassword" type="button"></button></div>
+                        <div class="field-error" id="confirmError"></div>
+                    </div>
+                </div>
+                <hr class="security-divider">
+                <h3>Security Questions *</h3>
+                <div class="form-grid" id="securityQuestions"></div><label class="confirmation"><input
+                        id="confirmRegistration" type="checkbox"><span>I confirm that the entered information is
+                        correct.</span></label>
+            </section>
+            <div id="registrationMessage" aria-live="polite"></div>
+            <div class="actions registration-actions"><button class="btn" id="resetForm"
+                    type="reset">Reset</button><button class="btn btn-primary" id="next" type="button">Save &amp;
+                    Next</button><button class="btn btn-primary hidden" id="register" type="submit">Register</button>
+            </div>
+        </form>
+        </div>
+    </main>
+    <script type="module" src="../../js/public/registration.js"></script>
+</body>
+
+</html>

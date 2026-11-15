@@ -1,0 +1,108 @@
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.form-control {
+  width: 100%;
+  min-height: 42px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: #fff;
+}
+
+.form-control:focus {
+  border-color: var(--brand-600);
+  outline: 0;
+  box-shadow: 0 0 0 3px rgba(14, 113, 129, .14);
+}
+
+.form-control[aria-invalid="true"] {
+  border-color: var(--error);
+}
+
+textarea.form-control {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.full {
+  grid-column: 1 / -1;
+}
+
+.read-only,
+.form-control:disabled {
+  background: var(--soft);
+  color: var(--muted);
+}
+
+.required::after {
+  content: " *";
+  color: var(--error);
+}
+
+.field-error {
+  min-height: 18px;
+  margin-top: 4px;
+  color: var(--error);
+  font-size: 12px;
+}
+
+.help {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.notice {
+  margin: 12px 0;
+  padding: 10px 12px;
+  border-left: 3px solid var(--info);
+  background: var(--info-bg);
+  color: var(--info);
+}
+
+.notice.error {
+  border-left-color: var(--error);
+  background: var(--error-bg);
+  color: var(--error);
+}
+
+.notice.success {
+  border-left-color: var(--success);
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+.upload-box {
+  padding: 20px;
+  border: 1px dashed #87979e;
+  border-radius: 8px;
+  background: var(--soft);
+  text-align: center;
+}
+
+/* Hide Microsoft Edge / Internet Explorer native password reveal controls.
+   PharmaFlow uses one consistent custom control on all password fields. */
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* Prevent browser-provided decorations from occupying the custom icon area. */
+input[type="password"] {
+  appearance: none;
+  -webkit-appearance: none;
+}
+

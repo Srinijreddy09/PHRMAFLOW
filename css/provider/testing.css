@@ -1,0 +1,86 @@
+.testing-summary {
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--soft);
+}
+
+.sample-card,
+.testing-progress {
+    margin-top: 18px;
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+}
+
+.progress-track {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    margin-top: 18px;
+}
+
+.progress-stage {
+    position: relative;
+    color: var(--muted);
+    text-align: center;
+    font-size: 11px;
+}
+
+.progress-stage::before {
+    content: "";
+    position: absolute;
+    top: 8px;
+    left: -50%;
+    width: 100%;
+    height: 2px;
+    background: var(--border);
+}
+
+.progress-stage:first-child::before {
+    display: none;
+}
+
+.progress-dot {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 17px;
+    height: 17px;
+    margin: 0 auto 8px;
+    border: 2px solid var(--border);
+    border-radius: 50%;
+    background: #fff;
+}
+
+.progress-stage.done::before,
+.progress-stage.done .progress-dot,
+.progress-stage.active::before {
+    background: var(--brand-700);
+    border-color: var(--brand-700);
+}
+
+.progress-stage.active .progress-dot {
+    border: 4px solid var(--brand-900);
+    background: var(--surface);
+}
+
+.progress-stage.done,
+.progress-stage.active {
+    color: var(--text);
+    font-weight: 700;
+}
+
+.report-modal {
+    width: min(760px, 94vw);
+}
+
+@media(max-width:760px) {
+    .progress-track {
+        grid-template-columns: repeat(3, 1fr);
+        row-gap: 20px
+    }
+
+    .progress-stage:nth-child(4)::before {
+        display: none
+    }
+}

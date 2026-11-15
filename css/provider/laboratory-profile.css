@@ -1,0 +1,7 @@
+.profile-card { border:1px solid var(--border); border-radius:var(--card-radius); background:#fff; box-shadow:var(--shadow); overflow:hidden; }
+.profile-body { padding:22px; }
+.profile-block { padding:20px; border:1px solid var(--border); border-radius:9px; margin-bottom:18px; }
+.verified-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px 20px; }
+.edit-indicator { display:inline-grid; place-items:center; width:22px; height:22px; border:1px solid #93a2a8; border-radius:50%; color:var(--brand-900); font-size:11px; }
+.document-line { display:flex; align-items:center; justify-content:space-between; gap:14px; }
+@media(max-width:720px){.verified-grid{grid-template-columns:1fr}.document-line{align-items:flex-start;flex-direction:column}}

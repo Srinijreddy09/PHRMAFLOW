@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Registration Status | PharmaFlow</title>
+    <link href="../../css/shared/tokens.css" rel="stylesheet">
+    <link href="../../css/shared/base.css" rel="stylesheet">
+    <link href="../../css/shared/buttons.css" rel="stylesheet">
+    <link href="../../css/public/public-shell.css" rel="stylesheet">
+    <link href="../../css/public/registration-status.css" rel="stylesheet">
+</head>
+
+<body class="public-page">
+    <header class="public-header"><a class="public-brand" href="../../index.html"><span
+                class="public-brand__mark">PF</span>PharmaFlow</a></header>
+    <main class="public-main">
+        <div class="status-heading">
+            <h1>Registration Status</h1>
+            <p class="muted">Current Admin verification result for the submitted laboratory account.</p>
+        </div>
+        <section class="status-shell">
+            <div class="status-summary"><span class="status-icon" id="statusIcon">…</span>
+                <div>
+                    <h2 id="statusTitle">Account Verification in Progress</h2>
+                    <p class="muted" id="statusMessage"></p>
+                </div>
+            </div>
+            <div class="status-details" id="statusDetails"></div>
+            <div class="status-actions actions" id="statusActions"></div>
+        </section>
+    </main>
+    <script src="../../js/public/registration-status.js" type="module"></script>
+</body>
+
+</html>
