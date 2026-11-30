@@ -1,1 +1,192 @@
-.requester-sidebar .nav-count:empty{display:none!important}.booking-summary{padding:18px;border:1px solid var(--border);border-radius:9px;background:var(--soft)}.request-progress{margin-top:20px}.progress-track{display:grid;grid-template-columns:repeat(7,1fr)}.progress-stage{position:relative;text-align:center;color:var(--muted);font-size:10px}.progress-stage:before{content:"";position:absolute;top:8px;left:-50%;width:100%;height:2px;background:#cbd5da}.progress-stage:first-child:before{display:none}.progress-dot{position:relative;z-index:1;display:block;width:17px;height:17px;margin:0 auto 7px;border:2px solid #a2b0b7;border-radius:50%;background:#fff}.progress-stage.done:before,.progress-stage.done .progress-dot,.progress-stage.active:before{background:#526a75;border-color:#526a75}.progress-stage.active .progress-dot{border:4px solid #2d414b;background:#fff}.progress-stage.done,.progress-stage.active{color:var(--text);font-weight:700}.request-state-card{margin-top:18px;padding:18px;border:1px solid var(--border);border-radius:9px}.completed-report{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px;border:1px solid var(--border);border-radius:8px;background:var(--soft)}.report-actions{display:flex;gap:12px}.sample-modal,.rating-modal{width:min(720px,94vw)}.rating-fieldset{margin:0 0 18px;padding:0;border:0}.rating-fieldset legend{font-weight:700}.star-input{display:flex;gap:5px;margin:8px 0 4px}.star-input button{display:grid;place-items:center;width:48px;height:48px;padding:0;border:1px solid transparent;border-radius:8px;background:transparent;color:#9aa6ab;font-size:34px;line-height:1;cursor:pointer;transition:color .15s ease,background .15s ease,transform .15s ease}.star-input button:hover,.star-input button:focus-visible{color:#d49b18;background:#fff7dc;transform:translateY(-1px)}.star-input button:focus-visible{outline:2px solid var(--brand-900);outline-offset:2px}.star-input button.selected{color:#d49b18}.rating-help{min-height:18px;margin:0;color:var(--muted);font-size:12px}@media(max-width:760px){.progress-track{grid-template-columns:repeat(3,1fr);row-gap:18px}.progress-stage:nth-child(4):before,.progress-stage:nth-child(7):before{display:none}.completed-report{align-items:flex-start;flex-direction:column}.report-actions{width:100%;flex-direction:column}.report-actions .btn{width:100%}}@media(max-width:420px){.star-input{justify-content:space-between;gap:2px}.star-input button{width:42px;height:42px;font-size:30px}}
+.requester-sidebar .nav-count:empty {
+    display: none !important
+}
+
+.booking-summary {
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--soft)
+}
+
+.request-progress {
+    margin-top: 20px
+}
+
+.progress-track {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr)
+}
+
+.progress-stage {
+    position: relative;
+    text-align: center;
+    color: var(--muted);
+    font-size: 10px
+}
+
+.progress-stage:before {
+    content: "";
+    position: absolute;
+    top: 8px;
+    left: -50%;
+    width: 100%;
+    height: 2px;
+    background: #cbd5da
+}
+
+.progress-stage:first-child:before {
+    display: none
+}
+
+.progress-dot {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 17px;
+    height: 17px;
+    margin: 0 auto 7px;
+    border: 2px solid #a2b0b7;
+    border-radius: 50%;
+    background: #fff
+}
+
+.progress-stage.done:before,
+.progress-stage.done .progress-dot,
+.progress-stage.active:before {
+    background: #526a75;
+    border-color: #526a75
+}
+
+.progress-stage.active .progress-dot {
+    border: 4px solid #2d414b;
+    background: #fff
+}
+
+.progress-stage.done,
+.progress-stage.active {
+    color: var(--text);
+    font-weight: 700
+}
+
+.request-state-card {
+    margin-top: 18px;
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: 9px
+}
+
+.completed-report {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--soft)
+}
+
+.report-actions {
+    display: flex;
+    gap: 12px
+}
+
+.sample-modal,
+.rating-modal {
+    width: min(720px, 94vw)
+}
+
+.rating-fieldset {
+    margin: 0 0 18px;
+    padding: 0;
+    border: 0
+}
+
+.rating-fieldset legend {
+    font-weight: 700
+}
+
+.star-input {
+    display: flex;
+    gap: 5px;
+    margin: 8px 0 4px
+}
+
+.star-input button {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: transparent;
+    color: #9aa6ab;
+    font-size: 34px;
+    line-height: 1;
+    cursor: pointer;
+    transition: color .15s ease, background .15s ease, transform .15s ease
+}
+
+.star-input button:hover,
+.star-input button:focus-visible {
+    color: #d49b18;
+    background: #fff7dc;
+    transform: translateY(-1px)
+}
+
+.star-input button:focus-visible {
+    outline: 2px solid var(--brand-900);
+    outline-offset: 2px
+}
+
+.star-input button.selected {
+    color: #d49b18
+}
+
+.rating-help {
+    min-height: 18px;
+    margin: 0;
+    color: var(--muted);
+    font-size: 12px
+}
+
+@media(max-width:760px) {
+    .progress-track {
+        grid-template-columns: repeat(3, 1fr);
+        row-gap: 18px
+    }
+
+    .progress-stage:nth-child(4):before,
+    .progress-stage:nth-child(7):before {
+        display: none
+    }
+
+    .completed-report {
+        align-items: flex-start;
+        flex-direction: column
+    }
+
+    .report-actions {
+        width: 100%;
+        flex-direction: column
+    }
+
+    .report-actions .btn {
+        width: 100%
+    }
+}
+
+@media(max-width:420px) {
+    .star-input {
+        justify-content: space-between;
+        gap: 2px
+    }
+
+    .star-input button {
+        width: 42px;
+        height: 42px;
+        font-size: 30px
+    }
+}
